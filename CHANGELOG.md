@@ -27,6 +27,31 @@ Headings, in this order (leave one empty when nothing belongs there):
 
 ### New features
 
+
+### Improvements
+
+
+### Bug fixes
+
+
+### Documentation
+
+
+### Security
+
+
+### Known issues
+
+
+### Deprecated features
+
+## v0.3.1 (2026-11-29)
+
+### Summary
+
+
+### New features
+
 - **Not a problem here:** on a property's Tasks page, mark a pest its Scout
   tasks name as not a problem at that property, and it is left out from then
   on. Marked pests are listed at the foot of the page, with **Show again**.
