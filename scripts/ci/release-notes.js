@@ -99,6 +99,18 @@ function emptyEntry() {
 /** Unreleased renamed to the version and date, with a new empty Unreleased above. */
 function cut(text, version, date) {
   if (!VERSION.test(version)) throw new Error(`Version must look like 1.2.3, got ${version}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error(`Release date must look like YYYY-MM-DD, got ${date}`);
+  }
+  const [year, month, day] = date.split('-').map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  if (
+    parsed.getUTCFullYear() !== year ||
+    parsed.getUTCMonth() !== month - 1 ||
+    parsed.getUTCDate() !== day
+  ) {
+    throw new Error(`Release date is not a valid calendar date: ${date}`);
+  }
   if (parse(text).some((e) => e.version === version)) {
     throw new Error(`CHANGELOG.md already has v${version}`);
   }
@@ -193,6 +205,13 @@ function selfcheck() {
     threw = true;
   }
   assert(threw, 'cutting a version twice is refused');
+  let badDate = false;
+  try {
+    cut(text, '0.2.0', '2026-02-30');
+  } catch {
+    badDate = true;
+  }
+  assert(badDate, 'invalid release date is refused');
   const out = notes(released, '0.2.0');
   assert(
     out.startsWith('## Summary\n\nHarvests and accounts.\n'),

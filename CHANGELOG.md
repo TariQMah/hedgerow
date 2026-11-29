@@ -60,6 +60,8 @@ Headings, in this order (leave one empty when nothing belongs there):
 
 ### Improvements
 
+- Maintainers can prepare a release from Actions; a pull request cuts
+  **Unreleased** into the requested version for a final Summary and review.
 - The `api` image installs Debian's security updates when it is built, as
   the `web` image does with Alpine's, so a fix released after the base image
   reaches the next build (#280).
