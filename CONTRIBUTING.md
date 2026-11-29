@@ -253,9 +253,12 @@ and Deprecated features (each says "None" when empty).
    Merge it after required CI checks pass. The Prepare release workflow also
    refuses an existing tag, release, or changelog entry and checks the
    prerelease setting matches the version.
-   For reliable CI activation on the bot-created PR, configure a
-   `RELEASE_PREP_TOKEN` repository secret with pull-request and contents
-   access; the workflow falls back to `GITHUB_TOKEN` without that secret.
+
+   To let the workflow create the pull request without a separate token,
+   repository administrators must enable **Settings → Actions → General →
+   Workflow permissions → Allow GitHub Actions to create and approve pull
+   requests**. This is a repository policy, not a credential; a personal
+   access token is not required.
 2. Make sure `main` is green, then run **Actions → Release → Run workflow**
    on `main` with the version (`0.2.0`). The
    [Release workflow](.github/workflows/release.yml):
