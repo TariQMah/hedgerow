@@ -49,6 +49,11 @@ Headings, in this order (leave one empty when nothing belongs there):
 
 ### Summary
 
+This release helps households inspect pests and diseases with advice matched
+to their crops, growing stage, and country, and adds a much larger plant
+catalog for vegetables, herbs, fruit, and nuts. It also makes fruit gardens
+first-class areas, adds more reliable account and garden operations, and
+improves performance and operator protections.
 
 ### New features
 
