@@ -15,7 +15,7 @@ on:
         required: true
         type: string
       prerelease:
-        description: 'A release candidate (e.g. 0.3.0-rc.1): no latest tag'
+        description: 'Pre-release candidate (e.g. 0.3.0-rc.1): tested only; no latest tag'
         required: false
         type: boolean
         default: false

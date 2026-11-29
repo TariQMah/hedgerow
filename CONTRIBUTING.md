@@ -190,6 +190,33 @@ release may include breaking changes; say so in its Summary. Use a release
 candidate (`0.4.0-rc.1`, marked pre-release) only to try a release first; it
 does not move the `latest` image tag or the README install link.
 
+Use a pre-release when the release itself needs real-world testing before it is
+promoted: a migration, a multi-image deployment, a breaking change, or an
+operator rollout that would benefit from a limited trial. Pre-releases are
+not the usual way to publish ordinary planned releases. The first candidate
+normally increments the patch/minor/major number and ends in `.rc.1`, then
+`.rc.2` for another candidate. Prepare and publish a candidate with
+`prerelease` enabled; the workflow uses only the exact candidate image tag and
+does not move `latest`.
+
+An existing pre-release does not block a later stable release with a different
+version. For example, `v0.4.0-rc.1` may exist while `v0.4.0` is prepared.
+Before promoting the final stable release:
+
+- merge the pre-release preparation PR and run the Release workflow as a
+  pre-release;
+- test the candidate images and compose file;
+- combine or update the changelog entry so the stable release notes include
+  the changes in the tested candidate and any final corrections; and
+- run **Prepare release** with `0.4.0`, merge its PR, then run **Release**
+  with stable selected.
+
+The stable Release workflow creates its own `v0.4.0` tag and moves the
+standard `0.4.0`, `0.4`, `0`, and `latest` tags. It does not delete or rewrite
+the existing `v0.4.0-rc.1` release. If a later pre-release and stable release
+share the same semantic version core, keep the changelog entries distinct and
+do not publish the stable version twice.
+
 **Release notes** come from [CHANGELOG.md](CHANGELOG.md), in the layout of
 The Good Docs Project's release notes template: the GitHub Release is titled
 with the version (`v0.2.0`), and the notes start with the Summary, then New
@@ -213,14 +240,22 @@ and Deprecated features (each says "None" when empty).
 
 **Steps:**
 
-1. In a pull request, cut the entry and write its Summary:
+1. Run **Actions → Prepare release** on `main` with the version (`0.2.0`).
+   It cuts **Unreleased** into `## v0.2.0 (date)` and opens a release
+   preparation pull request. The existing manual command remains available
+   for correcting or preparing an entry locally:
 
    ```bash
    node scripts/ci/release-notes.js cut 0.2.0 "$(date +%F)"
    ```
 
-   This renames **Unreleased** to `## v0.2.0 (date)` and starts a new empty
-   **Unreleased** above it. Check the entry reads well, then merge.
+   In the pull request, write the Summary and check the entry reads well.
+   Merge it after required CI checks pass. The Prepare release workflow also
+   refuses an existing tag, release, or changelog entry and checks the
+   prerelease setting matches the version.
+   For reliable CI activation on the bot-created PR, configure a
+   `RELEASE_PREP_TOKEN` repository secret with pull-request and contents
+   access; the workflow falls back to `GITHUB_TOKEN` without that secret.
 2. Make sure `main` is green, then run **Actions → Release → Run workflow**
    on `main` with the version (`0.2.0`). The
    [Release workflow](.github/workflows/release.yml):

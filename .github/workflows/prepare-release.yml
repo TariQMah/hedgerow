@@ -1,0 +1,156 @@
+name: Prepare release
+
+# Cut Unreleased into a version entry and open a reviewable pull request.
+# Merge that PR before running the Release workflow with the same version.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to prepare, e.g. 0.3.1'
+        required: true
+        type: string
+      prerelease:
+        description: 'Pre-release candidate only; use for .rc.1/.rc.2 testing and leave latest unchanged'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-release-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: prepare release PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate the release and branch
+        env:
+          VERSION_INPUT: ${{ inputs.version }}
+          PRERELEASE: ${{ inputs.prerelease }}
+          GH_TOKEN: ${{ secrets.RELEASE_PREP_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${VERSION_INPUT#v}"
+          if [[ ! "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Version must look like 1.2.3 or 1.3.0-rc.1 (got ${VERSION})" >&2
+            exit 1
+          fi
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            echo "Prepare the release from main (got ${GITHUB_REF})" >&2
+            exit 1
+          fi
+          if [[ "${PRERELEASE}" == "true" && "${VERSION}" != *-* ]]; then
+            echo "A prerelease must include a suffix, for example 1.3.0-rc.1" >&2
+            exit 1
+          fi
+          if [[ "${PRERELEASE}" != "true" && "${VERSION}" == *-* ]]; then
+            echo "A suffixed version must be prepared as a prerelease" >&2
+            exit 1
+          fi
+          if gh release view "v${VERSION}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            echo "Release v${VERSION} already exists" >&2
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v${VERSION}" >/dev/null 2>&1; then
+            echo "Tag v${VERSION} already exists" >&2
+            exit 1
+          fi
+          if grep -q "^## v${VERSION} " CHANGELOG.md; then
+            echo "CHANGELOG.md already has an entry for v${VERSION}" >&2
+            exit 1
+          fi
+          if ! grep -q "^## Unreleased$" CHANGELOG.md; then
+            echo 'CHANGELOG.md has no "## Unreleased" entry' >&2
+            exit 1
+          fi
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "BRANCH=release/v${VERSION}" >> "$GITHUB_ENV"
+      - name: Find or create the preparation branch
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PREP_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          existing_pr="$(
+            gh pr list --repo "${GITHUB_REPOSITORY}" \
+              --head "${BRANCH}" --base main --state open \
+              --json url --jq '.[0].url // empty'
+          )"
+          if [[ -n "${existing_pr}" ]]; then
+            echo "Release preparation PR already exists: ${existing_pr}" >> "$GITHUB_STEP_SUMMARY"
+            echo "EXISTING_PR=${existing_pr}" >> "$GITHUB_ENV"
+            exit 0
+          fi
+
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin "refs/heads/${BRANCH}" >/dev/null 2>&1; then
+            git fetch origin "${BRANCH}"
+            git switch --track "origin/${BRANCH}"
+          else
+            DATE="$(date -u +%F)"
+            node scripts/ci/release-notes.js cut "${VERSION}" "${DATE}"
+            git switch -c "${BRANCH}"
+            git add CHANGELOG.md
+            git diff --cached --check
+            git diff --cached --stat
+            git commit -m "chore: prepare v${VERSION} release"
+            git push --set-upstream origin "${BRANCH}"
+          fi
+      - name: Run changelog checks
+        if: env.EXISTING_PR == ''
+        run: |
+          node scripts/ci/release-notes.js selfcheck
+          node scripts/ci/release-notes.js check
+      - name: Open the preparation pull request
+        if: env.EXISTING_PR == ''
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PREP_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          cat > pr-body.md <<EOF
+          ## What and why
+
+          Prepare **v${VERSION}** for release.
+
+          This PR cuts the current **Unreleased** changelog entries into the
+          \`v${VERSION}\` section and leaves a Summary placeholder for human review.
+
+          ## Summary
+
+          Complete the \`### Summary\` section in \`CHANGELOG.md\`, then review the
+          release notes for households and operators.
+
+          ## How it was tested
+
+          - \`node scripts/ci/release-notes.js selfcheck\`
+          - \`node scripts/ci/release-notes.js check\`
+
+          ## Checklist
+
+          - [ ] The Summary explains what matters most
+          - [ ] Every release section is accurate
+          - [ ] Required CI checks pass
+          - [ ] A release is run with \`${VERSION}\` after merge
+          EOF
+
+          pr_url="$(
+            gh pr create \
+              --repo "${GITHUB_REPOSITORY}" \
+              --base main \
+              --head "${BRANCH}" \
+              --title "Prepare v${VERSION} release" \
+              --body-file pr-body.md
+          )"
+          echo "Release preparation PR: ${pr_url}" >> "$GITHUB_STEP_SUMMARY"
