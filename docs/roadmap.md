@@ -755,6 +755,7 @@ Size is a rough guess: S is under a day, M a few days, L longer.
 | **Properties:** ask once on the property page to save the address again for properties made before the country was kept | Pest advice falls back to the nearest region, labelled, until a property has a country (ADR 0045) | S |
 | **Settings:** remember "Show conventional options" per household | The plant page forgets it each view; ADR 0044 allows a household setting if households want one | S |
 | **CI:** run `gardens-load.spec.ts` with the specs that run alone (`E2E_ALONE`), or time it over several runs | Its 50 ms floor for 20 properties failed once locally (72 ms) while other live specs shared the database, and passed four times alone | S |
+| **Pipeline:** a workflow that moves the app to a new open-garden-data release: download the catalog, verify its attestation, update `BUNDLED_CATALOG` and the files, open a pull request | Each data release is followed by this by hand, and data releases are frequent (six from v0.2.1 to v0.3.2) | M |
 
 ## Licensing
 
