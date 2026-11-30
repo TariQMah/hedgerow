@@ -195,9 +195,9 @@ promoted: a migration, a multi-image deployment, a breaking change, or an
 operator rollout that would benefit from a limited trial. Pre-releases are
 not the usual way to publish ordinary planned releases. The first candidate
 normally increments the patch/minor/major number and ends in `.rc.1`, then
-`.rc.2` for another candidate. Prepare and publish a candidate with
-`prerelease` enabled; the workflow uses only the exact candidate image tag and
-does not move `latest`.
+`.rc.2` for another candidate. The suffix is what makes it a pre-release:
+Prepare release and Release both read it from the version, so a candidate
+gets only its exact image tag and never moves `latest`.
 
 An existing pre-release does not block a later stable release with a different
 version. For example, `v0.4.0-rc.1` may exist while `v0.4.0` is prepared.
@@ -209,7 +209,7 @@ Before promoting the final stable release:
 - combine or update the changelog entry so the stable release notes include
   the changes in the tested candidate and any final corrections; and
 - run **Prepare release** with `0.4.0`, merge its PR, then run **Release**
-  with stable selected.
+  with `0.4.0`.
 
 The stable Release workflow creates its own `v0.4.0` tag and moves the
 standard `0.4.0`, `0.4`, `0`, and `latest` tags. It does not delete or rewrite
@@ -250,9 +250,12 @@ and Deprecated features (each says "None" when empty).
    ```
 
    In the pull request, write the Summary and check the entry reads well.
-   Merge it after required CI checks pass. The Prepare release workflow also
-   refuses an existing tag, release, or changelog entry and checks the
-   prerelease setting matches the version.
+   The workflow opens the pull request with its own token, so GitHub starts
+   no CI on it until someone pushes: pushing the Summary starts it. Its
+   `changelog` check fails while the Summary is empty. Merge it once the
+   required checks pass. The Prepare release workflow also refuses an
+   existing tag, release, or changelog entry, and prepares one version at a
+   time.
 
    To let the workflow create the pull request without a separate token,
    repository administrators must enable **Settings → Actions → General →

@@ -8,7 +8,8 @@
 // notes start with the summary, then one section per heading, each saying
 // "None" when empty.
 //
-//   node scripts/ci/release-notes.js check                  the file is well formed
+//   node scripts/ci/release-notes.js check                  the file is well formed, each
+//       version with a Summary
 //   node scripts/ci/release-notes.js cut 0.2.0 2026-11-18   Unreleased becomes v0.2.0
 //   node scripts/ci/release-notes.js notes 0.2.0            the release's notes, to stdout
 //   node scripts/ci/release-notes.js advisories 0.2.0 FILE  every published advisory
@@ -86,6 +87,10 @@ function problems(text) {
     }
     for (const name of e.unknown) {
       out.push(`"## ${e.heading}" has "### ${name}"; use one of: ${SECTIONS.join(', ')}.`);
+    }
+    // A release's notes open with its Summary: write it in the preparation PR.
+    if (e.version && !e.sections.Summary) {
+      out.push(`"## ${e.heading}" needs a "### Summary" of what matters most.`);
     }
   }
   return out;
@@ -197,6 +202,11 @@ function selfcheck() {
     '### Security\n\n- Fixed GHSA-aaaa-bbbb-cccc (CVE-2026-1).\n\n',
   );
   const released = cut(text, '0.2.0', '2026-11-18');
+  assert(
+    problems(cut(sample, '0.2.0', '2026-11-18')).some((p) => p.includes('needs a "### Summary"')),
+    'a version without a Summary is a problem',
+  );
+  assert(problems(released).length === 0, `cut with a Summary is clean: ${problems(released)}`);
   assert(/^## Unreleased$/m.test(released) && released.includes('## v0.2.0 (2026-11-18)'), 'cut');
   let threw = false;
   try {

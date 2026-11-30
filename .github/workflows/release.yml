@@ -14,11 +14,6 @@ on:
         description: 'Version to release, e.g. 0.2.0 (CHANGELOG.md must have "## v0.2.0 (date)")'
         required: true
         type: string
-      prerelease:
-        description: 'Pre-release candidate (e.g. 0.3.0-rc.1): tested only; no latest tag'
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -42,6 +37,7 @@ jobs:
     outputs:
       tag: ${{ steps.version.outputs.tag }}
       version: ${{ steps.version.outputs.version }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,6 +63,12 @@ jobs:
           fi
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+          # A suffix (1.3.0-rc.1) makes a pre-release: it never moves latest.
+          if [[ "${VERSION}" == *-* ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Notes from CHANGELOG.md
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -86,7 +88,7 @@ jobs:
       - name: Create the draft release
         env:
           TAG: ${{ steps.version.outputs.tag }}
-          PRERELEASE: ${{ inputs.prerelease }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           args=(--draft --target "${GITHUB_SHA}" --title "${TAG}" --notes-file notes.md)
@@ -131,7 +133,7 @@ jobs:
             type=semver,pattern={{major}}.{{minor}},value=${{ needs.notes.outputs.tag }}
             type=semver,pattern={{major}},value=${{ needs.notes.outputs.tag }}
           flavor: |
-            latest=${{ !inputs.prerelease }}
+            latest=${{ needs.notes.outputs.prerelease != 'true' }}
           labels: |
             org.opencontainers.image.title=open-garden-${{ matrix.image }}
             org.opencontainers.image.licenses=AGPL-3.0-or-later

@@ -33,6 +33,9 @@ Headings, in this order (leave one empty when nothing belongs there):
 
 ### Bug fixes
 
+- A release candidate (`0.4.0-rc.1`) can no longer move the `latest` image
+  tag: the Release workflow now reads pre-release from the version's suffix
+  instead of a separate checkbox.
 
 ### Documentation
 
