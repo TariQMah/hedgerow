@@ -30,6 +30,7 @@ Headings, in this order (leave one empty when nothing belongs there):
 
 ### Improvements
 
+- A new mark: a seedling in a harvest basket, drawn in the same style as the crop icons. The app icons and favicon use it too.
 
 ### Bug fixes
 
