@@ -6,10 +6,13 @@ import tufSeeds from '@sigstore/tuf/seeds.json';
 /**
  * Only the data repository's release workflow may sign a catalog: run on
  * `main`, which creates the release and its tag (v0.2.3 on), or, up to
- * v0.2.2, run for a vX.Y.Z tag.
+ * v0.2.2, run for a vX.Y.Z tag. The repository is moving from
+ * thedude459/open-garden-data to hedgerow-garden/hedgerow-data, and releases
+ * signed under either name are accepted, so installs keep verifying across the
+ * move (docs/adr/0048-hedgerow.md).
  */
 export const RELEASE_WORKFLOW =
-  /^https:\/\/github\.com\/thedude459\/open-garden-data\/\.github\/workflows\/release\.yml@refs\/(?:heads\/main|tags\/v\d+\.\d+\.\d+)$/;
+  /^https:\/\/github\.com\/(?:thedude459\/open-garden-data|hedgerow-garden\/hedgerow-data)\/\.github\/workflows\/release\.yml@refs\/(?:heads\/main|tags\/v\d+\.\d+\.\d+)$/;
 const GITHUB_ACTIONS_ISSUER = 'https://token.actions.githubusercontent.com';
 
 /**

@@ -9,6 +9,22 @@ describe('the catalog signer', () => {
     expect(RELEASE_WORKFLOW.test(`${workflow}@refs/tags/v0.2.2`)).toBe(true);
   });
 
+  it('is the same workflow after the move to hedgerow-garden/hedgerow-data (ADR 0048)', () => {
+    const moved = 'https://github.com/hedgerow-garden/hedgerow-data/.github/workflows/release.yml';
+    expect(RELEASE_WORKFLOW.test(`${moved}@refs/heads/main`)).toBe(true);
+    expect(RELEASE_WORKFLOW.test(`${moved}@refs/heads/feature`)).toBe(false);
+    expect(
+      RELEASE_WORKFLOW.test(
+        'https://github.com/hedgerow-garden/open-garden-data/.github/workflows/release.yml@refs/heads/main',
+      ),
+    ).toBe(false);
+    expect(
+      RELEASE_WORKFLOW.test(
+        'https://github.com/thedude459/hedgerow-data/.github/workflows/release.yml@refs/heads/main',
+      ),
+    ).toBe(false);
+  });
+
   it('is not another branch, tag, workflow, or repository', () => {
     expect(RELEASE_WORKFLOW.test(`${workflow}@refs/heads/feature`)).toBe(false);
     expect(RELEASE_WORKFLOW.test(`${workflow}@refs/heads/main-old`)).toBe(false);
