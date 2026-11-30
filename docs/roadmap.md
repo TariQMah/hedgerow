@@ -62,7 +62,7 @@ scanning with push protection; Dependabot security updates.
 | 14 | `legacy-peer-deps` | **Done:** the only conflict was `@nx/nest` (a project generator nothing used) declaring NestJS <12. It is removed, `.npmrc` is gone, and `npm ci` resolves with strict peer dependencies. | — |
 | 15 | Personal tool config | **Done:** `.cursor/` and `.superdesign/` removed; design system moved to `docs/design-system.md`. | — |
 | 16 | Coverage gate scope | The 80% gate covers domain libs only. | **Done:** kept; the whole-codebase report is posted to the `verify` job summary and uploaded as an artifact (test item 1). |
-| 17 | Gitleaks action | `gitleaks-action` needs a license key for organization-owned repos. | No action while the repo is personal; switch to the `gitleaks` CLI if it moves to an org. |
+| 17 | Gitleaks action | `gitleaks-action` needs a license key for organization-owned repos. | **Done:** the repo moved to the hedgerow-garden org, and CI runs the `gitleaks` CLI from its image, pinned by digest, over the whole history. |
 
 ### Tests
 

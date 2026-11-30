@@ -201,10 +201,17 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Gitleaks
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The gitleaks CLI from its official image, pinned by digest. The
+      # gitleaks-action needs a license key (by sign-up) in an organization's
+      # repositories; the CLI is the same scanner under MIT, with no key.
+      # ponytail: Dependabot does not bump an image named in a run step;
+      # update the tag and digest by hand when gitleaks releases.
+      - name: Gitleaks (whole history)
+        run: |
+          docker run --rm -v "${GITHUB_WORKSPACE}:/repo:ro" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git /repo --redact --no-banner --exit-code 1
 
   images:
     # Builds the images people run, lints the Dockerfiles, and fails on fixable
