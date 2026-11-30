@@ -49,6 +49,11 @@ Headings, in this order (leave one empty when nothing belongs there):
 
 ### Summary
 
+Open Garden gets a new mark, a seedling in a harvest basket, and prepares to
+move to its new home as Hedgerow: this release also accepts plant catalogs
+released from `hedgerow-garden/hedgerow-data`, so upgrade to it before the
+data repository moves (ADR 0048). Release candidates no longer move the
+`latest` image tag.
 
 ### New features
 
