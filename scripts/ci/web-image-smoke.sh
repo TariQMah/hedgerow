@@ -3,10 +3,10 @@
 # decides: compression, cache headers, and the visitor address passed to the
 # API. A stub `api` container echoes the headers nginx forwards.
 #
-#   scripts/ci/web-image-smoke.sh [image]   (default open-garden-web:ci)
+#   scripts/ci/web-image-smoke.sh [image]   (default hedgerow-web:ci)
 set -euo pipefail
 
-IMAGE="${1:-open-garden-web:ci}"
+IMAGE="${1:-hedgerow-web:ci}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 # The API's own base image, so no other image is pulled.
 NODE_IMAGE="$(sed -n 's/^FROM node:\([^ ]*\) AS runtime$/node:\1/p' "${ROOT}/Dockerfile.api")"

@@ -1,7 +1,7 @@
 // Repository integration tests against a real PostgreSQL (PGlite): dataset
 // pests, how an import replaces them, the crops they are found by, and the
 // places a member's pest guidance is chosen for.
-import type { CatalogPestDto } from '@open-garden/shared-types';
+import type { CatalogPestDto } from '@hedgerow/shared-types';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { CareEventRepository } from './care-event-repository';
 import { CatalogPestRepository } from './catalog-pest-repository';

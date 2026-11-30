@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import type { PageDto, PlantSummaryDto } from '@open-garden/shared-types';
+import type { PageDto, PlantSummaryDto } from '@hedgerow/shared-types';
 import { PlantCatalogCacheService } from './plant-catalog-cache.service';
 import { PlantsApiService } from './plants-api.service';
 

@@ -6,7 +6,7 @@ import type {
   GardenLayoutDto,
   LayoutPutDto,
   TransplantListDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import { GardenLayoutCacheService } from './garden-layout-cache.service';
 import { GardenPlantingsCacheService } from './garden-plantings-cache.service';

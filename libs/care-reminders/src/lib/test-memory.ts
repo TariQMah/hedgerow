@@ -1,4 +1,4 @@
-import type { CareAction, CareKind, GardenRole } from '@open-garden/shared-types';
+import type { CareAction, CareKind, GardenRole } from '@hedgerow/shared-types';
 import { CareReminderService } from './care-reminder-service';
 
 const intervalHerb = {

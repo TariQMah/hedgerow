@@ -1,4 +1,4 @@
-import { plantName } from '@open-garden/shared-types';
+import { plantName } from '@hedgerow/shared-types';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,18 +18,18 @@ import {
   remainingGridCount,
   sizeTreeBed,
   treeSpacingInches,
-} from '@open-garden/garden-layout';
-import { applyPlantingDrop, type DropTarget } from '@open-garden/garden-layout/drop';
-import { dropTargetAt } from '@open-garden/garden-layout/plan-drawing';
-import { hitTestPlan } from '@open-garden/garden-layout/hit-test';
-import { planToLocal } from '@open-garden/garden-layout/plan-coords';
+} from '@hedgerow/garden-layout';
+import { applyPlantingDrop, type DropTarget } from '@hedgerow/garden-layout/drop';
+import { dropTargetAt } from '@hedgerow/garden-layout/plan-drawing';
+import { hitTestPlan } from '@hedgerow/garden-layout/hit-test';
+import { planToLocal } from '@hedgerow/garden-layout/plan-coords';
 import type {
   LayoutPlantingDto,
   PlantSummaryDto,
   PropertyAreaDto,
   SoilTestDto,
-} from '@open-garden/shared-types';
-import { ROOTSTOCK_LABELS, type Rootstock } from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
+import { ROOTSTOCK_LABELS, type Rootstock } from '@hedgerow/shared-types';
 import { GardenPlanCanvas } from './garden-plan-canvas';
 import { PlantingTray } from './planting-tray';
 import { PlannerDraftService } from './planner-draft.service';

@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import type { ReminderListDto, ReminderMutationDto } from '@open-garden/shared-types';
+import type { ReminderListDto, ReminderMutationDto } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import { localIso } from '../today/today-groups';
 import { GardenRemindersCacheService } from './garden-reminders-cache.service';

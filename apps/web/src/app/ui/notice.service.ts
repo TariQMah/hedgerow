@@ -4,7 +4,7 @@ import {
   createNoticeQueue,
   type Notice,
   type NoticeKind,
-} from '@open-garden/web-ui';
+} from '@hedgerow/web-ui';
 
 @Injectable({ providedIn: 'root' })
 export class NoticeService {

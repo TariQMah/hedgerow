@@ -1,4 +1,4 @@
-import type { PlaceCandidateDto } from '@open-garden/shared-types';
+import type { PlaceCandidateDto } from '@hedgerow/shared-types';
 
 export const WASHINGTON_QUERY = '1600 Pennsylvania Avenue NW, Washington, DC';
 

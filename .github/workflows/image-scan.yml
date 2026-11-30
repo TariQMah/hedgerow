@@ -30,11 +30,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Scan ghcr.io/${{ github.repository_owner }}/open-garden-${{ matrix.image }}:latest
+      - name: Scan ghcr.io/${{ github.repository_owner }}/hedgerow-${{ matrix.image }}:latest
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: image
-          image-ref: ghcr.io/${{ github.repository_owner }}/open-garden-${{ matrix.image }}:latest
+          image-ref: ghcr.io/${{ github.repository_owner }}/hedgerow-${{ matrix.image }}:latest
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           scanners: vuln
@@ -72,7 +72,7 @@ jobs:
           TODAY: ${{ steps.today.outputs.date }}
         run: |
           docker buildx build --load --build-arg "OS_PACKAGES_DATE=${TODAY}" \
-            -f "Dockerfile.${IMAGE}" -t "open-garden-${IMAGE}:main" .
+            -f "Dockerfile.${IMAGE}" -t "hedgerow-${IMAGE}:main" .
       - name: Scan, and try the other allowed bases if it is not clean
         env:
           IMAGE: ${{ matrix.image }}

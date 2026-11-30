@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
-import type { HarvestTotalsDto } from '@open-garden/shared-types';
+import type { HarvestTotalsDto } from '@hedgerow/shared-types';
 import { describe, expect, it, vi } from 'vitest';
 import { GardenHarvestsPage } from './garden-harvests.page';
 import { PlantingsApiService } from './plantings-api.service';

@@ -5,7 +5,7 @@ import type {
   FavoriteListItemDto,
   PlantSummaryDto,
   AreaKind,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { describe, expect, it, vi } from 'vitest';
 import { FavoritesApiService } from '../favorites/favorites-api.service';
 import { PlantsApiService } from '../plants/plants-api.service';

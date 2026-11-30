@@ -4,7 +4,7 @@ import type {
   EmailSender,
   PushSender,
   PushSubscriptionRecord,
-} from '@open-garden/reminder-delivery';
+} from '@hedgerow/reminder-delivery';
 import type { NotificationConfig } from './notification-config';
 
 /**

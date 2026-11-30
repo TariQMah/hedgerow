@@ -1,11 +1,11 @@
-import { gardenAccess } from '@open-garden/shared-types';
+import { gardenAccess } from '@hedgerow/shared-types';
 import type {
   GardenInviteDto,
   GardenMemberPatchDto,
   GardenRole,
   MemberDto,
-} from '@open-garden/shared-types';
-import type { GardenMembershipRepository, GardenRepository } from '@open-garden/plant-catalog-data';
+} from '@hedgerow/shared-types';
+import type { GardenMembershipRepository, GardenRepository } from '@hedgerow/plant-catalog-data';
 import { domainError } from './domain-error';
 
 export class MembershipService {

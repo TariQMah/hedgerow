@@ -1,4 +1,4 @@
-import type { CropCoefficientsDto } from '@open-garden/shared-types';
+import type { CropCoefficientsDto } from '@hedgerow/shared-types';
 import { addIsoDateDays, diffIsoDateDays } from './dates';
 
 /** A day's reference evapotranspiration (ET₀) and rain, in millimetres. */

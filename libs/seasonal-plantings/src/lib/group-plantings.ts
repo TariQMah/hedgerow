@@ -1,4 +1,4 @@
-import type { NamedBedDto, PlantingDto } from '@open-garden/shared-types';
+import type { NamedBedDto, PlantingDto } from '@hedgerow/shared-types';
 
 export interface PlantingGroup<T extends PlantingDto = PlantingDto> {
   key: string;

@@ -1,7 +1,7 @@
 import { Controller, Get, Inject } from '@nestjs/common';
 import { sql } from 'drizzle-orm';
-import { domainError } from '@open-garden/shared-types';
-import type { AppDatabase } from '@open-garden/plant-catalog-data';
+import { domainError } from '@hedgerow/shared-types';
+import type { AppDatabase } from '@hedgerow/plant-catalog-data';
 import { DATABASE } from './database/database.tokens';
 
 /**

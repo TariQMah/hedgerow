@@ -10,14 +10,14 @@ import {
   lengthUnit,
   planOutlineFrame,
   snapHalfFoot,
-} from '@open-garden/garden-layout';
-import { embedMapReachable, embedMapUrl } from '@open-garden/garden-place/embed-map';
+} from '@hedgerow/garden-layout';
+import { embedMapReachable, embedMapUrl } from '@hedgerow/garden-place/embed-map';
 import type {
   GardenSummaryDto,
   PlaceCandidateDto,
   TodayTaskDto,
   Units,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import { GardensApiService, OnlineRequiredError } from './gardens-api.service';
 import { NoticeService } from '../ui/notice.service';

@@ -5,7 +5,7 @@ import type {
   PlantType,
   ReminderItemDto,
   ReminderUrgency,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { addIsoDateDays, diffIsoDateDays } from './dates';
 import { waterDue, type DayWater } from './water-balance';
 

@@ -1,4 +1,4 @@
-import type { FrostTolerance, WeatherAlertDto } from '@open-garden/shared-types';
+import type { FrostTolerance, WeatherAlertDto } from '@hedgerow/shared-types';
 
 /** A plant in a bed, with what decides whether weather can hurt it. */
 export interface AlertPlanting {

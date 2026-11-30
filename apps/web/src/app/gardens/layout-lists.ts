@@ -1,6 +1,6 @@
 import { Component, inject, input, output, signal } from '@angular/core';
-import { formatPlanSize } from '@open-garden/garden-layout';
-import { MULCH_LABELS, type LayoutAreaDto, type LayoutBedDto } from '@open-garden/shared-types';
+import { formatPlanSize } from '@hedgerow/garden-layout';
+import { MULCH_LABELS, type LayoutAreaDto, type LayoutBedDto } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 
 /** The beds drawn on the plan, each with Open and, for an editor, Edit. */

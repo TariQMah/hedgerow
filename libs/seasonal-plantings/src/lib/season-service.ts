@@ -1,10 +1,10 @@
-import { gardenAccess } from '@open-garden/shared-types';
-import type { CompanionKind, SeasonDto } from '@open-garden/shared-types';
+import { gardenAccess } from '@hedgerow/shared-types';
+import type { CompanionKind, SeasonDto } from '@hedgerow/shared-types';
 import type {
   GardenMembershipRepository,
   PlantRepository,
   YearRecordRepository,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 import { domainError, PLANTING_ERRORS } from './domain-error';
 
 export class SeasonService {

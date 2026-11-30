@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { BedService } from './bed-service';
 import { PlantingService, type SowingPlanner } from './planting-service';
-import type { GardenRole, PlantingCreateDto } from '@open-garden/shared-types';
+import type { GardenRole, PlantingCreateDto } from '@hedgerow/shared-types';
 
 const tomato = {
   id: 'plant-tomato',

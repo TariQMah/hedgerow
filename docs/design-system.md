@@ -1,4 +1,4 @@
-# Open Garden — design system (branded household PWA)
+# Hedgerow — design system (branded household PWA)
 
 ## Product
 
@@ -10,7 +10,7 @@ Self-hosted household garden planner. Gardeners plan beds on a scale map, record
 
 ## Brand
 
-Name: **Open Garden**. Wordmark in Iowan Old Style. Mark: a seedling in a harvest basket (`apps/web/src/assets/mark.svg`; CC0), drawn to the crop icons' style guide (open-garden-data `icons/README.md`): flat colour, the shared leaf greens, a darker outline of each shape's own hue, no frame. The PNGs (`icon-192`, `icon-512`, the full-bleed `icon-maskable-512` for app launchers and `apple-touch-icon`, both on Sand) and `favicon.ico` are exported from it; re-export them when the mark changes. Always show the mark beside the wordmark in the nav. Never substitute OG letters, sprouts emoji, or a generic leaf SVG.
+Name: **Hedgerow**. Wordmark in Iowan Old Style. Mark: a seedling in a harvest basket (`apps/web/src/assets/mark.svg`; CC0), drawn to the crop icons' style guide (hedgerow-data `icons/README.md`): flat colour, the shared leaf greens, a darker outline of each shape's own hue, no frame. The PNGs (`icon-192`, `icon-512`, the full-bleed `icon-maskable-512` for app launchers and `apple-touch-icon`, both on Sand) and `favicon.ico` are exported from it; re-export them when the mark changes. Always show the mark beside the wordmark in the nav. Never substitute OG letters, sprouts emoji, or a generic leaf SVG.
 
 Inspired by earthy editorial (forest/sage/cream) but **constrained to this product palette** — no Anton, no 23vw heroes, no 5rem pills, no cart badges.
 
@@ -55,7 +55,7 @@ Dark text is Ink or Soil, never pure black. Primary button is Leaf with **white*
 - **Cards / rows:** cream/white 55% over sage, 1px `rgba(47,93,58,.15)` border
 - **Banner:** warm paper `#fff4d6` for “Set your site”
 - **Map viewport:** grass `#6f8f5c`, beds soil brown
-- **Plant icons** (`apps/web/src/assets/crops/<crop id>.svg`, shown by `og-plant-icon`): one colour drawing per dataset crop, beside the plant's name (decorative, `alt=""`). Plants without one show `generic-plant` or, for flowers, `generic-flower`. The set lives in [open-garden-data's `icons/`](https://github.com/thedude459/open-garden-data/tree/main/icons) with its style guide and credits (CC0; it continues OpenFarm's [open-crop-icons](https://github.com/openfarmcc/open-crop-icons)); copy new icons here and add the crop id to `crop-icons.ts`, and `crop-icons.spec.ts` checks the two match.
+- **Plant icons** (`apps/web/src/assets/crops/<crop id>.svg`, shown by `og-plant-icon`): one colour drawing per dataset crop, beside the plant's name (decorative, `alt=""`). Plants without one show `generic-plant` or, for flowers, `generic-flower`. The set lives in [hedgerow-data's `icons/`](https://github.com/hedgerow-garden/hedgerow-data/tree/main/icons) with its style guide and credits (CC0; it continues OpenFarm's [open-crop-icons](https://github.com/openfarmcc/open-crop-icons)); copy new icons here and add the crop id to `crop-icons.ts`, and `crop-icons.spec.ts` checks the two match.
 
 ## Layout / flow (redesign intent)
 

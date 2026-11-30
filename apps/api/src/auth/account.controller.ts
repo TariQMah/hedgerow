@@ -10,9 +10,9 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
-import { AuthService, FailureLimiter, type AuthUser } from '@open-garden/auth';
-import { changePasswordSchema, deleteAccountSchema, unitsSchema } from '@open-garden/shared-types';
-import { domainError } from '@open-garden/gardens';
+import { AuthService, FailureLimiter, type AuthUser } from '@hedgerow/auth';
+import { changePasswordSchema, deleteAccountSchema, unitsSchema } from '@hedgerow/shared-types';
+import { domainError } from '@hedgerow/gardens';
 import { clearSessionCookie, throwIfLimited } from './auth.controller';
 import { securityEvent } from '../common/security-log';
 import { CurrentUser, SessionGuard } from './session.guard';

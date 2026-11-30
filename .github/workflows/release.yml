@@ -24,7 +24,7 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/open-garden
+  IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}/hedgerow
 
 jobs:
   notes:
@@ -135,7 +135,7 @@ jobs:
           flavor: |
             latest=${{ needs.notes.outputs.prerelease != 'true' }}
           labels: |
-            org.opencontainers.image.title=open-garden-${{ matrix.image }}
+            org.opencontainers.image.title=hedgerow-${{ matrix.image }}
             org.opencontainers.image.licenses=AGPL-3.0-or-later
       - name: Date for OS package updates
         id: today

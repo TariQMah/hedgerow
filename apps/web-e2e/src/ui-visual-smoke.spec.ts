@@ -15,7 +15,7 @@ async function expectPrimaryPaint(btn: Locator) {
 
 test('primary actions keep green fill and white label', async ({ page, browser }) => {
   await page.goto('/login');
-  await expect(page.getByRole('img', { name: 'Open Garden' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Hedgerow' })).toBeVisible();
   await expect(page.getByText('Household garden planner')).toBeVisible();
   await expectPrimaryPaint(page.getByRole('button', { name: 'Login' }));
 
@@ -41,7 +41,7 @@ test('primary actions keep green fill and white label', async ({ page, browser }
 
 test('the mark, app icons, and favicon all load and are not empty', async ({ page }) => {
   await page.goto('/login');
-  const mark = page.getByRole('img', { name: 'Open Garden' });
+  const mark = page.getByRole('img', { name: 'Hedgerow' });
   await expect(mark).toHaveAttribute('src', 'assets/mark.svg');
   expect(await mark.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   const manifest = (await (await page.request.get('/manifest.webmanifest')).json()) as {

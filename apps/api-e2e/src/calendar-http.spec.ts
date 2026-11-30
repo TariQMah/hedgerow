@@ -1,4 +1,4 @@
-import { HONOLULU_PLACE } from '@open-garden/garden-place';
+import { HONOLULU_PLACE } from '@hedgerow/garden-place';
 import { fixturePlace } from './fixture-place';
 import { describe, expect, test } from 'vitest';
 import { liveEnabled, LiveClient } from './live-http';

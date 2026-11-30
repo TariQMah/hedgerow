@@ -1,8 +1,8 @@
 import { createHash, randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { and, eq, gt, lt, ne } from 'drizzle-orm';
-import type { AppDatabase } from '@open-garden/plant-catalog-data';
-import type { Units } from '@open-garden/shared-types';
+import type { AppDatabase } from '@hedgerow/plant-catalog-data';
+import type { Units } from '@hedgerow/shared-types';
 import {
   gardenMemberships,
   gardens,
@@ -10,7 +10,7 @@ import {
   passwordResets,
   sessions,
   users,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 
 /**
  * bcrypt's work factor. bcryptjs runs on the API's one thread, so each step up

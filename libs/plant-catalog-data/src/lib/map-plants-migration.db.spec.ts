@@ -1,5 +1,5 @@
 // Migration 0003: plants from the fixture and Perenual sources move to
-// open-garden-data ids without any planting losing its plant.
+// hedgerow-data ids without any planting losing its plant.
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { eq, sql } from 'drizzle-orm';

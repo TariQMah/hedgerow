@@ -1,5 +1,5 @@
-import { CareReminderService } from '@open-garden/care-reminders';
-import { waterOutlookFor, type WaterOutlook } from '@open-garden/garden-place';
+import { CareReminderService } from '@hedgerow/care-reminders';
+import { waterOutlookFor, type WaterOutlook } from '@hedgerow/garden-place';
 import {
   BedRepository,
   CareEventRepository,
@@ -8,7 +8,7 @@ import {
   GardenRepository,
   PlantingRepository,
   type AppDatabase,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 
 /** One outlook for the process, so the reminders page, Today, and the daily send share its cache. */
 let water: WaterOutlook | undefined;

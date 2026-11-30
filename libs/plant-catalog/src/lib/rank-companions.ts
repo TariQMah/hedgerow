@@ -1,4 +1,4 @@
-import type { CatalogCompanionDto, CompanionEvidence } from '@open-garden/shared-types';
+import type { CatalogCompanionDto, CompanionEvidence } from '@hedgerow/shared-types';
 
 const EVIDENCE_ORDER: Record<CompanionEvidence, number> = {
   research: 0,

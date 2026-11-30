@@ -1,4 +1,4 @@
-import type { PlaceLookupDto } from '@open-garden/shared-types';
+import type { PlaceLookupDto } from '@hedgerow/shared-types';
 import {
   HONOLULU_PLACE,
   HONOLULU_QUERY,

@@ -1,4 +1,4 @@
-import type { BedOrientation } from '@open-garden/shared-types';
+import type { BedOrientation } from '@hedgerow/shared-types';
 
 export type RotatableBed = {
   originXInches: number;

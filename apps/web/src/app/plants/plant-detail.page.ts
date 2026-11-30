@@ -5,7 +5,7 @@ import {
   formatSpacing,
   formatTemperature,
   formatTemperatureRange,
-} from '@open-garden/garden-layout';
+} from '@hedgerow/garden-layout';
 import type {
   CatalogCompanionDto,
   PestControlsDto,
@@ -14,8 +14,8 @@ import type {
   PlantPestDto,
   PlantVarietyDto,
   ScoutStage,
-} from '@open-garden/shared-types';
-import { plantName } from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
+import { plantName } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import { PlantsApiService } from './plants-api.service';
 import { FavoritesApiService } from '../favorites/favorites-api.service';

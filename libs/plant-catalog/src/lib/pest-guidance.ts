@@ -3,7 +3,7 @@ import type {
   PestRegionDto,
   PestRegionMatch,
   PlantPestDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 
 /** One of the member's properties, as far as pest guidance needs it. */
 export interface MemberPlace {

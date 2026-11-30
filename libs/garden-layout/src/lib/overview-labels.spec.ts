@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { LayoutPlantingDto } from '@open-garden/shared-types';
+import type { LayoutPlantingDto } from '@hedgerow/shared-types';
 import { overviewPlantingLabels } from './overview-labels';
 
 function planting(name: string, bedId: string, id: string): LayoutPlantingDto {

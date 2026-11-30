@@ -1,4 +1,4 @@
-import type { PlantSummaryDto } from '@open-garden/shared-types';
+import type { PlantSummaryDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { starterCrops } from './starter-crops';
 

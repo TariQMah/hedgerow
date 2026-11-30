@@ -1,6 +1,6 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
-import type { AuthUser } from '@open-garden/auth';
-import { PIPELINE_ERRORS } from '@open-garden/catalog-pipeline';
+import type { AuthUser } from '@hedgerow/auth';
+import { PIPELINE_ERRORS } from '@hedgerow/catalog-pipeline';
 import { CURRENT_USER } from '../auth/session.guard';
 
 @Injectable()

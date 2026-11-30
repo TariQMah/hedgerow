@@ -16,7 +16,7 @@ import {
   primaryKey,
   check,
 } from 'drizzle-orm/pg-core';
-import type { PestControlsDto, PestRegionDto } from '@open-garden/shared-types';
+import type { PestControlsDto, PestRegionDto } from '@hedgerow/shared-types';
 
 export const users = pgTable('users', {
   id: uuid('id').defaultRandom().primaryKey(),

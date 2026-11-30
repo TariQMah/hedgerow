@@ -1,3 +1,3 @@
-import { WASHINGTON_PLACE } from '@open-garden/garden-place';
+import { WASHINGTON_PLACE } from '@hedgerow/garden-place';
 
 export const fixturePlace = WASHINGTON_PLACE;

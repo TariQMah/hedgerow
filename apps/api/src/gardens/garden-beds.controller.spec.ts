@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bedCreateSchema } from '@open-garden/shared-types';
+import { bedCreateSchema } from '@hedgerow/shared-types';
 import { bedProblem } from './garden-beds.controller';
 
 const firstIssue = (body: unknown) => {

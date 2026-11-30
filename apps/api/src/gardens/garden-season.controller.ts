@@ -1,13 +1,13 @@
 import { Body, Controller, Get, HttpCode, Inject, Param, Post, UseGuards } from '@nestjs/common';
-import type { AuthUser } from '@open-garden/auth';
-import { SeasonService, domainError } from '@open-garden/seasonal-plantings';
+import type { AuthUser } from '@hedgerow/auth';
+import { SeasonService, domainError } from '@hedgerow/seasonal-plantings';
 import {
   GardenMembershipRepository,
   PlantRepository,
   YearRecordRepository,
   type AppDatabase,
-} from '@open-garden/plant-catalog-data';
-import { companionPairSchema } from '@open-garden/shared-types';
+} from '@hedgerow/plant-catalog-data';
+import { companionPairSchema } from '@hedgerow/shared-types';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';
 import { GardenMembershipGuard } from './garden-membership.guard';

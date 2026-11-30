@@ -1,7 +1,7 @@
-import { DatasetReleaseProvider } from '@open-garden/plant-provider';
+import { DatasetReleaseProvider } from '@hedgerow/plant-provider';
 
 /**
- * The catalog's one source: the open-garden-data release bundled with the
+ * The catalog's one source: the hedgerow-data release bundled with the
  * app, or the file PLANT_CATALOG_FILE names (it must carry a valid
  * provenance attestation beside it). See ADR 0020.
  */

@@ -376,7 +376,7 @@ describe('DatasetReleaseProvider', () => {
   });
 });
 
-describe('the bundled open-garden-data release', () => {
+describe('the bundled hedgerow-data release', () => {
   const bundled = readFileSync(BUNDLED_CATALOG.file);
   const attestation = readFileSync(`${BUNDLED_CATALOG.file}.sigstore.json`);
 

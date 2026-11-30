@@ -1,4 +1,4 @@
-import { LayoutService } from '@open-garden/garden-layout/server';
+import { LayoutService } from '@hedgerow/garden-layout/server';
 import {
   AreaRepository,
   BedRepository,
@@ -9,7 +9,7 @@ import {
   transactionOn,
   YearRecordRepository,
   type AppDatabase,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 
 export function openLayoutService(db: AppDatabase): LayoutService {
   return new LayoutService(

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import type { DBSchema } from 'idb';
-import type { PlantingListDto } from '@open-garden/shared-types';
+import type { PlantingListDto } from '@hedgerow/shared-types';
 import { deviceStore } from '../device-data';
 
 interface PlantingsCacheDb extends DBSchema {

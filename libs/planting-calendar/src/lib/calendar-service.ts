@@ -8,15 +8,15 @@ import type {
   MonthDayDto,
   PlantStatus,
   PlantType,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import type {
   CalendarEntryRepository,
   GardenMembershipRepository,
   GardenRepository,
   PlantingAreaRepository,
   PlantRepository,
-} from '@open-garden/plant-catalog-data';
-import { allowsPlant, homeFor, lifeForPlant, gardenAccess } from '@open-garden/shared-types';
+} from '@hedgerow/plant-catalog-data';
+import { allowsPlant, homeFor, lifeForPlant, gardenAccess } from '@hedgerow/shared-types';
 import { CALENDAR_ERRORS } from './domain-error';
 import { overlapsThisWeek } from './this-week';
 import {

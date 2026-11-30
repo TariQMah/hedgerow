@@ -1,4 +1,4 @@
-import type { BedGeometryDto, Rootstock, RootstockSpacingDto } from '@open-garden/shared-types';
+import type { BedGeometryDto, Rootstock, RootstockSpacingDto } from '@hedgerow/shared-types';
 import { INCHES_PER_FOOT } from './display-units';
 import { bedPlanSize } from './rotate';
 

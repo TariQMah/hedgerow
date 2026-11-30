@@ -1,4 +1,4 @@
-# Open Garden Roadmap
+# Hedgerow Roadmap
 
 Status: draft, November 2026. Replaces the Spec Kit `specs/` folders (see
 ADR 0017). Each phase ships as one or more pull requests; lasting decisions
@@ -24,7 +24,7 @@ get an ADR.
 | Retire Spec Kit | **Done** (ADR 0017). Constitution is now `AGENTS.md`; `CLAUDE.md` imports it. |
 | Licensing | **Done:** code is `AGPL-3.0-or-later` (`LICENSE`, `package.json`, README). **Done:** for AGPL section 13, the sidebar has a "Source code" link to the repository, so people using a hosted copy can get the source. |
 | Docker-only install docs | **Done:** README is a four-step Docker install (generated database password, no demo users; real place data by default); `docs/deploy.md` covers configuration, network access, HTTPS, backups and restore, upgrades, and troubleshooting; `CONTRIBUTING.md` holds the development setup, tests, CI, and layout. Verified by following the README on a fresh clone, including backup and restore. **Follow-ups:** (1) **Done:** `SESSION_SECRET` dropped; sessions are random 256-bit tokens stored hashed, so no signing secret is needed. (2) **Done:** `ADMIN_EMAIL` promotes an existing account to admin when the API starts (never at sign-up, since email is unverified). (3) **Done:** Compose defaults to `PLACE_PROVIDER=live` for installs; tests, CI, and `.env.example` keep `fixture`. |
-| Publish images | **Done (release workflow):** publishing a GitHub Release builds multi-arch (amd64, arm64) `api` and `web` images, pushes them to `ghcr.io/thedude459/open-garden-*` with SBOM and provenance, attests and scans them, and attaches a version-pinned `compose.yaml` from `deploy/compose.yaml`. The README installs from it. |
+| Publish images | **Done (release workflow):** publishing a GitHub Release builds multi-arch (amd64, arm64) `api` and `web` images, pushes them to `ghcr.io/hedgerow-garden/hedgerow-*` with SBOM and provenance, attests and scans them, and attaches a version-pinned `compose.yaml` from `deploy/compose.yaml`. The README installs from it. |
 | Isolate e2e data | **Done:** `scripts/ci/e2e.sh` defaults to an `open_garden_e2e` database and creates it if missing. Existing test rows in the app database still need a one-time cleanup (or a fresh volume). |
 | Remove filler fixtures | **Done:** installs get only the 8 real sample plants. The test plants (Unknown Herb, Interval Herb, Pipeline Extra 01–40) and the second fixture source load only with `PLANT_TEST_FIXTURES=true`, which `scripts/ci/e2e.sh` and the CI e2e job set. Existing databases keep any filler plants already imported until the Phase 1 dataset import replaces the catalog. |
 | Migrations | **Done. Runner fixed:** `sync-cli` and the Docker entrypoint now both apply migrations with Drizzle's migrator, which records each one in `drizzle.__drizzle_migrations` and never re-runs it. Correction to the earlier finding: Docker installs were already tracked (the entrypoint ran `drizzle-kit migrate`); the run-every-file loop only ran in host mode (`npm run api:sync-plants`, including against the Docker database) and CI. Databases built by the old loop get one catch-up run, then nothing repeats. **Squashed ([ADR 0018](adr/0018-baseline-migration.md)):** `0001`–`0012` are now `0000_baseline.sql`, carrying 0012's journal timestamp so `v0.1.0` databases skip it. A database built by `v0.1.0`'s migrations and then upgraded has a schema identical to a fresh install. Migrations shipped in a release are never edited — only new ones are added. |
@@ -125,7 +125,7 @@ Checked against the CI and test layout of three active projects (November
 closest stack), **LiteFarm** (open-source farm management; Node + React +
 Postgres), and **Growstuff** (open crop data and garden journals; Rails).
 
-| Practice | Immich | LiteFarm | Growstuff | Open Garden |
+| Practice | Immich | LiteFarm | Growstuff | Hedgerow |
 |---|---|---|---|---|
 | Fast unit tests on every PR | Yes (server, web, CLI) | Yes (API with Jest, webapp unit) | Yes (RSpec) | **Yes**, 4 s |
 | Integration tests against a real database | Yes: "medium" tests (~70 files) with Testcontainers, separate Vitest config | Yes: Jest API tests with Postgres | Yes | **Yes:** every repository against PGlite in the unit run (item 3) |
@@ -138,7 +138,7 @@ Postgres), and **Growstuff** (open crop data and garden journals; Rails).
 | Accessibility / visual checks | — | Chromatic visual review | — | Accessibility yes (axe, item 7); no visual checks (item 12) |
 | Artifacts on failure | Playwright report + Docker logs | Cypress Cloud | — | Playwright report and traces; no server logs |
 
-**Takeaways (November 2026; since then the real-database tests, component tests, and workflow linting have landed):** Open Garden's fast unit layer, role-based Playwright tests,
+**Takeaways (November 2026; since then the real-database tests, component tests, and workflow linting have landed):** Hedgerow's fast unit layer, role-based Playwright tests,
 change-aware CI, and security scanning are already at or above these
 projects. The gaps match what the leading project (Immich) does differently:
 a middle layer of real-database tests, frontend component tests, e2e against
@@ -224,7 +224,7 @@ measures the domain libraries only.
 
 ### OpenSSF
 
-Open Garden follows the [Open Source Security Foundation](https://openssf.org/)
+Hedgerow follows the [Open Source Security Foundation](https://openssf.org/)
 guidance. Status from the OpenSSF Scorecard run of November 2026 (overall
 **7.1 / 10**; `scorecard.yml` re-runs weekly and on every push to `main`).
 
@@ -258,10 +258,10 @@ guidance. Status from the OpenSSF Scorecard run of November 2026 (overall
 
 ## Phase 1 — Open plant dataset
 
-### Decision: separate repository `open-garden-data`
+### Decision: separate repository `hedgerow-data`
 
 Decided (November 2026): a separate, public repository,
-[`thedude459/open-garden-data`](https://github.com/thedude459/open-garden-data)
+[`hedgerow-garden/hedgerow-data`](https://github.com/hedgerow-garden/hedgerow-data)
 (created November 2026). Reasons:
 
 - **Different license.** Data is CC0; code has its own license. Separate repos
@@ -282,7 +282,7 @@ changed."
 
 The data side (schema, which crops come first, sources and their licenses,
 how contributions are reviewed, and the release plan) lives in the data
-repository's [ROADMAP.md](https://github.com/thedude459/open-garden-data/blob/main/ROADMAP.md).
+repository's [ROADMAP.md](https://github.com/hedgerow-garden/hedgerow-data/blob/main/ROADMAP.md).
 This roadmap sets the order of work across both repositories; each app step
 names the dataset version it needs:
 
@@ -371,7 +371,7 @@ merged into one fruit garden ([ADR 0042](adr/0042-fruit-gardens.md)).
 
 ### Plant-data issues
 
-**Done:** [`open-garden-data`](https://github.com/thedude459/open-garden-data)
+**Done:** [`hedgerow-data`](https://github.com/hedgerow-garden/hedgerow-data)
 exists (schema, validator, release workflow, one example crop). The
 `plant-data` issue form moved there; this repository's issue chooser links to
 it. There were no open `plant-data` issues to transfer.
@@ -433,7 +433,7 @@ In the app:
    with a test. Plants with no dataset equivalent stay as deprecated rows that
    still display, so no planting loses its plant. Done as migration 0003.
 4. **Done: compatibility check across repositories.** A scheduled app CI job
-   downloads the latest open-garden-data release and runs the importer
+   downloads the latest hedgerow-data release and runs the importer
    against it, so an incompatible data release is caught in days, not when a
    household upgrades. Done as the daily `Dataset compatibility` workflow.
 5. **Follow dataset deprecations.** When a crop is marked `deprecated` with
@@ -494,7 +494,7 @@ Findings from running the Docker stack (desktop 1280×800 and mobile
 | 7 | Explicit Save layout with an "Unsaved changes" badge and a leave guard. | **Done ([ADR 0031](adr/0031-plan-autosave-with-undo.md)):** the plan saves itself shortly after each edit, with a status line (Saving…, All changes saved, or Not saved and why, with Retry) and Undo (button or Ctrl/Cmd+Z). Confirmed deletes happen at once and are not undone. Plan edits still need a connection; the offline queue for plantings is unchanged. |
 | 8 | Configuration mixes season close, companions, name, size, address, zone, frost (month numbers 1–12), members, delete. | **Done:** sections with links at the top: Property (name, notes, size) · Location & climate (address, map, zone, frost dates, temperatures) · Members · Seasons · Leave or delete; month names. The address fills the climate in; the fields stay editable to override it, and **Use this address's climate** fills it in again from the saved address. |
 | 9 | Companions are entered by hand per garden. | **Done ([ADR 0030](adr/0030-companion-pairs-from-the-dataset.md)):** the dataset's pairs show in the planner beside household pairs (a household pair wins) and on plant pages with benefits, evidence, and where each was shown, nearest the member's property zones first. Shown automatically from the catalog in the planner and plant page, with each pair's benefits (deters pests, attracts beneficials, fixes nitrogen, …) and evidence level (research, extension, traditional) so lore is labelled as lore; household overrides stay possible. |
-| 10 | Catalog shows letter-in-a-square avatars, no images, thin detail page (type, zones, sun, water, maturity, spacing), only action is favorite. | **Filters done:** family, and "can sow this week at" a chosen property (a crop whose indoor start, sowing, planting, or fall sowing window there opens in the next seven days; the server works it out, so it needs a connection). **Sowing timeline done:** the plant page lays out when to start indoors, sow, plant out, sow for fall, and harvest at a chosen property, across the months with today marked, worked out on the device from that property's frost dates or monthly temperatures (so it works offline), with "Add to plan" to put the crop on that property's calendar. **Varieties done:** the plant page links to the other catalog entries of the same crop (the crop and its varieties), each with its days to maturity and spacing. **Icons done:** each crop shows its own colour icon in the catalog, the bed plant panel, and the plant page, from an icon set kept in open-garden-data (`icons/`, CC0) that continues OpenFarm's open-crop-icons, credited there, with a style guide for new icons; 51 of the 58 crops come from that project and 7 were drawn to match. Plants without one show a generic plant or flower. Companions on the plant page are done (ADR 0030). A separate season filter is left out: "can sow now" answers the same question for a real place. |
+| 10 | Catalog shows letter-in-a-square avatars, no images, thin detail page (type, zones, sun, water, maturity, spacing), only action is favorite. | **Filters done:** family, and "can sow this week at" a chosen property (a crop whose indoor start, sowing, planting, or fall sowing window there opens in the next seven days; the server works it out, so it needs a connection). **Sowing timeline done:** the plant page lays out when to start indoors, sow, plant out, sow for fall, and harvest at a chosen property, across the months with today marked, worked out on the device from that property's frost dates or monthly temperatures (so it works offline), with "Add to plan" to put the crop on that property's calendar. **Varieties done:** the plant page links to the other catalog entries of the same crop (the crop and its varieties), each with its days to maturity and spacing. **Icons done:** each crop shows its own colour icon in the catalog, the bed plant panel, and the plant page, from an icon set kept in hedgerow-data (`icons/`, CC0) that continues OpenFarm's open-crop-icons, credited there, with a style guide for new icons; 51 of the 58 crops come from that project and 7 were drawn to match. Plants without one show a generic plant or flower. Companions on the plant page are done (ADR 0030). A separate season filter is left out: "can sow now" answers the same question for a real place. |
 | 11 | Property cards say "0 placements" and show only zone. | **Done:** each card draws a small plan of the property and its beds (outlines come with the list, in the same batched query as the counts, ADR 0013), counts "plants in beds", and names the most urgent task from Today (overdue, then today, then this week). |
 | 12 | Mobile: the floating Menu button overlaps the page title. Overview stacks all create forms under the canvas. | **Header done:** on mobile a sticky top bar holds Menu and the property name, in the page flow, so it never covers a heading. **Still to do:** the canvas becomes view-first with a bottom sheet for actions. |
 | 13 | Vocabulary varies: Transplant View, Planting tray, Direct seed, placements. | **Glossary done** (`AGENTS.md`): "Planting tray" is now "Waiting transplants" (a tray is only a greenhouse seed tray), "Transplant View" is "Transplants", and property cards say "plants in beds". **Still to do:** fold Transplants into a "Seed starting" section of Calendar. |
@@ -587,8 +587,8 @@ each against the other phases):
      ranges from the dataset.
    - **Out:** each bed's water deficit, current crop coefficient, and next
      watering are published as Home Assistant sensors, so Smart Irrigation,
-     NeverDry, or a household's own automation drives the valves. Open Garden
-     plans and tracks; Home Assistant controls hardware. Open Garden does not
+     NeverDry, or a household's own automation drives the valves. Hedgerow
+     plans and tracks; Home Assistant controls hardware. Hedgerow does not
      drive valves itself.
    - Readings and published values are property data, under the same
      membership rules as everything else.
@@ -642,7 +642,7 @@ each against the other phases):
 ## Implementation order
 
 The one order of work across this repository and
-[open-garden-data](https://github.com/thedude459/open-garden-data/blob/main/ROADMAP.md),
+[hedgerow-data](https://github.com/hedgerow-garden/hedgerow-data/blob/main/ROADMAP.md),
 re-prioritized after the November 2026 review (below). It assumes a household
 install for a household and a few friends, used mostly on a computer, with
 gardening depth and polish first. Work on the lowest open step first; steps
@@ -679,7 +679,7 @@ the whole lockfile.
 | Order | Work | Why this order |
 |---|---|---|
 | 1 | **Done.** Quick wins from the review: zod out of the browser bundle (`shared-types` is marked side-effect free; first load 188 → 109 kB compressed, and the initial budget now fails above 550 kB); failed sign-ins limited per address (5) and IP (30) per 15 minutes; expired sessions deleted on each sign-in; the layout load test removes its user and plant | Small, independent, and each fixes something measured in the review (below). |
-| 2 | **Done (data repo).** Data quality checks and release notes ([data roadmap](https://github.com/thedude459/open-garden-data/blob/main/ROADMAP.md#data-quality-checks)) | Guard rails before v0.2's data goes in; Claude drafts v0.2 and the maintainer reviews, so the checks catch slips. |
+| 2 | **Done (data repo).** Data quality checks and release notes ([data roadmap](https://github.com/hedgerow-garden/hedgerow-data/blob/main/ROADMAP.md#data-quality-checks)) | Guard rails before v0.2's data goes in; Claude drafts v0.2 and the maintainer reviews, so the checks catch slips. |
 | 3 | **Done (data repo).** Dataset v0.2 in small releases: (a) v0.2.0: `soilPh`, fall sowing, hot pepper; (b) v0.2.1: crop coefficients; (c) v0.2.2: companion plants as crops and companion pairs with benefits, evidence, and sources | Unblocks soil-test advice, watering by water balance, and companion advice. Small releases keep each review short. |
 | 4 | **Done.** The app reads each v0.2 release as it lands. **v0.2.0 done:** the bundled catalog is v0.2.0; soil pH is stored and shown on plant pages; a fall sowing window shows on the calendar and Today where the property has frost dates. **v0.2.1 done:** crop coefficients (Kc) and growth-stage days stored and shown on plant pages, ready for watering by water balance (Phase 4 item 4). **v0.2.2 done:** companion pairs and each plant's crop id, read into the planner and plant pages (step 6); a `crop_id` column on plants met the need a `crops` table was planned for ([ADR 0030](adr/0030-companion-pairs-from-the-dataset.md)). **v0.2.3 done:** crop coefficients for twelve more crops and two sowing soil temperatures, with no code change; the catalog check now accepts releases the data repo's workflow signs on `main`. **v0.3.0 done:** 32 more vegetables and herbs (90 crops) and their icons, with no code change; **v0.3.1 done:** 17 fruits and nuts (107 crops) and their icons, read into fruit gardens ([ADR 0042](adr/0042-fruit-gardens.md)), with no further code change | The data is only useful once the app reads it. |
 | 5 | **Done.** Make the web app testable and sturdy. **End-to-end gaps done (#178):** browser tests for signing out, undoing a completed task, a household companion pair replacing the dataset's, closing a season, and starting seedlings in a greenhouse tray; live HTTP tests for logout, areas and trays, bed edits, the transplants list, task undo, and seasons, each checking viewer 403 and stranger 404. Writing them fixed a bug: tray seedlings vanished from Bed View's waiting transplants. **Then:** (a) **done:** an expired or ended session sends the person to sign-in with a notice, then back to the page they were on, instead of showing empty states such as "No properties yet"; (b) **done:** Angular component tests run under Angular's Vitest runner (`npx nx test web`, in `verify`), with the first for the login page, the session interceptor, and the plant page; next, tests for each large page as it is split; (c) **done:** split the 700–1,200-line pages as they get tests; Settings is split into its property form plus season, members, and leave-or-delete sections (807 to 458 lines), each with component tests; Plantings is split into the list, an add section (catalog, favorites, tray), and one editor per planting (693 to 363 lines), with component tests for all three; Bed View is split into the bed plan plus a plant panel and an "In this bed" list (809 to 610 lines), with component tests for each and the page; Layout (Garden Overview) is split into the plan and toolbar plus the new-bed and new-walkway forms, a selected-bed inspector, and the beds and walkways lists (1,164 to 772 lines), with component tests for each and the page; the Plan canvas's drawing geometry (grid, fit margins, plan extent, bed under a point, drop target) moved to `garden-layout/plan-drawing` with unit tests (1,017 to 914 lines); its pointer handling stays, covered by the planner browser tests. Along the way: the CI e2e job went from about 7 to about 4.5 minutes (#194, [ADR 0014](adr/0014-e2e-test-streamline.md)), and bugs and flaky tests are tracked as GitHub issues (`bug`, `flaky-test`) | Polish (step 7) rewrites these pages; tests first keep that safe. A lapsed session that looks like an empty account is the first thing to fix. |
@@ -707,7 +707,7 @@ Measured on `main` after PR #167.
   the Angular Vitest plugin first (step 5). Libraries and the API are well
   covered (most libraries 90%+).
 - **Bundle:** the first load is about 188 kB compressed. The largest
-  initial chunk carries zod, pulled in because `@open-garden/shared-types`
+  initial chunk carries zod, pulled in because `@hedgerow/shared-types`
   re-exports its validation schemas next to the small helpers the web app
   uses (step 1).
 - **Security at household scale:** security headers, CSP, cookie flags,
@@ -744,7 +744,7 @@ Size is a rough guess: S is under a day, M a few days, L longer.
 
 | Idea | Why | Size |
 |---|---|---|
-| **Pipeline:** copy crop icons from the pinned open-garden-data release in the build, instead of keeping a hand-copied set in `apps/web/src/assets/crops/` | A crop's new icon reaches the app with the catalog it belongs to; `crop-icons.ts` would read the list instead of repeating it. Needs releases to ship `icons/` first (data roadmap, before v0.3) | S |
+| **Pipeline:** copy crop icons from the pinned hedgerow-data release in the build, instead of keeping a hand-copied set in `apps/web/src/assets/crops/` | A crop's new icon reaches the app with the catalog it belongs to; `crop-icons.ts` would read the list instead of repeating it. Needs releases to ship `icons/` first (data roadmap, before v0.3) | S |
 | **Pipeline:** generate the app icon PNGs and `favicon.ico` from `assets/mark.svg` in the web build, instead of committing exported files | The exports can drift from the SVG, as the empty `favicon.ico` showed; one source, no manual step | S |
 | **Planting editor:** cap the Planted date at tomorrow, and say a later day goes in Planned for | A future planted date is taken as the plan (ADR 0040); the field could say so instead of the date moving to the other field on save | S |
 | **Pipeline:** have `npm run migrate:generate` run Prettier on the journal and snapshot it writes | drizzle-kit writes them unformatted, and `verify`'s format check failed on PR #230 for it | S |
@@ -755,11 +755,11 @@ Size is a rough guess: S is under a day, M a few days, L longer.
 | **Properties:** ask once on the property page to save the address again for properties made before the country was kept | Pest advice falls back to the nearest region, labelled, until a property has a country (ADR 0045) | S |
 | **Settings:** remember "Show conventional options" per household | The plant page forgets it each view; ADR 0044 allows a household setting if households want one | S |
 | **CI:** run `gardens-load.spec.ts` with the specs that run alone (`E2E_ALONE`), or time it over several runs | Its 50 ms floor for 20 properties failed once locally (72 ms) while other live specs shared the database, and passed four times alone | S |
-| **Pipeline:** a workflow that moves the app to a new open-garden-data release: download the catalog, verify its attestation, update `BUNDLED_CATALOG` and the files, open a pull request | Each data release is followed by this by hand, and data releases are frequent (six from v0.2.1 to v0.3.2) | M |
+| **Pipeline:** a workflow that moves the app to a new hedgerow-data release: download the catalog, verify its attestation, update `BUNDLED_CATALOG` and the files, open a pull request | Each data release is followed by this by hand, and data releases are frequent (six from v0.2.1 to v0.3.2) | M |
 
 ## Licensing
 
-- **Data (`open-garden-data`): CC0-1.0.** Maximally free; compatible with
+- **Data (`hedgerow-data`): CC0-1.0.** Maximally free; compatible with
   OpenFarm (CC0), USDA (public domain), and Wikidata (CC0). Requires
   avoiding share-alike sources.
 - **Code: AGPL-3.0-or-later (decided November 2026).** It keeps the copyleft
@@ -769,7 +769,7 @@ Size is a rough guess: S is under a day, M a few days, L longer.
   sign-off. Contributions are accepted under the same license (state this in
   `CONTRIBUTING.md`).
 - **Icons/artwork:** CC0 if made for the project; otherwise record the
-  license per file. Crop icons are CC0, kept in open-garden-data's `icons/`
+  license per file. Crop icons are CC0, kept in hedgerow-data's `icons/`
   with credits to OpenFarm's open-crop-icons (CC0), which most come from.
 
 ## Open questions

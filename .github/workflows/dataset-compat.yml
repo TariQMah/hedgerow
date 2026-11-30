@@ -1,6 +1,6 @@
 name: Dataset compatibility
 
-# Imports the latest open-garden-data release with this app's importer, so a
+# Imports the latest hedgerow-data release with this app's importer, so a
 # release the app cannot read is caught within a day (ADR 0020).
 on:
   schedule:
@@ -28,7 +28,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "${RUNNER_TEMP}/catalog"
-          gh release download --repo thedude459/open-garden-data \
+          gh release download --repo hedgerow-garden/hedgerow-data \
             --pattern 'open-garden-catalog-*.json' \
             --pattern 'open-garden-catalog-*.json.sigstore.json' \
             --dir "${RUNNER_TEMP}/catalog"

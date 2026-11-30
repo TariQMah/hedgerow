@@ -2,8 +2,10 @@
 
 ## Status
 
-Accepted. The first part, accepting catalogs from both repositories, is in
-this change. The repository moves and the rename follow.
+Accepted and done. Both repositories moved to `hedgerow-garden` before the
+release in step 4.1 went out. No data was released in between, so nothing was
+signed under a name the app would reject. The catalog signer change and the
+rename ship together in 0.4.0.
 
 ## Context
 
@@ -47,6 +49,21 @@ only know the old name would reject it.
       signer.
 5. **The mark** is the seedling in a harvest basket (`docs/design-system.md`).
    It does not depend on the name, so it changes first.
+6. **Names that stored data or published files depend on stay.** Renaming
+   them would cut an existing install off from its data, or break downloads,
+   for no gain a household would see:
+   - the database user, password, and name defaults (`open_garden`), which
+     Postgres only reads when it creates the volume;
+   - the Compose project name `open-garden`, and so the `open-garden_pgdata`
+     volume;
+   - `OPEN_GARDEN_VERSION`, which operators may set in `.env`;
+   - the data releases' file names (`open-garden-catalog-<version>.json`,
+     `open-garden-icons-<version>.zip`), which belong to the data repository
+     and its past releases.
+
+   Everything else uses the new name: the UI, emails, notifications, docs,
+   the `@hedgerow/*` packages, the images (`ghcr.io/hedgerow-garden/hedgerow-*`),
+   and links.
 
 ## Consequences
 

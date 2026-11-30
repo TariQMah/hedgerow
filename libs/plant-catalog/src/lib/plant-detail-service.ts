@@ -3,7 +3,7 @@ import type {
   CatalogPestRepository,
   FavoriteRepository,
   PlantRepository,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 import type {
   CropCoefficientsDto,
   FrostRelativeWeeksDto,
@@ -11,7 +11,7 @@ import type {
   PlantDetailDto,
   PlantStatus,
   PlantType,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { pestsForPlaces, type MemberPlace } from './pest-guidance';
 import { rankCompanions } from './rank-companions';
 

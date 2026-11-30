@@ -3,8 +3,8 @@
 //   docker compose exec api node dist/reset-link.js person@example.com
 //   npm run reset-link -- person@example.com          (from a source checkout)
 import { existsSync } from 'node:fs';
-import { AuthService, RESET_LINK_MS } from '@open-garden/auth';
-import { createDb } from '@open-garden/plant-catalog-data';
+import { AuthService, RESET_LINK_MS } from '@hedgerow/auth';
+import { createDb } from '@hedgerow/plant-catalog-data';
 import { notificationConfig } from '../notifications/notification-config';
 import { resetLink } from './password-reset';
 
@@ -31,7 +31,7 @@ async function main() {
     console.log(
       appUrl
         ? resetLink(appUrl, reset.token)
-        : `${resetLink('', reset.token)}\n(Put the address you open Open Garden at in front, or set APP_URL to get a full link.)`,
+        : `${resetLink('', reset.token)}\n(Put the address you open Hedgerow at in front, or set APP_URL to get a full link.)`,
     );
     console.log(
       `Give it to ${reset.email}. It works once, for ${RESET_LINK_MS / 60_000} minutes, and signs out their other devices.`,

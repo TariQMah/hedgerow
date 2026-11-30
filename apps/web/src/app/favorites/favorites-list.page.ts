@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { plantName } from '@open-garden/shared-types';
+import { plantName } from '@hedgerow/shared-types';
 import { RouterLink } from '@angular/router';
-import type { FavoriteListItemDto } from '@open-garden/shared-types';
+import type { FavoriteListItemDto } from '@hedgerow/shared-types';
 import { FavoritesApiService } from './favorites-api.service';
 
 @Component({

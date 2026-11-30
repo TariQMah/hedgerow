@@ -1,4 +1,4 @@
-import type { GardenLayoutDto, LayoutPlantingDto } from '@open-garden/shared-types';
+import type { GardenLayoutDto, LayoutPlantingDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { hasLayoutChanges, layoutChanges, layoutPutBody, restoreLayout } from './layout-changes';
 

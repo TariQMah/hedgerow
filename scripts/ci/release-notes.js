@@ -21,8 +21,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const PRODUCT = 'Open Garden';
-const REPO_URL = 'https://github.com/thedude459/open-garden';
+const PRODUCT = 'Hedgerow';
+const REPO_URL = 'https://github.com/hedgerow-garden/hedgerow';
 const SECTIONS = [
   'Summary',
   'New features',

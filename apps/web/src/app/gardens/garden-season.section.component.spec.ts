@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import type { SeasonDto } from '@open-garden/shared-types';
+import type { SeasonDto } from '@hedgerow/shared-types';
 import { describe, expect, it, vi } from 'vitest';
 import { NoticeService } from '../ui/notice.service';
 import { CalendarApiService } from './calendar-api.service';

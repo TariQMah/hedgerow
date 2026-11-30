@@ -64,7 +64,7 @@ function selfcheck() {
       process.exit(1);
     }
   };
-  const issue = '# https://github.com/thedude459/open-garden/issues/1';
+  const issue = '# https://github.com/hedgerow-garden/hedgerow/issues/1';
   assert(problems('# only comments\n', today).length === 0, 'comments only');
   assert(
     problems(`${issue}\nCVE-2026-113425 exp:2026-12-20\nCVE-2026-121810 exp:2026-12-22\n`, today)

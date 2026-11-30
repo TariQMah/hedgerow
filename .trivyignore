@@ -5,7 +5,7 @@
 # is a comment line with the tracking issue's URL, then the id and an expiry
 # at most 30 days ahead:
 #
-#   # https://github.com/thedude459/open-garden/issues/123
+#   # https://github.com/hedgerow-garden/hedgerow/issues/123
 #   CVE-2026-123456 exp:2026-12-20
 #
 # Once the date passes, the scan fails on it again. CI checks every entry

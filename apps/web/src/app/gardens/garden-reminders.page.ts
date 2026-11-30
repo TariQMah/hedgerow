@@ -1,5 +1,5 @@
-import { formatDay } from '@open-garden/web-ui';
-import { CARE_VERBS, plantName } from '@open-garden/shared-types';
+import { formatDay } from '@hedgerow/web-ui';
+import { CARE_VERBS, plantName } from '@hedgerow/shared-types';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RemindersApiService, RemindersColdOfflineError } from './reminders-api.service';
@@ -9,7 +9,7 @@ import { type ClientReminderItem, type ClientReminderList } from './reminders-of
 import { rainForDeviceDay } from './garden-reminders-cache.service';
 import { AuthApiService } from '../auth/auth-api.service';
 import { waterNote } from './water-note';
-import { gramsFromInput, weightUnit } from '@open-garden/garden-layout';
+import { gramsFromInput, weightUnit } from '@hedgerow/garden-layout';
 import { errorMessage } from '../ui/error-message';
 @Component({
   standalone: true,

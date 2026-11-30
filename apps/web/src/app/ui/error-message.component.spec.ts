@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { describe, expect, it } from 'vitest';
-import { domainError } from '@open-garden/shared-types';
+import { domainError } from '@hedgerow/shared-types';
 import { apiMessage, errorMessage, UserFacingError } from './error-message';
 
 const apiError = (error: unknown, status = 400) =>

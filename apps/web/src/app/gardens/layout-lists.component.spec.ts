@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import type { LayoutAreaDto, LayoutBedDto } from '@open-garden/shared-types';
+import type { LayoutAreaDto, LayoutBedDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { LayoutBedsList, LayoutWalkwaysList } from './layout-lists';
 import { settled } from '../settled';

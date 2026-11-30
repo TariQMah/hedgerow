@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import type { DBSchema } from 'idb';
-import type { AreaKind, PageDto, PlantDetailDto, PlantSummaryDto } from '@open-garden/shared-types';
-import { allowsPlant } from '@open-garden/shared-types';
+import type { AreaKind, PageDto, PlantDetailDto, PlantSummaryDto } from '@hedgerow/shared-types';
+import { allowsPlant } from '@hedgerow/shared-types';
 import { withCompanionDefaults } from './cached-detail';
 import { deviceStore } from '../device-data';
 

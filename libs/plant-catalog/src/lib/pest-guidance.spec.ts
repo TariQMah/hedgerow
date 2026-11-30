@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CatalogPestDto, PestRegionDto } from '@open-garden/shared-types';
+import type { CatalogPestDto, PestRegionDto } from '@hedgerow/shared-types';
 import { pestsForPlaces } from './pest-guidance';
 
 const none = { cultural: [], physical: [], biological: [], organic: [], conventional: [] };

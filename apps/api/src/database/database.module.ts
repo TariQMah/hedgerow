@@ -6,7 +6,7 @@ import {
   Module,
   type OnApplicationShutdown,
 } from '@nestjs/common';
-import { createDb } from '@open-garden/plant-catalog-data';
+import { createDb } from '@hedgerow/plant-catalog-data';
 import { DATABASE, DB_POOL } from './database.tokens';
 
 /** Ends the pool's connections once Nest has stopped taking requests. */
@@ -34,7 +34,7 @@ export class ClosePoolOnShutdown implements OnApplicationShutdown {
         }
         const logger = new Logger('DatabasePool');
         const { db, pool } = createDb(url, {
-          applicationName: 'open-garden-api',
+          applicationName: 'hedgerow-api',
           // A request's query should take milliseconds; 30 s means something is stuck.
           statementTimeoutMs: 30_000,
           onPoolError: (error) =>

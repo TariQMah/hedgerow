@@ -25,7 +25,7 @@ describe.skipIf(!liveEnabled || !databaseUrl || !reconnectEnabled)(
         // that passed the filter; in WHERE, Postgres may call it on every row.
         const killed = await admin.query<{ terminated: boolean }>(
           `select pg_terminate_backend(pid) as terminated from pg_stat_activity
-          where application_name = 'open-garden-api' and pid <> pg_backend_pid()`,
+          where application_name = 'hedgerow-api' and pid <> pg_backend_pid()`,
         );
         expect(killed.rows.filter((row) => row.terminated).length).toBeGreaterThan(0);
       } finally {

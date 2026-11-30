@@ -1,4 +1,4 @@
-import type { GardenRole, LayoutPutDto, SoilTestDto } from '@open-garden/shared-types';
+import type { GardenRole, LayoutPutDto, SoilTestDto } from '@hedgerow/shared-types';
 import { LayoutService } from './layout-service';
 
 const tomato = {

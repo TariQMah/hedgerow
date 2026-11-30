@@ -1,6 +1,6 @@
-# Deploying Open Garden
+# Deploying Hedgerow
 
-The [README](../README.md#install-with-docker) gets Open Garden running in four
+The [README](../README.md#install-with-docker) gets Hedgerow running in four
 steps. This page is the reference for everything after that: configuration,
 reaching it from other devices, HTTPS, backups, and upgrades. It applies to any
 Docker host — a laptop, a home server or NAS, or a cloud VM.
@@ -9,8 +9,8 @@ Docker host — a laptop, a home server or NAS, or a cloud VM.
 
 | Container | Image | Purpose |
 |---|---|---|
-| `web` | `ghcr.io/thedude459/open-garden-web` (nginx, runs as uid 101) | Serves the app and proxies `/api` to the API. Published on port **8080**. |
-| `api` | `ghcr.io/thedude459/open-garden-api` (Node, runs as uid 1000) | REST API. On start it waits for the database, applies pending migrations, and loads the plant catalog on first boot. Not published. |
+| `web` | `ghcr.io/hedgerow-garden/hedgerow-web` (nginx, runs as uid 101) | Serves the app and proxies `/api` to the API. Published on port **8080**. |
+| `api` | `ghcr.io/hedgerow-garden/hedgerow-api` (Node, runs as uid 1000) | REST API. On start it waits for the database, applies pending migrations, and loads the plant catalog on first boot. Not published. |
 | `postgres` | `postgres:16-alpine` | Data, in the `open-garden_pgdata` volume. Not published. |
 
 All three start with `docker compose up -d` and restart automatically unless
@@ -29,14 +29,14 @@ Release images carry an SBOM and signed build provenance. With the
 [GitHub CLI](https://cli.github.com/):
 
 ```bash
-gh attestation verify oci://ghcr.io/thedude459/open-garden-api:0.1.0 --owner thedude459
+gh attestation verify oci://ghcr.io/hedgerow-garden/hedgerow-api:0.1.0 --owner hedgerow-garden
 ```
 
 From the next release on, the release's `compose.yaml` is signed too
 (`compose.yaml.sigstore.json` beside it). In the folder you downloaded it to:
 
 ```bash
-gh attestation verify compose.yaml --owner thedude459
+gh attestation verify compose.yaml --owner hedgerow-garden
 ```
 
 ## Configuration
@@ -54,7 +54,7 @@ variables in your host's Docker UI (common on a NAS). Never commit a real `.env`
 | `WEB_HOST` | `127.0.0.1` | Address the web port binds to on the host. `0.0.0.0` makes it reachable from other devices. |
 | `WEB_PORT` | `8080` | Host port for the web container. |
 | `COOKIE_SECURE` | `false` | Set `true` when people reach the app over HTTPS, so the session cookie is only sent over TLS. |
-| `PLANT_CATALOG_FILE` | unset | Not needed: the image bundles the [open-garden-data](https://github.com/thedude459/open-garden-data/releases) release it was tested with and imports it when the API starts. To use a newer release before the app ships it, mount `open-garden-catalog-<version>.json` and its `open-garden-catalog-<version>.json.sigstore.json` (both from the release) into the API container and set this to the JSON file's path. A file whose provenance attestation does not verify, or that does not match the schema, fails that import and nothing changes. |
+| `PLANT_CATALOG_FILE` | unset | Not needed: the image bundles the [hedgerow-data](https://github.com/hedgerow-garden/hedgerow-data/releases) release it was tested with and imports it when the API starts. To use a newer release before the app ships it, mount `open-garden-catalog-<version>.json` and its `open-garden-catalog-<version>.json.sigstore.json` (both from the release) into the API container and set this to the JSON file's path. A file whose provenance attestation does not verify, or that does not match the schema, fails that import and nothing changes. |
 | `CLIMATE_SOURCE` | `open-meteo` | Where a property's zone, frost dates, and monthly temperatures come from. `open-meteo` uses Open-Meteo's historical weather and falls back to NASA POWER when it is unreachable; `nasa-power` uses NASA POWER only (public domain, no usage limits), for installs whose use does not fit Open-Meteo's non-commercial terms. Watering still uses Open-Meteo's forecast for rain and evapotranspiration. |
 | `REMINDER_HOUR` | `7` | Hour of the day (0–23) the daily reminders go out, in the API container's time zone. |
 | `LOG_LEVEL` | `log` | How much the API logs: `error`, `warn`, `log`, `debug` (adds per-request timings and health checks), or `verbose`. |
@@ -134,7 +134,7 @@ Everything is in Postgres. Back up with `pg_dump`, which works while the app is
 running:
 
 ```bash
-docker compose exec -T postgres pg_dump -U open_garden -Fc open_garden > open-garden-$(date +%F).dump
+docker compose exec -T postgres pg_dump -U open_garden -Fc open_garden > hedgerow-$(date +%F).dump
 ```
 
 Keep copies somewhere other than this machine. To restore a dump, stop the API
@@ -142,7 +142,7 @@ first, then load it over the current data:
 
 ```bash
 docker compose stop api web
-docker compose exec -T postgres pg_restore -U open_garden -d open_garden --clean --if-exists < open-garden-2026-11-08.dump
+docker compose exec -T postgres pg_restore -U open_garden -d open_garden --clean --if-exists < hedgerow-2026-11-08.dump
 docker compose up -d
 ```
 
@@ -153,7 +153,7 @@ Use your own user and database names if you changed `POSTGRES_USER` or
 
 ```bash
 docker compose exec -T postgres pg_dump -U open_garden -Fc open_garden > before-upgrade.dump
-curl -fsSLO https://github.com/thedude459/open-garden/releases/latest/download/compose.yaml
+curl -fsSLO https://github.com/hedgerow-garden/hedgerow/releases/latest/download/compose.yaml
 docker compose up -d
 ```
 
@@ -196,7 +196,7 @@ docker compose exec api node dist/reset-link.js person@example.com
 ```
 
 It prints the link (with `APP_URL` in front when set; otherwise put the
-address you open Open Garden at in front of the path). Using the link signs
+address you open Hedgerow at in front of the path). Using the link signs
 that person out everywhere. A member who still knows their password changes it
 on the **Account** page, which also has **Delete account**.
 

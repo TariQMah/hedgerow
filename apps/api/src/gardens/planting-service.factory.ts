@@ -10,14 +10,14 @@ import {
   transactionOn,
   YearRecordRepository,
   type AppDatabase,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 import {
   BedService,
   domainError,
   PlantingService,
   SoilTestService,
-} from '@open-garden/seasonal-plantings';
-import { soilTestCreateSchema, type SoilTestCreateDto } from '@open-garden/shared-types';
+} from '@hedgerow/seasonal-plantings';
+import { soilTestCreateSchema, type SoilTestCreateDto } from '@hedgerow/shared-types';
 
 export function openPlantingService(db: AppDatabase) {
   const memberships = new GardenMembershipRepository(db);

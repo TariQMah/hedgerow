@@ -34,7 +34,7 @@ import { SOURCE_CODE_URL } from './source-link';
             >
               Menu
             </button>
-            <span class="mobile-bar-title">{{ gardenId() ? gardenName() : 'Open Garden' }}</span>
+            <span class="mobile-bar-title">{{ gardenId() ? gardenName() : 'Hedgerow' }}</span>
           </header>
           @if (menuOpen()) {
             <button
@@ -47,7 +47,7 @@ import { SOURCE_CODE_URL } from './source-link';
           <aside class="sidebar" [class.open]="menuOpen()">
             <a class="nav-brand" routerLink="/today">
               <img src="assets/mark.svg" alt="" width="32" height="32" />
-              <h1 class="brand-name">Open Garden</h1>
+              <h1 class="brand-name">Hedgerow</h1>
             </a>
             <div class="sidebar-body">
               <nav class="side-nav" aria-label="Primary">
@@ -168,7 +168,7 @@ import { SOURCE_CODE_URL } from './source-link';
         <header class="app-bar">
           <a class="nav-brand" routerLink="/login">
             <img src="assets/mark.svg" alt="" width="32" height="32" />
-            <h1 class="brand-name">Open Garden</h1>
+            <h1 class="brand-name">Hedgerow</h1>
           </a>
           <span class="app-bar-end">
             <a routerLink="/login" routerLinkActive="active">Login</a>

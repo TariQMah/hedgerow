@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { LayoutBedDto, LayoutPlantingDto } from '@open-garden/shared-types';
+import type { LayoutBedDto, LayoutPlantingDto } from '@hedgerow/shared-types';
 import { applyPlantingDrop, plantingDropOutcome } from './drop';
 
 const east: LayoutBedDto = {

@@ -1,6 +1,7 @@
 {
-  "name": "Open Garden",
-  "short_name": "OpenGarden",
+  "name": "Hedgerow",
+  "short_name": "Hedgerow",
+  "description": "Garden planner guided by extension research",
   "theme_color": "#2f5d3a",
   "background_color": "#e8efe4",
   "display": "standalone",

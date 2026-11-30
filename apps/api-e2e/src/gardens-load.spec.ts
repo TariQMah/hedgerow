@@ -4,9 +4,9 @@ import {
   GardenMembershipRepository,
   GardenRepository,
   users,
-} from '@open-garden/plant-catalog-data';
-import { WASHINGTON_PLACE } from '@open-garden/garden-place';
-import { GardenService } from '@open-garden/gardens';
+} from '@hedgerow/plant-catalog-data';
+import { WASHINGTON_PLACE } from '@hedgerow/garden-place';
+import { GardenService } from '@hedgerow/gardens';
 
 const databaseUrl = process.env['DATABASE_URL'];
 

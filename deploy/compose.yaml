@@ -1,11 +1,11 @@
-# Open Garden — install from published images.
+# Hedgerow — install from published images.
 #
 # Each GitHub Release attaches this file as compose.yaml with its version
 # pinned. Put it in a folder with a .env file (see the README) and run:
 #
 #   docker compose up -d
 #
-# Settings: https://github.com/thedude459/open-garden/blob/main/docs/deploy.md
+# Settings: https://github.com/hedgerow-garden/hedgerow/blob/main/docs/deploy.md
 # To build the images from source instead, use docker-compose.yml in the repository.
 name: open-garden
 
@@ -27,7 +27,7 @@ services:
       retries: 10
 
   api:
-    image: ghcr.io/thedude459/open-garden-api:${OPEN_GARDEN_VERSION:-latest}
+    image: ghcr.io/hedgerow-garden/hedgerow-api:${OPEN_GARDEN_VERSION:-latest}
     restart: unless-stopped
     # A small init as PID 1 passes the stop signal on to Node, so the API
     # finishes its requests and closes its database pool before it exits.
@@ -47,7 +47,7 @@ services:
         condition: service_healthy
 
   web:
-    image: ghcr.io/thedude459/open-garden-web:${OPEN_GARDEN_VERSION:-latest}
+    image: ghcr.io/hedgerow-garden/hedgerow-web:${OPEN_GARDEN_VERSION:-latest}
     restart: unless-stopped
     cap_drop: [ALL]
     security_opt: ['no-new-privileges:true']

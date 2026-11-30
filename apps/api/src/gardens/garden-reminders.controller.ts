@@ -9,15 +9,15 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import type { AuthUser } from '@open-garden/auth';
-import { CareReminderService, domainError } from '@open-garden/care-reminders';
-import { PlantingService } from '@open-garden/seasonal-plantings';
-import type { AppDatabase } from '@open-garden/plant-catalog-data';
+import type { AuthUser } from '@hedgerow/auth';
+import { CareReminderService, domainError } from '@hedgerow/care-reminders';
+import { PlantingService } from '@hedgerow/seasonal-plantings';
+import type { AppDatabase } from '@hedgerow/plant-catalog-data';
 import {
   asOfQuerySchema,
   pestMutationSchema,
   reminderMutationSchema,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';
 import { GardenMembershipGuard } from './garden-membership.guard';

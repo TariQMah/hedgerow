@@ -1,4 +1,4 @@
-import type { CatalogPestDto } from '@open-garden/shared-types';
+import type { CatalogPestDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { deriveScoutTasks, stagesOn, type ScoutPlantingInput } from './derive-scout';
 

@@ -7,8 +7,8 @@ import {
   createParamDecorator,
 } from '@nestjs/common';
 import type { Request } from 'express';
-import type { AuthUser } from '@open-garden/auth';
-import { AuthService } from '@open-garden/auth';
+import type { AuthUser } from '@hedgerow/auth';
+import { AuthService } from '@hedgerow/auth';
 
 export const CURRENT_USER = 'currentUser';
 

@@ -10,14 +10,14 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import type { AuthUser } from '@open-garden/auth';
-import { FavoritesService } from '@open-garden/plant-favorites';
+import type { AuthUser } from '@hedgerow/auth';
+import { FavoritesService } from '@hedgerow/plant-favorites';
 import {
   FavoriteRepository,
   PlantRepository,
   type AppDatabase,
-} from '@open-garden/plant-catalog-data';
-import { domainError, favoriteMutationSchema } from '@open-garden/shared-types';
+} from '@hedgerow/plant-catalog-data';
+import { domainError, favoriteMutationSchema } from '@hedgerow/shared-types';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';
 import { idOf } from '../common/ids';

@@ -1,6 +1,6 @@
-import { AREA_TYPES, type AreaKind } from '@open-garden/shared-types';
+import { AREA_TYPES, type AreaKind } from '@hedgerow/shared-types';
 
-import { domainError } from '@open-garden/shared-types';
+import { domainError } from '@hedgerow/shared-types';
 
 export { domainError };
 

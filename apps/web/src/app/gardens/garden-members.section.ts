@@ -1,6 +1,6 @@
 import { Component, inject, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import type { GardenDetailDto, GardenRole } from '@open-garden/shared-types';
+import type { GardenDetailDto, GardenRole } from '@hedgerow/shared-types';
 import { NoticeService } from '../ui/notice.service';
 import { GardensApiService } from './gardens-api.service';
 import { errorMessage } from '../ui/error-message';

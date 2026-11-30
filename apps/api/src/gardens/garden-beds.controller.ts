@@ -11,10 +11,10 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import type { AuthUser } from '@open-garden/auth';
-import { domainError } from '@open-garden/seasonal-plantings';
-import type { AppDatabase } from '@open-garden/plant-catalog-data';
-import { bedCreateSchema, bedPatchSchema } from '@open-garden/shared-types';
+import type { AuthUser } from '@hedgerow/auth';
+import { domainError } from '@hedgerow/seasonal-plantings';
+import type { AppDatabase } from '@hedgerow/plant-catalog-data';
+import { bedCreateSchema, bedPatchSchema } from '@hedgerow/shared-types';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';
 import { GardenMembershipGuard } from './garden-membership.guard';

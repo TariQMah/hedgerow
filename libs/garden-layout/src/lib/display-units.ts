@@ -1,4 +1,4 @@
-import type { Units } from '@open-garden/shared-types';
+import type { Units } from '@hedgerow/shared-types';
 
 export const INCHES_PER_FOOT = 12;
 

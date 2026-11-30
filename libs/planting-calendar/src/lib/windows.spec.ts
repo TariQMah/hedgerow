@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { computeWindows, seasonYear, sowingPlan, windowsAvailable } from './windows';
-import type { GrowingGuidanceDto } from '@open-garden/shared-types';
+import type { GrowingGuidanceDto } from '@hedgerow/shared-types';
 
 const tomatoGuidance: GrowingGuidanceDto = {
   indoorStart: { frostAnchor: 'last', weeksEarliest: -8, weeksLatest: -6 },

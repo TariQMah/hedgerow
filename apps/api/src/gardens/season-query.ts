@@ -1,5 +1,5 @@
-import { domainError } from '@open-garden/garden-layout';
-import { seasonQuerySchema } from '@open-garden/shared-types';
+import { domainError } from '@hedgerow/garden-layout';
+import { seasonQuerySchema } from '@hedgerow/shared-types';
 
 /** The `season` query parameter (ADR 0040), or undefined for the current season. */
 export function season(raw: string | undefined): number | undefined {

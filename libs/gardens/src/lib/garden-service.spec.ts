@@ -4,7 +4,7 @@ import {
   HONOLULU_PLACE,
   MAIN_STREET_PLACES,
   WASHINGTON_PLACE,
-} from '@open-garden/garden-place';
+} from '@hedgerow/garden-place';
 import { createGardenMemory } from './test-memory';
 
 describe('GardenService', () => {

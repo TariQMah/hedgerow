@@ -1,4 +1,4 @@
-import type { CalendarWindowsDto, MonthDayDto, SeasonalWindowDto } from '@open-garden/shared-types';
+import type { CalendarWindowsDto, MonthDayDto, SeasonalWindowDto } from '@hedgerow/shared-types';
 import { mdKey } from './month-day';
 
 export function overlapsThisWeek(

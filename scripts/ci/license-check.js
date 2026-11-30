@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Fail when a production dependency (anything shipped in the images) uses a
-// license outside the allow-list. Open Garden is AGPL-3.0-or-later; these
+// license outside the allow-list. Hedgerow is AGPL-3.0-or-later; these
 // licenses can all be combined with it. Development-only packages are skipped.
 // Run after `npm ci` so packages missing a license in the lockfile can be read
 // from node_modules (older packages use a `licenses` array the lockfile omits).

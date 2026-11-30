@@ -6,7 +6,7 @@ import type {
   PipelineRunListDto,
   PipelineRunSourceDto,
   PipelineRunSummaryDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 
 const API = '/api';
 

@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import type { Units } from '@open-garden/shared-types';
+import type { Units } from '@hedgerow/shared-types';
 import { clearDeviceData, recordDeviceOwner } from '../device-data';
 
 const API = '/api';

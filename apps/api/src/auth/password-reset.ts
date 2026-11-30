@@ -1,4 +1,4 @@
-import { RESET_LINK_MS } from '@open-garden/auth';
+import { RESET_LINK_MS } from '@hedgerow/auth';
 
 /** The web page a reset link opens; `appUrl` is the APP_URL setting. */
 export function resetLink(appUrl: string, token: string): string {
@@ -9,9 +9,9 @@ export function resetLink(appUrl: string, token: string): string {
 export function resetEmail(link: string): { subject: string; text: string } {
   const minutes = RESET_LINK_MS / 60_000;
   return {
-    subject: 'Reset your Open Garden password',
+    subject: 'Reset your Hedgerow password',
     text: [
-      'Someone asked to reset the password for your Open Garden account.',
+      'Someone asked to reset the password for your Hedgerow account.',
       '',
       `To choose a new password, open this link within ${minutes} minutes:`,
       link,

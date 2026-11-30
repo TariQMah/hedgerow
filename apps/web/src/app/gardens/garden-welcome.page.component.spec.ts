@@ -5,7 +5,7 @@ import type {
   GardenDetailDto,
   PlantListQueryDto,
   PlantSummaryDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { describe, expect, it, vi } from 'vitest';
 import { AuthApiService } from '../auth/auth-api.service';
 import { PlantsApiService } from '../plants/plants-api.service';

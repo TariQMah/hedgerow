@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
-import type { TransplantListDto } from '@open-garden/shared-types';
+import type { TransplantListDto } from '@hedgerow/shared-types';
 import { describe, expect, it, vi } from 'vitest';
 import { PlantsApiService } from '../plants/plants-api.service';
 import { GardenTransplantsPage } from './garden-transplants.page';

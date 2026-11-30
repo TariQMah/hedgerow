@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import type { DBSchema } from 'idb';
-import type { ReminderListDto } from '@open-garden/shared-types';
+import type { ReminderListDto } from '@hedgerow/shared-types';
 import { deviceStore } from '../device-data';
 
 export function deviceToday(): string {

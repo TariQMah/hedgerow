@@ -1,4 +1,4 @@
-import type { SoilTestDto } from '@open-garden/shared-types';
+import type { SoilTestDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { placementNotes } from './placement-notes';
 import { phAdvice, soilTestNotes, testForBed } from './soil-advice';

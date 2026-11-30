@@ -1,4 +1,4 @@
-import type { ReminderItemDto } from '@open-garden/shared-types';
+import type { ReminderItemDto } from '@hedgerow/shared-types';
 
 export const RAIN_NOTE = "Rain expected — you don't need to water.";
 const RAIN_MM = 2.5;

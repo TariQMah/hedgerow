@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { pipelineRunListQuerySchema } from '@open-garden/shared-types';
+import { pipelineRunListQuerySchema } from '@hedgerow/shared-types';
 
 test('pipelineRunListQuerySchema pages with defaults', () => {
   expect(pipelineRunListQuerySchema.parse({})).toEqual({ page: 1, pageSize: 20 });

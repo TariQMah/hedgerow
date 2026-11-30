@@ -3,7 +3,7 @@ import type {
   LayoutBedDto,
   LayoutPlantingDto,
   LayoutPutDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 
 /** What saving a plan draft has to send, worked out from the last saved layout. */
 export interface LayoutChanges {

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import type { GardenRole } from '@open-garden/shared-types';
+import type { GardenRole } from '@hedgerow/shared-types';
 import { describe, expect, it, vi } from 'vitest';
 import { AuthApiService } from '../auth/auth-api.service';
 import { GardenDangerSection } from './garden-danger.section';

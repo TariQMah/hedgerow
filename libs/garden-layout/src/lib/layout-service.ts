@@ -15,7 +15,7 @@ import {
   type StartMethod,
   type Transaction,
   gardenAccess,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import type {
   AreaRepository,
   BedRepository,
@@ -23,7 +23,7 @@ import type {
   PlantingRepository,
   SoilTestRepository,
   YearRecordRepository,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 import { LAYOUT_ERRORS } from './domain-error';
 import { assertCompleteGeometry } from './geometry';
 import { evaluateLayout } from './evaluate-layout';

@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, ne } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
-import type { CompanionPairDto, PriorCropDto, SeasonPlantingDto } from '@open-garden/shared-types';
+import type { CompanionPairDto, PriorCropDto, SeasonPlantingDto } from '@hedgerow/shared-types';
 import type { AppDatabase } from './db';
 import { CatalogCompanionRepository } from './catalog-companion-repository';
 import { companionPairs, gardenBeds, gardenPlantings, gardenSeasons, plants } from './schema';

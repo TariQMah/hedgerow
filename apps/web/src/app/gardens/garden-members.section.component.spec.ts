@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import type { GardenDetailDto, GardenRole } from '@open-garden/shared-types';
+import type { GardenDetailDto, GardenRole } from '@hedgerow/shared-types';
 import { describe, expect, it, vi } from 'vitest';
 import { NoticeService } from '../ui/notice.service';
 import { GardenMembersSection } from './garden-members.section';

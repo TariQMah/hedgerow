@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import type { DBSchema } from 'idb';
-import { addIsoDateDays, sortReminders } from '@open-garden/care-reminders/derive';
+import { addIsoDateDays, sortReminders } from '@hedgerow/care-reminders/derive';
 import type {
   CareKind,
   ReminderItemDto,
   ReminderListDto,
   ReminderUrgency,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { deviceStore } from '../device-data';
 
 export type ReminderQueueAction = 'complete' | 'dismiss';

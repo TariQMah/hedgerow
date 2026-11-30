@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildVarietyKey } from '@open-garden/plant-catalog';
-import type { ProviderPlant } from '@open-garden/plant-provider';
+import { buildVarietyKey } from '@hedgerow/plant-catalog';
+import type { ProviderPlant } from '@hedgerow/plant-provider';
 import { mergeCatalogRecords } from './merge';
 import { samplePlant } from './test-memory';
 

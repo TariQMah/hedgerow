@@ -3,7 +3,7 @@ import type {
   LayoutAreaDto,
   LayoutBedDto,
   LayoutPlantingDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { drawableBeds } from './drawable-beds';
 import type { DropTarget } from './drop';
 import type { PlanHit } from './hit-test';

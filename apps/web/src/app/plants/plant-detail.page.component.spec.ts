@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import type { CatalogCompanionDto, PlantDetailDto, PlantPestDto } from '@open-garden/shared-types';
+import type { CatalogCompanionDto, PlantDetailDto, PlantPestDto } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import { FavoritesApiService } from '../favorites/favorites-api.service';
 import { PlantDetailPage } from './plant-detail.page';

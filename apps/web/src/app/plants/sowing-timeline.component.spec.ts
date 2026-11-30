@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type { GardenSummaryDto, PlantDetailDto } from '@open-garden/shared-types';
+import type { GardenSummaryDto, PlantDetailDto } from '@hedgerow/shared-types';
 import { describe, expect, it, vi } from 'vitest';
 import { CalendarApiService } from '../gardens/calendar-api.service';
 import { GardensApiService } from '../gardens/gardens-api.service';

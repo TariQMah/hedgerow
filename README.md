@@ -1,10 +1,14 @@
-# Open Garden
+# Hedgerow
 
-[![CI](https://github.com/thedude459/open-garden/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thedude459/open-garden/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/thedude459/open-garden)](https://github.com/thedude459/open-garden/releases/latest)
+[![CI](https://github.com/hedgerow-garden/hedgerow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hedgerow-garden/hedgerow/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/hedgerow-garden/hedgerow)](https://github.com/hedgerow-garden/hedgerow/releases/latest)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/thedude459/open-garden/badge)](https://scorecard.dev/viewer/?uri=github.com/thedude459/open-garden)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/hedgerow-garden/hedgerow/badge)](https://scorecard.dev/viewer/?uri=github.com/hedgerow-garden/hedgerow)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16466/badge)](https://www.bestpractices.dev/projects/16466)
+
+**Garden planner guided by extension research.**
+
+<img src="apps/web/src/assets/mark.svg" alt="" width="96" height="96" />
 
 A self-hosted garden planner for households. Lay out beds on a scaled map of
 your property, record what you plant each season, see sowing and transplant
@@ -14,7 +18,7 @@ property with the rest of your household.
 It runs as three containers (web, API, and PostgreSQL) on any machine with
 Docker: a laptop, a home server or NAS, or a cloud VM.
 
-> **Project status: early (0.x).** Open Garden is usable but young. Expect
+> **Project status: early (0.x).** Hedgerow is usable but young. Expect
 > changes between minor versions (0.1 → 0.2), [back up](docs/deploy.md#backups)
 > before upgrading, and read the release notes. Version 1.0 will mark a stable
 > data model and supported upgrades.
@@ -29,8 +33,8 @@ Raspberry Pi 4/5), so there is nothing to build.
 1. Make a folder and download the latest release's `compose.yaml`:
 
    ```bash
-   mkdir open-garden && cd open-garden
-   curl -fsSLO https://github.com/thedude459/open-garden/releases/latest/download/compose.yaml
+   mkdir hedgerow && cd hedgerow
+   curl -fsSLO https://github.com/hedgerow-garden/hedgerow/releases/latest/download/compose.yaml
    ```
 
 2. Create `.env` next to it:
@@ -108,10 +112,10 @@ it**, so leave off `-v` unless that is what you want.
 
 ## License
 
-Open Garden is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE)
+Hedgerow is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE)
 (`AGPL-3.0-or-later`). You may use, modify, and self-host it. If you run a modified
 version for other people over a network, you must offer them its source code
 (section 13); the app's **Source code** link does this — point
-`apps/web/src/app/source-link.ts` at your modified source. The plant catalog comes from [open-garden-data](https://github.com/thedude459/open-garden-data), dedicated to the public domain under CC0; the API image bundles a release of it. Crop icons come from its `icons/` (CC0), most of them from OpenFarm's
+`apps/web/src/app/source-link.ts` at your modified source. The plant catalog comes from [hedgerow-data](https://github.com/hedgerow-garden/hedgerow-data), dedicated to the public domain under CC0; the API image bundles a release of it. Crop icons come from its `icons/` (CC0), most of them from OpenFarm's
 [open-crop-icons](https://github.com/openfarmcc/open-crop-icons); see its
-[credits](https://github.com/thedude459/open-garden-data/blob/main/icons/CREDITS.md).
+[credits](https://github.com/hedgerow-garden/hedgerow-data/blob/main/icons/CREDITS.md).

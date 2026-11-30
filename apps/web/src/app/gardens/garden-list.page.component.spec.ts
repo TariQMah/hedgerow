@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import type { GardenSummaryDto, TodayDto } from '@open-garden/shared-types';
+import type { GardenSummaryDto, TodayDto } from '@hedgerow/shared-types';
 import { describe, expect, it, vi } from 'vitest';
 import { GardenListPage } from './garden-list.page';
 import { GardensApiService } from './gardens-api.service';

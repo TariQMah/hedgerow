@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
-import { plantName } from '@open-garden/shared-types';
-import type { LayoutPlantingDto } from '@open-garden/shared-types';
+import { plantName } from '@hedgerow/shared-types';
+import type { LayoutPlantingDto } from '@hedgerow/shared-types';
 
 @Component({
   standalone: true,

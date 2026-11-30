@@ -1,8 +1,8 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import type { HarvestTotalsDto } from '@open-garden/shared-types';
-import { formatDay } from '@open-garden/web-ui';
+import type { HarvestTotalsDto } from '@hedgerow/shared-types';
+import { formatDay } from '@hedgerow/web-ui';
 import { AuthApiService } from '../auth/auth-api.service';
 import { EmptyState } from '../ui/empty-state';
 import { harvestAmount } from './harvest-amount';

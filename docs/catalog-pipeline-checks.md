@@ -1,6 +1,6 @@
 # Catalog import checks
 
-The plant catalog is one source: the open-garden-data release bundled in
+The plant catalog is one source: the hedgerow-data release bundled in
 `libs/plant-provider/catalog/`, or the file `PLANT_CATALOG_FILE` names. See
 [ADR 0019](adr/0019-dataset-catalog-import.md) and
 [ADR 0020](adr/0020-dataset-as-the-catalog.md).

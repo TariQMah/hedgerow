@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import type { DBSchema } from 'idb';
-import type { CalendarDto } from '@open-garden/shared-types';
+import type { CalendarDto } from '@hedgerow/shared-types';
 import { deviceStore } from '../device-data';
 
 interface CalendarCacheDb extends DBSchema {

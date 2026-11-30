@@ -1,4 +1,4 @@
-import type { PageDto, PlantSummaryDto } from '@open-garden/shared-types';
+import type { PageDto, PlantSummaryDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { PlantCatalogCacheService } from './plant-catalog-cache.service';
 

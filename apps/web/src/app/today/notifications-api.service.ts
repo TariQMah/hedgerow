@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import type { NotificationSettingsDto, PushSubscriptionDto } from '@open-garden/shared-types';
+import type { NotificationSettingsDto, PushSubscriptionDto } from '@hedgerow/shared-types';
 import { firstValueFrom } from 'rxjs';
 
 const API = '/api/notifications';

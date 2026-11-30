@@ -1,4 +1,4 @@
-import type { SoilTestCreateDto, SoilTestDto, SoilTestOwner } from '@open-garden/shared-types';
+import type { SoilTestCreateDto, SoilTestDto, SoilTestOwner } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { SoilTestService } from './soil-tests';
 

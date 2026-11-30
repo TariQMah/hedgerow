@@ -11,12 +11,12 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import type { AuthUser } from '@open-garden/auth';
-import { domainError } from '@open-garden/garden-layout';
-import type { LayoutService } from '@open-garden/garden-layout/server';
-import type { AppDatabase } from '@open-garden/plant-catalog-data';
+import type { AuthUser } from '@hedgerow/auth';
+import { domainError } from '@hedgerow/garden-layout';
+import type { LayoutService } from '@hedgerow/garden-layout/server';
+import type { AppDatabase } from '@hedgerow/plant-catalog-data';
 import { openLayoutService } from './layout-service.factory';
-import { layoutPutSchema } from '@open-garden/shared-types';
+import { layoutPutSchema } from '@hedgerow/shared-types';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';
 import { GardenMembershipGuard } from './garden-membership.guard';

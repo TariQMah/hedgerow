@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import type { GardenLayoutDto, GardenRole } from '@open-garden/shared-types';
+import type { GardenLayoutDto, GardenRole } from '@hedgerow/shared-types';
 import { describe, expect, it, vi } from 'vitest';
 import { GardenLayoutPage } from './garden-layout.page';
 import { GardenPlanCanvas } from './garden-plan-canvas';

@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { asOfQuerySchema, reminderMutationSchema } from '@open-garden/shared-types';
+import { asOfQuerySchema, reminderMutationSchema } from '@hedgerow/shared-types';
 
 test('asOfQuerySchema requires YYYY-MM-DD', () => {
   expect(asOfQuerySchema.safeParse({ asOf: '2026-08-17' }).success).toBe(true);

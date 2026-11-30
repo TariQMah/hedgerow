@@ -6,14 +6,14 @@ import {
   lengthInput,
   lengthStep,
   lengthUnit,
-} from '@open-garden/garden-layout';
+} from '@hedgerow/garden-layout';
 import {
   MULCH_LABELS,
   MULCHES,
   type BedSite,
   type Mulch,
   type Units,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 
 /** A new bed or walkway's name and size, in inches. */

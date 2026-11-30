@@ -1,14 +1,14 @@
 blank_issues_enabled: false
 contact_links:
   - name: Plant data correction or missing crop
-    url: https://github.com/thedude459/open-garden-data/issues/new/choose
-    about: Sowing windows, spacing, and other plant details live in the open-garden-data repository.
+    url: https://github.com/hedgerow-garden/hedgerow-data/issues/new/choose
+    about: Sowing windows, spacing, and other plant details live in the hedgerow-data repository.
   - name: Questions and ideas
-    url: https://github.com/thedude459/open-garden/discussions
+    url: https://github.com/hedgerow-garden/hedgerow/discussions
     about: Ask how to do something or float an idea before filing an issue.
   - name: Report a security vulnerability
-    url: https://github.com/thedude459/open-garden/security/advisories/new
+    url: https://github.com/hedgerow-garden/hedgerow/security/advisories/new
     about: Please report security problems privately, not as a public issue.
   - name: Install and configuration guide
-    url: https://github.com/thedude459/open-garden/blob/main/docs/deploy.md
+    url: https://github.com/hedgerow-garden/hedgerow/blob/main/docs/deploy.md
     about: Settings, HTTPS, backups, upgrades, and troubleshooting.

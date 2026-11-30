@@ -1,14 +1,14 @@
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { plantTimeline } from '@open-garden/planting-calendar/timeline';
+import { plantTimeline } from '@hedgerow/planting-calendar/timeline';
 import type {
   GardenDetailDto,
   GardenSummaryDto,
   PlantDetailDto,
   SeasonalWindowDto,
-} from '@open-garden/shared-types';
-import { formatMonthDay } from '@open-garden/web-ui';
+} from '@hedgerow/shared-types';
+import { formatMonthDay } from '@hedgerow/web-ui';
 import { CalendarApiService } from '../gardens/calendar-api.service';
 import { GardensApiService } from '../gardens/gardens-api.service';
 import { NoticeService } from '../ui/notice.service';

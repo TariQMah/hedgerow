@@ -14,7 +14,7 @@ import { safeReturnUrl } from './session-expiry';
   template: `
     <div class="auth-page">
       <div class="brand-hero">
-        <img src="assets/mark.svg" alt="Open Garden" width="72" height="72" />
+        <img src="assets/mark.svg" alt="Hedgerow" width="72" height="72" />
         <p class="muted">Household garden planner</p>
       </div>
       <h2>{{ mode() === 'login' ? 'Sign in' : 'Create account' }}</h2>
@@ -51,7 +51,7 @@ import { safeReturnUrl } from './session-expiry';
         }
       </form>
       <p class="source-link">
-        Open Garden is free software (AGPL-3.0).
+        Hedgerow is free software (AGPL-3.0).
         <a [href]="sourceCodeUrl" target="_blank" rel="noopener">Source code</a>
       </p>
       @if (error()) {

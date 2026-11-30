@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { gardenPatchSchema } from '@open-garden/shared-types';
+import { gardenPatchSchema } from '@hedgerow/shared-types';
 
 /**
  * Zod contract smokes for CI without a live DB.

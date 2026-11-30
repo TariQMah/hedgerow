@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
-import type { PipelineRunSourceDto, PipelineRunSummaryDto } from '@open-garden/shared-types';
+import type { PipelineRunSourceDto, PipelineRunSummaryDto } from '@hedgerow/shared-types';
 import { PipelineApiService } from './pipeline-api.service';
 
 @Component({
@@ -10,7 +10,7 @@ import { PipelineApiService } from './pipeline-api.service';
       <p class="error">{{ error() }}</p>
     }
     <p class="muted">
-      Imports the open-garden-data plant catalog bundled with this version of Open Garden, or the
+      Imports the hedgerow-data plant catalog bundled with this version of Hedgerow, or the
       file set in <code>PLANT_CATALOG_FILE</code>. The API also imports it when it starts; an
       unchanged catalog writes nothing.
     </p>

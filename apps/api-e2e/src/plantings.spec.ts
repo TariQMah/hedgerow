@@ -3,7 +3,7 @@ import {
   plantingCreateSchema,
   plantingListQuerySchema,
   plantingPatchSchema,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 
 test('planting create requires a UUID plantId', () => {
   expect(plantingCreateSchema.safeParse({}).success).toBe(false);

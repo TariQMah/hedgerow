@@ -1,5 +1,5 @@
 import { and, asc, eq } from 'drizzle-orm';
-import type { GardenRole } from '@open-garden/shared-types';
+import type { GardenRole } from '@hedgerow/shared-types';
 import type { AppDatabase } from './db';
 import { gardenMemberships, users } from './schema';
 

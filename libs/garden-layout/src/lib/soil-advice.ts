@@ -1,4 +1,4 @@
-import type { SoilPhDto, SoilTestDto } from '@open-garden/shared-types';
+import type { SoilPhDto, SoilTestDto } from '@hedgerow/shared-types';
 
 /** The test that speaks for a bed: its own, or else its area's (ADR 0033). */
 export function testForBed(

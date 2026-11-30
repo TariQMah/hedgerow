@@ -14,10 +14,10 @@ import {
   transactionOn,
   users,
   YearRecordRepository,
-} from '@open-garden/plant-catalog-data';
-import { WASHINGTON_PLACE } from '@open-garden/garden-place';
-import { GardenService } from '@open-garden/gardens';
-import { LayoutService } from '@open-garden/garden-layout/server';
+} from '@hedgerow/plant-catalog-data';
+import { WASHINGTON_PLACE } from '@hedgerow/garden-place';
+import { GardenService } from '@hedgerow/gardens';
+import { LayoutService } from '@hedgerow/garden-layout/server';
 
 const databaseUrl = process.env['DATABASE_URL'];
 

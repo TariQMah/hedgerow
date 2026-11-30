@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { SwPush } from '@angular/service-worker';
-import type { NotificationSettingsDto } from '@open-garden/shared-types';
+import type { NotificationSettingsDto } from '@hedgerow/shared-types';
 import { firstValueFrom } from 'rxjs';
 import { NotificationsApiService } from './notifications-api.service';
 import { errorMessage, UserFacingError } from '../ui/error-message';

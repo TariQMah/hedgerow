@@ -1,4 +1,4 @@
-import type { ClimateFacts, ClimateLookup, FrostRisk } from '@open-garden/garden-place';
+import type { ClimateFacts, ClimateLookup, FrostRisk } from '@hedgerow/garden-place';
 import type {
   GardenCreateDto,
   GardenDetailDto,
@@ -10,9 +10,9 @@ import type {
   MonthDayDto,
   PageDto,
   PlaceCandidateDto,
-} from '@open-garden/shared-types';
-import { frostRare, gardenAccess } from '@open-garden/shared-types';
-import type { GardenMembershipRepository, GardenRepository } from '@open-garden/plant-catalog-data';
+} from '@hedgerow/shared-types';
+import { frostRare, gardenAccess } from '@hedgerow/shared-types';
+import type { GardenMembershipRepository, GardenRepository } from '@hedgerow/plant-catalog-data';
 import { domainError } from './domain-error';
 import { validateSiteProfile } from './site-profile';
 

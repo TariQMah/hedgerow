@@ -1,5 +1,5 @@
-import type { MonthDayDto } from '@open-garden/shared-types';
-import { frostInOrder } from '@open-garden/garden-place';
+import type { MonthDayDto } from '@hedgerow/shared-types';
+import { frostInOrder } from '@hedgerow/garden-place';
 import { domainError } from './domain-error';
 
 const DAYS_IN_MONTH = [0, 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];

@@ -21,50 +21,50 @@
     "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
-      "@open-garden/shared-types": ["libs/shared-types/src/index.ts"],
-      "@open-garden/plant-catalog": ["libs/plant-catalog/src/index.ts"],
-      "@open-garden/plant-provider": ["libs/plant-provider/src/index.ts"],
-      "@open-garden/plant-favorites": ["libs/plant-favorites/src/index.ts"],
-      "@open-garden/plant-catalog-data": ["libs/plant-catalog-data/src/index.ts"],
-      "@open-garden/auth": ["libs/auth/src/index.ts"],
-      "@open-garden/gardens": ["libs/gardens/src/index.ts"],
-      "@open-garden/planting-calendar": ["libs/planting-calendar/src/index.ts"],
-      "@open-garden/planting-calendar/this-week": ["libs/planting-calendar/src/lib/this-week.ts"],
-      "@open-garden/planting-calendar/timeline": [
+      "@hedgerow/shared-types": ["libs/shared-types/src/index.ts"],
+      "@hedgerow/plant-catalog": ["libs/plant-catalog/src/index.ts"],
+      "@hedgerow/plant-provider": ["libs/plant-provider/src/index.ts"],
+      "@hedgerow/plant-favorites": ["libs/plant-favorites/src/index.ts"],
+      "@hedgerow/plant-catalog-data": ["libs/plant-catalog-data/src/index.ts"],
+      "@hedgerow/auth": ["libs/auth/src/index.ts"],
+      "@hedgerow/gardens": ["libs/gardens/src/index.ts"],
+      "@hedgerow/planting-calendar": ["libs/planting-calendar/src/index.ts"],
+      "@hedgerow/planting-calendar/this-week": ["libs/planting-calendar/src/lib/this-week.ts"],
+      "@hedgerow/planting-calendar/timeline": [
         "libs/planting-calendar/src/lib/plant-timeline.ts"
       ],
-      "@open-garden/seasonal-plantings": ["libs/seasonal-plantings/src/index.ts"],
-      "@open-garden/seasonal-plantings/dates": ["libs/seasonal-plantings/src/lib/dates.ts"],
-      "@open-garden/seasonal-plantings/beds": ["libs/seasonal-plantings/src/lib/beds.ts"],
-      "@open-garden/seasonal-plantings/group-plantings": [
+      "@hedgerow/seasonal-plantings": ["libs/seasonal-plantings/src/index.ts"],
+      "@hedgerow/seasonal-plantings/dates": ["libs/seasonal-plantings/src/lib/dates.ts"],
+      "@hedgerow/seasonal-plantings/beds": ["libs/seasonal-plantings/src/lib/beds.ts"],
+      "@hedgerow/seasonal-plantings/group-plantings": [
         "libs/seasonal-plantings/src/lib/group-plantings.ts"
       ],
-      "@open-garden/garden-layout": ["libs/garden-layout/src/index.ts"],
-      "@open-garden/garden-layout/server": ["libs/garden-layout/src/server.ts"],
-      "@open-garden/garden-layout/evaluate": ["libs/garden-layout/src/lib/evaluate-layout.ts"],
-      "@open-garden/garden-layout/rotate": ["libs/garden-layout/src/lib/rotate.ts"],
-      "@open-garden/garden-layout/plan-coords": ["libs/garden-layout/src/lib/plan-coords.ts"],
-      "@open-garden/garden-layout/hit-test": ["libs/garden-layout/src/lib/hit-test.ts"],
-      "@open-garden/garden-layout/footprint": ["libs/garden-layout/src/lib/footprint.ts"],
-      "@open-garden/garden-layout/drop": ["libs/garden-layout/src/lib/drop.ts"],
-      "@open-garden/garden-layout/drawable-beds": ["libs/garden-layout/src/lib/drawable-beds.ts"],
-      "@open-garden/garden-layout/overview-labels": [
+      "@hedgerow/garden-layout": ["libs/garden-layout/src/index.ts"],
+      "@hedgerow/garden-layout/server": ["libs/garden-layout/src/server.ts"],
+      "@hedgerow/garden-layout/evaluate": ["libs/garden-layout/src/lib/evaluate-layout.ts"],
+      "@hedgerow/garden-layout/rotate": ["libs/garden-layout/src/lib/rotate.ts"],
+      "@hedgerow/garden-layout/plan-coords": ["libs/garden-layout/src/lib/plan-coords.ts"],
+      "@hedgerow/garden-layout/hit-test": ["libs/garden-layout/src/lib/hit-test.ts"],
+      "@hedgerow/garden-layout/footprint": ["libs/garden-layout/src/lib/footprint.ts"],
+      "@hedgerow/garden-layout/drop": ["libs/garden-layout/src/lib/drop.ts"],
+      "@hedgerow/garden-layout/drawable-beds": ["libs/garden-layout/src/lib/drawable-beds.ts"],
+      "@hedgerow/garden-layout/overview-labels": [
         "libs/garden-layout/src/lib/overview-labels.ts"
       ],
-      "@open-garden/garden-layout/origin": ["libs/garden-layout/src/lib/origin.ts"],
-      "@open-garden/garden-layout/plan-drawing": ["libs/garden-layout/src/lib/plan-drawing.ts"],
-      "@open-garden/garden-layout/catalog-drop": ["libs/garden-layout/src/lib/catalog-drop.ts"],
-      "@open-garden/garden-layout/viewport-center": [
+      "@hedgerow/garden-layout/origin": ["libs/garden-layout/src/lib/origin.ts"],
+      "@hedgerow/garden-layout/plan-drawing": ["libs/garden-layout/src/lib/plan-drawing.ts"],
+      "@hedgerow/garden-layout/catalog-drop": ["libs/garden-layout/src/lib/catalog-drop.ts"],
+      "@hedgerow/garden-layout/viewport-center": [
         "libs/garden-layout/src/lib/viewport-center.ts"
       ],
-      "@open-garden/care-reminders": ["libs/care-reminders/src/index.ts"],
-      "@open-garden/reminder-delivery": ["libs/reminder-delivery/src/index.ts"],
-      "@open-garden/reminder-delivery/messages": ["libs/reminder-delivery/src/lib/messages.ts"],
-      "@open-garden/care-reminders/derive": ["libs/care-reminders/src/lib/derive-export.ts"],
-      "@open-garden/web-ui": ["libs/web-ui/src/index.ts"],
-      "@open-garden/catalog-pipeline": ["libs/catalog-pipeline/src/index.ts"],
-      "@open-garden/garden-place": ["libs/garden-place/src/index.ts"],
-      "@open-garden/garden-place/embed-map": ["libs/garden-place/src/lib/embed-map.ts"]
+      "@hedgerow/care-reminders": ["libs/care-reminders/src/index.ts"],
+      "@hedgerow/reminder-delivery": ["libs/reminder-delivery/src/index.ts"],
+      "@hedgerow/reminder-delivery/messages": ["libs/reminder-delivery/src/lib/messages.ts"],
+      "@hedgerow/care-reminders/derive": ["libs/care-reminders/src/lib/derive-export.ts"],
+      "@hedgerow/web-ui": ["libs/web-ui/src/index.ts"],
+      "@hedgerow/catalog-pipeline": ["libs/catalog-pipeline/src/index.ts"],
+      "@hedgerow/garden-place": ["libs/garden-place/src/index.ts"],
+      "@hedgerow/garden-place/embed-map": ["libs/garden-place/src/lib/embed-map.ts"]
     },
     "esModuleInterop": true,
     "resolveJsonModule": true

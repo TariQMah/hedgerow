@@ -1,7 +1,7 @@
 import { Controller, Get, Inject, Logger, Param, Query, UseGuards } from '@nestjs/common';
-import type { AuthUser } from '@open-garden/auth';
-import { CatalogService, PlantDetailService } from '@open-garden/plant-catalog';
-import type { CalendarService } from '@open-garden/planting-calendar';
+import type { AuthUser } from '@hedgerow/auth';
+import { CatalogService, PlantDetailService } from '@hedgerow/plant-catalog';
+import type { CalendarService } from '@hedgerow/planting-calendar';
 import {
   CatalogCompanionRepository,
   CatalogPestRepository,
@@ -9,10 +9,10 @@ import {
   GardenRepository,
   PlantRepository,
   type AppDatabase,
-} from '@open-garden/plant-catalog-data';
-import { plantListQuerySchema } from '@open-garden/shared-types';
+} from '@hedgerow/plant-catalog-data';
+import { plantListQuerySchema } from '@hedgerow/shared-types';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
-import { domainError } from '@open-garden/shared-types';
+import { domainError } from '@hedgerow/shared-types';
 import { DATABASE } from '../database/database.tokens';
 import { openCalendarService } from '../gardens/calendar-service.factory';
 import { idOf } from '../common/ids';

@@ -10,14 +10,14 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import type { AuthUser } from '@open-garden/auth';
-import { MembershipService, domainError } from '@open-garden/gardens';
+import type { AuthUser } from '@hedgerow/auth';
+import { MembershipService, domainError } from '@hedgerow/gardens';
 import {
   GardenMembershipRepository,
   GardenRepository,
   type AppDatabase,
-} from '@open-garden/plant-catalog-data';
-import { gardenInviteSchema, gardenMemberPatchSchema } from '@open-garden/shared-types';
+} from '@hedgerow/plant-catalog-data';
+import { gardenInviteSchema, gardenMemberPatchSchema } from '@hedgerow/shared-types';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';
 import { GardenMembershipGuard } from './garden-membership.guard';

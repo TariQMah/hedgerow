@@ -16,15 +16,15 @@ import {
   lengthStep,
   lengthUnit,
   snapHalfFoot,
-} from '@open-garden/garden-layout';
+} from '@hedgerow/garden-layout';
 import {
   MULCH_LABELS,
   MULCHES,
   type BedGeometryDto,
   type LayoutBedDto,
   type PropertyAreaDto,
-} from '@open-garden/shared-types';
-import type { SoilTestCreateDto, SoilTestDto, SoilTestOwner } from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
+import type { SoilTestCreateDto, SoilTestDto, SoilTestOwner } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import { SoilTestPanel } from './soil-test-panel';
 

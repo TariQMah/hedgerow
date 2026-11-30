@@ -22,7 +22,7 @@ import {
   type FavoriteListItemDto,
   type PlantSummaryDto,
   type Rootstock,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { FavoritesApiService } from '../favorites/favorites-api.service';
 import { PlantPicker } from '../plants/plant-picker';
 import { EmptyState } from '../ui/empty-state';

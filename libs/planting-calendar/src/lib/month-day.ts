@@ -1,4 +1,4 @@
-import type { MonthDayDto } from '@open-garden/shared-types';
+import type { MonthDayDto } from '@hedgerow/shared-types';
 
 const MS_DAY = 86_400_000;
 

@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
-import { PLANT_TYPES, plantName } from '@open-garden/shared-types';
+import { PLANT_TYPES, plantName } from '@hedgerow/shared-types';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import type { GardenSummaryDto, PlantSummaryDto, PlantType } from '@open-garden/shared-types';
+import type { GardenSummaryDto, PlantSummaryDto, PlantType } from '@hedgerow/shared-types';
 import { PlantsApiService } from './plants-api.service';
 import { GardensApiService } from '../gardens/gardens-api.service';
 import { localIso } from '../today/today-groups';

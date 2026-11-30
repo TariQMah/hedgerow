@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import type { DBSchema } from 'idb';
-import type { FavoriteListItemDto, PageDto } from '@open-garden/shared-types';
+import type { FavoriteListItemDto, PageDto } from '@hedgerow/shared-types';
 import { deviceStore } from '../device-data';
 
 const API = '/api';

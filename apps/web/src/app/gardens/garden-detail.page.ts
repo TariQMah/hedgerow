@@ -1,4 +1,4 @@
-import { formatMonthDay, formatMonthName } from '@open-garden/web-ui';
+import { formatMonthDay, formatMonthName } from '@hedgerow/web-ui';
 import { Component, OnDestroy, OnInit, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, type SafeResourceUrl } from '@angular/platform-browser';
@@ -11,9 +11,9 @@ import {
   lengthStep,
   lengthUnit,
   snapHalfFoot,
-} from '@open-garden/garden-layout';
-import { embedMapReachable, embedMapUrl } from '@open-garden/garden-place/embed-map';
-import type { GardenDetailDto, PlaceCandidateDto, Units } from '@open-garden/shared-types';
+} from '@hedgerow/garden-layout';
+import { embedMapReachable, embedMapUrl } from '@hedgerow/garden-place/embed-map';
+import type { GardenDetailDto, PlaceCandidateDto, Units } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import { NoticeService } from '../ui/notice.service';
 import { GardenDangerSection } from './garden-danger.section';

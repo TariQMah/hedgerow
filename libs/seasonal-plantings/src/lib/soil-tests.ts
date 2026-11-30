@@ -1,11 +1,11 @@
-import { gardenAccess } from '@open-garden/shared-types';
-import type { SoilTestCreateDto, SoilTestDto, SoilTestOwner } from '@open-garden/shared-types';
+import { gardenAccess } from '@hedgerow/shared-types';
+import type { SoilTestCreateDto, SoilTestDto, SoilTestOwner } from '@hedgerow/shared-types';
 import type {
   BedRepository,
   GardenMembershipRepository,
   PlantingAreaRepository,
   SoilTestRepository,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 import { domainError, PLANTING_ERRORS } from './domain-error';
 
 type Memberships = Pick<GardenMembershipRepository, 'get'>;

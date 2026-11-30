@@ -111,14 +111,14 @@ export default tseslint.config(
         {
           paths: [
             {
-              name: '@open-garden/garden-place',
+              name: '@hedgerow/garden-place',
               message:
                 'Its main entry holds place and weather lookups; import a browser-safe subpath.',
             },
           ],
           patterns: [
             {
-              group: ['@open-garden/plant-catalog-data', '@open-garden/*/server'],
+              group: ['@hedgerow/plant-catalog-data', '@hedgerow/*/server'],
               message: 'Server-only code; the web app talks to it through the API.',
             },
             {

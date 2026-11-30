@@ -1,4 +1,4 @@
-import type { CropCoefficientsDto } from '@open-garden/shared-types';
+import type { CropCoefficientsDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { addIsoDateDays } from './dates';
 import { bedWaterFactor, kcOnDay, waterDue, WATER_DUE_MM, type DayWater } from './water-balance';

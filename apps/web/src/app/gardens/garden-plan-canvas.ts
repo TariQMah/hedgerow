@@ -14,7 +14,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { plantName } from '@open-garden/shared-types';
+import { plantName } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import {
   originFromGrabOffset,
@@ -36,13 +36,13 @@ import {
   MAX_PLAN_SCALE,
   type PlanView,
   pairRequiredSpacing,
-} from '@open-garden/garden-layout';
-import { classifyGesture, hitTestPlan, isClickNotDrag } from '@open-garden/garden-layout/hit-test';
-import { plantingFootprintRadius } from '@open-garden/garden-layout/footprint';
-import { drawableBeds } from '@open-garden/garden-layout/drawable-beds';
-import { overviewPlantingLabels } from '@open-garden/garden-layout/overview-labels';
-import { bedPlanSize, localToPlan } from '@open-garden/garden-layout/rotate';
-import type { DropTarget } from '@open-garden/garden-layout/drop';
+} from '@hedgerow/garden-layout';
+import { classifyGesture, hitTestPlan, isClickNotDrag } from '@hedgerow/garden-layout/hit-test';
+import { plantingFootprintRadius } from '@hedgerow/garden-layout/footprint';
+import { drawableBeds } from '@hedgerow/garden-layout/drawable-beds';
+import { overviewPlantingLabels } from '@hedgerow/garden-layout/overview-labels';
+import { bedPlanSize, localToPlan } from '@hedgerow/garden-layout/rotate';
+import type { DropTarget } from '@hedgerow/garden-layout/drop';
 import {
   areaOutlines,
   bedAt,
@@ -52,7 +52,7 @@ import {
   marginBands,
   soilSize,
   type PlanBox,
-} from '@open-garden/garden-layout/plan-drawing';
+} from '@hedgerow/garden-layout/plan-drawing';
 import type {
   BedGeometryDto,
   LayoutAreaDto,
@@ -60,7 +60,7 @@ import type {
   LayoutPlantingDto,
   PriorCropDto,
   PropertyAreaDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 
 const HANDLE_INCHES = 8;
 const NO_PLANTINGS: LayoutPlantingDto[] = [];
