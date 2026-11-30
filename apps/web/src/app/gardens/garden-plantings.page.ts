@@ -2,10 +2,7 @@ import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { assertDatePair } from '@hedgerow/seasonal-plantings/dates';
-import {
-  groupPlantings,
-  type PlantingGroup,
-} from '@hedgerow/seasonal-plantings/group-plantings';
+import { groupPlantings, type PlantingGroup } from '@hedgerow/seasonal-plantings/group-plantings';
 import {
   plantName,
   type PlantingCreateDto,

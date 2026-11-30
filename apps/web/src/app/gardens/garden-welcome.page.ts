@@ -2,11 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { inchesFromInput, lengthInput, lengthStep, lengthUnit } from '@hedgerow/garden-layout';
-import type {
-  GardenDetailDto,
-  PlantListQueryDto,
-  PlantSummaryDto,
-} from '@hedgerow/shared-types';
+import type { GardenDetailDto, PlantListQueryDto, PlantSummaryDto } from '@hedgerow/shared-types';
 import { plantName } from '@hedgerow/shared-types';
 import { formatMonthDay } from '@hedgerow/web-ui';
 import { AuthApiService } from '../auth/auth-api.service';

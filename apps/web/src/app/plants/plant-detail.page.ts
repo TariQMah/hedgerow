@@ -1,11 +1,7 @@
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import {
-  formatSpacing,
-  formatTemperature,
-  formatTemperatureRange,
-} from '@hedgerow/garden-layout';
+import { formatSpacing, formatTemperature, formatTemperatureRange } from '@hedgerow/garden-layout';
 import type {
   CatalogCompanionDto,
   PestControlsDto,
@@ -204,9 +200,8 @@ const CONTROL_GROUPS: ReadonlyArray<{ key: keyof PestControlsDto; title: string 
             <ul class="companion-list">
               @for (c of group.pairs; track c.cropId) {
                 <li>
-                  <strong>{{ c.name }}</strong>&ngsp;<span class="badge">{{
-                    evidenceLabel(c.evidence)
-                  }}</span>
+                  <strong>{{ c.name }}</strong
+                  >&ngsp;<span class="badge">{{ evidenceLabel(c.evidence) }}</span>
                   <span class="muted"> · {{ benefitsLabel(c.benefits) }}</span>
                   <p>{{ c.reason }}</p>
                   <p class="muted small">

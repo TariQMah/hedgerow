@@ -10,9 +10,9 @@ import { PipelineApiService } from './pipeline-api.service';
       <p class="error">{{ error() }}</p>
     }
     <p class="muted">
-      Imports the hedgerow-data plant catalog bundled with this version of Hedgerow, or the
-      file set in <code>PLANT_CATALOG_FILE</code>. The API also imports it when it starts; an
-      unchanged catalog writes nothing.
+      Imports the hedgerow-data plant catalog bundled with this version of Hedgerow, or the file set
+      in <code>PLANT_CATALOG_FILE</code>. The API also imports it when it starts; an unchanged
+      catalog writes nothing.
     </p>
     <section class="stack">
       <h3>Run</h3>

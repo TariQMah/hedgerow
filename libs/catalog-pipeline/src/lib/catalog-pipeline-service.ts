@@ -1,9 +1,5 @@
 import { createHash } from 'node:crypto';
-import type {
-  PlantDataProvider,
-  ProviderCompanion,
-  ProviderPest,
-} from '@hedgerow/plant-provider';
+import type { PlantDataProvider, ProviderCompanion, ProviderPest } from '@hedgerow/plant-provider';
 import type {
   PipelineMergeDecisionDto,
   PipelineRunSourceDto,

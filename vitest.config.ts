@@ -76,10 +76,7 @@ export default defineConfig({
       ),
       '@hedgerow/auth': path.resolve(__dirname, 'libs/auth/src/index.ts'),
       '@hedgerow/gardens': path.resolve(__dirname, 'libs/gardens/src/index.ts'),
-      '@hedgerow/planting-calendar': path.resolve(
-        __dirname,
-        'libs/planting-calendar/src/index.ts',
-      ),
+      '@hedgerow/planting-calendar': path.resolve(__dirname, 'libs/planting-calendar/src/index.ts'),
       '@hedgerow/planting-calendar/this-week': path.resolve(
         __dirname,
         'libs/planting-calendar/src/lib/this-week.ts',
@@ -100,10 +97,7 @@ export default defineConfig({
         __dirname,
         'libs/seasonal-plantings/src/lib/group-plantings.ts',
       ),
-      '@hedgerow/garden-layout/server': path.resolve(
-        __dirname,
-        'libs/garden-layout/src/server.ts',
-      ),
+      '@hedgerow/garden-layout/server': path.resolve(__dirname, 'libs/garden-layout/src/server.ts'),
       '@hedgerow/garden-layout': path.resolve(__dirname, 'libs/garden-layout/src/index.ts'),
       '@hedgerow/garden-layout/evaluate': path.resolve(
         __dirname,
@@ -129,10 +123,7 @@ export default defineConfig({
         __dirname,
         'libs/garden-layout/src/lib/plan-drawing.ts',
       ),
-      '@hedgerow/garden-layout/drop': path.resolve(
-        __dirname,
-        'libs/garden-layout/src/lib/drop.ts',
-      ),
+      '@hedgerow/garden-layout/drop': path.resolve(__dirname, 'libs/garden-layout/src/lib/drop.ts'),
       '@hedgerow/garden-layout/drawable-beds': path.resolve(
         __dirname,
         'libs/garden-layout/src/lib/drawable-beds.ts',
@@ -146,19 +137,13 @@ export default defineConfig({
         'libs/garden-layout/src/lib/viewport-center.ts',
       ),
       '@hedgerow/care-reminders': path.resolve(__dirname, 'libs/care-reminders/src/index.ts'),
-      '@hedgerow/reminder-delivery': path.resolve(
-        __dirname,
-        'libs/reminder-delivery/src/index.ts',
-      ),
+      '@hedgerow/reminder-delivery': path.resolve(__dirname, 'libs/reminder-delivery/src/index.ts'),
       '@hedgerow/care-reminders/derive': path.resolve(
         __dirname,
         'libs/care-reminders/src/lib/derive-export.ts',
       ),
       '@hedgerow/web-ui': path.resolve(__dirname, 'libs/web-ui/src/index.ts'),
-      '@hedgerow/catalog-pipeline': path.resolve(
-        __dirname,
-        'libs/catalog-pipeline/src/index.ts',
-      ),
+      '@hedgerow/catalog-pipeline': path.resolve(__dirname, 'libs/catalog-pipeline/src/index.ts'),
       '@hedgerow/garden-place/embed-map': path.resolve(
         __dirname,
         'libs/garden-place/src/lib/embed-map.ts',

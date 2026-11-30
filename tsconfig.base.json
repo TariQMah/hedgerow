@@ -30,9 +30,7 @@
       "@hedgerow/gardens": ["libs/gardens/src/index.ts"],
       "@hedgerow/planting-calendar": ["libs/planting-calendar/src/index.ts"],
       "@hedgerow/planting-calendar/this-week": ["libs/planting-calendar/src/lib/this-week.ts"],
-      "@hedgerow/planting-calendar/timeline": [
-        "libs/planting-calendar/src/lib/plant-timeline.ts"
-      ],
+      "@hedgerow/planting-calendar/timeline": ["libs/planting-calendar/src/lib/plant-timeline.ts"],
       "@hedgerow/seasonal-plantings": ["libs/seasonal-plantings/src/index.ts"],
       "@hedgerow/seasonal-plantings/dates": ["libs/seasonal-plantings/src/lib/dates.ts"],
       "@hedgerow/seasonal-plantings/beds": ["libs/seasonal-plantings/src/lib/beds.ts"],
@@ -48,15 +46,11 @@
       "@hedgerow/garden-layout/footprint": ["libs/garden-layout/src/lib/footprint.ts"],
       "@hedgerow/garden-layout/drop": ["libs/garden-layout/src/lib/drop.ts"],
       "@hedgerow/garden-layout/drawable-beds": ["libs/garden-layout/src/lib/drawable-beds.ts"],
-      "@hedgerow/garden-layout/overview-labels": [
-        "libs/garden-layout/src/lib/overview-labels.ts"
-      ],
+      "@hedgerow/garden-layout/overview-labels": ["libs/garden-layout/src/lib/overview-labels.ts"],
       "@hedgerow/garden-layout/origin": ["libs/garden-layout/src/lib/origin.ts"],
       "@hedgerow/garden-layout/plan-drawing": ["libs/garden-layout/src/lib/plan-drawing.ts"],
       "@hedgerow/garden-layout/catalog-drop": ["libs/garden-layout/src/lib/catalog-drop.ts"],
-      "@hedgerow/garden-layout/viewport-center": [
-        "libs/garden-layout/src/lib/viewport-center.ts"
-      ],
+      "@hedgerow/garden-layout/viewport-center": ["libs/garden-layout/src/lib/viewport-center.ts"],
       "@hedgerow/care-reminders": ["libs/care-reminders/src/index.ts"],
       "@hedgerow/reminder-delivery": ["libs/reminder-delivery/src/index.ts"],
       "@hedgerow/reminder-delivery/messages": ["libs/reminder-delivery/src/lib/messages.ts"],

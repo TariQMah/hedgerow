@@ -1,10 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import type {
-  FrostRelativeWeeksDto,
-  PlantType,
-  RootstockSpacingDto,
-} from '@hedgerow/shared-types';
+import type { FrostRelativeWeeksDto, PlantType, RootstockSpacingDto } from '@hedgerow/shared-types';
 import { z } from 'zod';
 import { verifyCatalogAttestation } from './catalog-attestation';
 import type {
