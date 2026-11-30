@@ -46,3 +46,6 @@ test-results/
 
 # Local Superdesign mockups (tool removed from the repo; keep any local copies out of git)
 .superdesign/
+
+# The website screenshots (npm run screenshots)
+apps/web-e2e/screenshots/out/
