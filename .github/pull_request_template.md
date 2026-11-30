@@ -9,6 +9,6 @@
 ## Checklist
 
 - [ ] Tests added or updated for the change (see [AGENTS.md](../AGENTS.md))
-- [ ] Docs updated if behaviour, settings, or install steps changed
+- [ ] Docs updated if behaviour, settings, or install steps changed, including the [website](https://hedgerow-garden.github.io) if it says something this changes
 - [ ] A line under **Unreleased** in `CHANGELOG.md`, in the right section (or the `skip-changelog` label); Security names any CVE or advisory fixed
 - [ ] Any deliberate exception to [AGENTS.md](../AGENTS.md) is explained

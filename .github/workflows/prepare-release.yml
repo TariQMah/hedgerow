@@ -165,6 +165,8 @@ jobs:
           - [ ] The Summary explains what matters most
           - [ ] Every release section is accurate
           - [ ] Required CI checks pass
+          - [ ] The website (https://hedgerow-garden.github.io) still matches: install
+            steps, features, and screenshots (\`npm run screenshots\`)
           - [ ] A release is run with \`${VERSION}\` after merge
           EOF
 

@@ -61,6 +61,7 @@ npm run e2e           # Postgres, seed, API + production web build, live HTTP + 
 npm run test:all      # both
 npm run e2e:stack     # Postgres, seed, API + production web, left running (Ctrl-C stops)
 npm run e2e:only      # Playwright only, against a running stack (e.g. from e2e:stack)
+npm run screenshots   # the website's screenshots, against a running stack (into apps/web-e2e/screenshots/out/)
 npx nx affected -t test   # faster local pass over what you changed
 npm run format        # format with Prettier (CI runs npm run format:check)
 npm run typecheck     # type-check API, libraries, and every spec (builds skip specs)
