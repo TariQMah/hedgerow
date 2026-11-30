@@ -2,7 +2,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { SwPush } from '@angular/service-worker';
-import type { TodayDto } from '@open-garden/shared-types';
+import type { TodayDto } from '@hedgerow/shared-types';
 import { NEVER } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { AuthApiService } from '../auth/auth-api.service';

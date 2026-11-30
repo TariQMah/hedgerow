@@ -3,7 +3,7 @@ import type {
   LayoutAreaDto,
   LayoutBedDto,
   LayoutPlantingDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import {
   areaOutlines,

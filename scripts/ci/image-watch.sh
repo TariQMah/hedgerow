@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Daily image watch (ADR 0041), run by .github/workflows/image-scan.yml once
-# open-garden-$IMAGE:main is built from main. Scans it for fixable HIGH and
+# hedgerow-$IMAGE:main is built from main. Scans it for fixable HIGH and
 # CRITICAL vulnerabilities. If it has any, rebuilds it on every base-image
 # tag allowed in .github/base-images.json (and on the newest digest of the
 # tag it uses) and scans each, so the report can say which base is clean.
@@ -26,7 +26,7 @@ rows() {
     sort -u
 }
 
-report="$(scan "open-garden-${image}:main")"
+report="$(scan "hedgerow-${image}:main")"
 found="$(count <<<"${report}")"
 {
   echo "<!-- findings: ${found} -->"
@@ -65,11 +65,11 @@ for tag in $(jq -r --arg i "${image}" '.[$i].tags[]' .github/base-images.json); 
   sed -E "s#${base}:[^@[:space:]]+@sha256:[0-9a-f]{64}#${candidate}#g" "${dockerfile}" \
     >"${RUNNER_TEMP:-/tmp}/Dockerfile.candidate"
   if ! docker buildx build --quiet --load --build-arg "OS_PACKAGES_DATE=${today}" \
-    -f "${RUNNER_TEMP:-/tmp}/Dockerfile.candidate" -t "open-garden-${image}:candidate" . >/dev/null; then
+    -f "${RUNNER_TEMP:-/tmp}/Dockerfile.candidate" -t "hedgerow-${image}:candidate" . >/dev/null; then
     echo "| \`${candidate}\` | does not build |" >>"${out}"
     continue
   fi
-  left="$(scan "open-garden-${image}:candidate" | count)"
+  left="$(scan "hedgerow-${image}:candidate" | count)"
   echo "| \`${candidate}\` | ${left} |" >>"${out}"
   if [[ "${left}" == 0 && -z "${clean}" ]]; then clean="${candidate}"; fi
 done

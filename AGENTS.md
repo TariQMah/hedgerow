@@ -1,4 +1,4 @@
-# Open Garden — Project Principles (Constitution)
+# Hedgerow — Project Principles (Constitution)
 
 ## Core Principles
 
@@ -104,7 +104,7 @@ across years.
   one list, not by schema changes.
 - Principle IV still holds. A fruit-garden canvas, a crop-family taxonomy, or a
   companion graph MUST NOT be built until a feature needs it. Companion
-  pairs come from the open-garden-data dataset (a real source since v0.2.2),
+  pairs come from the hedgerow-data dataset (a real source since v0.2.2),
   through the provider abstraction (principle III), each with its evidence
   and where it was shown. A household MAY add its own pairs; its pair wins
   for the same two plants.

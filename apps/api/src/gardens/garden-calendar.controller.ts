@@ -12,10 +12,10 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import type { AuthUser } from '@open-garden/auth';
-import { domainError, type CalendarService } from '@open-garden/planting-calendar';
-import { type AppDatabase } from '@open-garden/plant-catalog-data';
-import { calendarAddSchema, calendarListQuerySchema } from '@open-garden/shared-types';
+import type { AuthUser } from '@hedgerow/auth';
+import { domainError, type CalendarService } from '@hedgerow/planting-calendar';
+import { type AppDatabase } from '@hedgerow/plant-catalog-data';
+import { calendarAddSchema, calendarListQuerySchema } from '@hedgerow/shared-types';
 import { openCalendarService } from './calendar-service.factory';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';

@@ -1,4 +1,4 @@
-import type { PlantSummaryDto } from '@open-garden/shared-types';
+import type { PlantSummaryDto } from '@hedgerow/shared-types';
 
 /**
  * Crops a first-year household does well with, by dataset crop id, easiest

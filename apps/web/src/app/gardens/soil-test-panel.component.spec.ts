@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import type { SoilTestCreateDto, SoilTestDto } from '@open-garden/shared-types';
+import type { SoilTestCreateDto, SoilTestDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { checkTest, SoilTestPanel } from './soil-test-panel';
 import { settled } from '../settled';

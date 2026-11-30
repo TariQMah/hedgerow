@@ -6,7 +6,7 @@ import type {
   PlantDetailDto,
   PlantListQueryDto,
   PlantSummaryDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { PlantCatalogCacheService } from './plant-catalog-cache.service';
 
 const API = '/api';

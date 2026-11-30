@@ -8,7 +8,7 @@ import {
   createDb,
   MIGRATIONS_FOLDER,
   runMigrations,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 
 const databaseUrl = process.env['DATABASE_URL'];
 const folder = resolve(process.cwd(), MIGRATIONS_FOLDER);

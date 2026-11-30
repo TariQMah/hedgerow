@@ -1,5 +1,5 @@
 {
-  "name": "@open-garden/shared-types",
+  "name": "@hedgerow/shared-types",
   "private": true,
   "sideEffects": false
 }

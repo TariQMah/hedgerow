@@ -1,6 +1,6 @@
 import { Component, input, output, signal } from '@angular/core';
-import { plantName, type LayoutPlantingDto } from '@open-garden/shared-types';
-import { formatDay } from '@open-garden/web-ui';
+import { plantName, type LayoutPlantingDto } from '@hedgerow/shared-types';
+import { formatDay } from '@hedgerow/web-ui';
 
 /**
  * The plants in one bed, each removable after a confirm. A planned one (not

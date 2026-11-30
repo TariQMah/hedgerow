@@ -1,4 +1,4 @@
-import { overlapsThisWeek } from '@open-garden/planting-calendar';
+import { overlapsThisWeek } from '@hedgerow/planting-calendar';
 import {
   CARE_VERBS,
   plantName,
@@ -7,7 +7,7 @@ import {
   type ReminderItemDto,
   type TodayDto,
   type WeatherAlertDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 
 /** Where Today's tasks come from; the API wires these to its services. */
 export interface TodaySources {

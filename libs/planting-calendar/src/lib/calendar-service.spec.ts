@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CalendarService } from './calendar-service';
-import type { FrostAnchor, GardenRole, PlantStatus, PlantType } from '@open-garden/shared-types';
+import type { FrostAnchor, GardenRole, PlantStatus, PlantType } from '@hedgerow/shared-types';
 
 const plantDefaults = {
   species: 'Species',

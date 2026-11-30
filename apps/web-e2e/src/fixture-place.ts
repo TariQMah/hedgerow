@@ -1,4 +1,4 @@
-/** Same point as `WASHINGTON_PLACE` in `@open-garden/garden-place`. */
+/** Same point as `WASHINGTON_PLACE` in `@hedgerow/garden-place`. */
 export const fixturePlace = {
   formattedAddress: '1600 Pennsylvania Avenue NW, Washington, DC 20500, USA',
   latitude: 38.8977,

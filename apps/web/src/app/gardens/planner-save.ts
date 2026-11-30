@@ -1,11 +1,11 @@
-import { evaluateLayout, layoutChanges, layoutPutBody } from '@open-garden/garden-layout';
+import { evaluateLayout, layoutChanges, layoutPutBody } from '@hedgerow/garden-layout';
 import type {
   BedCreateDto,
   GardenLayoutDto,
   LayoutPlantingDto,
   LayoutPutDto,
   PlantingCreateDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 
 export interface PlannerSaveDeps {
   createBed: (body: BedCreateDto) => Promise<void>;

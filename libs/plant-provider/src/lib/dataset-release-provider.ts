@@ -1,10 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import type {
-  FrostRelativeWeeksDto,
-  PlantType,
-  RootstockSpacingDto,
-} from '@open-garden/shared-types';
+import type { FrostRelativeWeeksDto, PlantType, RootstockSpacingDto } from '@hedgerow/shared-types';
 import { z } from 'zod';
 import { verifyCatalogAttestation } from './catalog-attestation';
 import type {
@@ -15,7 +11,7 @@ import type {
 } from './plant-data-provider';
 
 /**
- * The open-garden-data release this app ships with and was tested against.
+ * The hedgerow-data release this app ships with and was tested against.
  * Its SHA-256 is pinned here, not read from beside the file: anyone who can
  * replace the file can replace a checksum next to it. The release's
  * provenance attestation was checked when it was added (`gh attestation
@@ -29,7 +25,7 @@ export const BUNDLED_CATALOG = {
 } as const;
 
 /**
- * Reads a release of the open-garden-data catalog
+ * Reads a release of the hedgerow-data catalog
  * (open-garden-catalog-<version>.json) from disk. The file is outside input:
  * it is used only when its SHA-256 is pinned in this app or its provenance
  * attestation (`<file>.sigstore.json`) shows the data repository's release

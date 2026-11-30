@@ -17,7 +17,7 @@ import type {
   MemberDto,
   PageDto,
   PlaceLookupDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { GardenCacheService } from './garden-cache.service';
 import { UserFacingError } from '../ui/error-message';
 

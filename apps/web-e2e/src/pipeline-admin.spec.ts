@@ -16,7 +16,7 @@ test('admin can start a catalog import and see the dataset source', async ({ pag
   await expect(pipelineNav).toBeVisible();
   await pipelineNav.click();
   await expect(page.getByRole('heading', { name: 'Catalog pipeline' })).toBeVisible();
-  await expect(page.getByText(/bundled with this version of Open Garden/)).toBeVisible();
+  await expect(page.getByText(/bundled with this version of Hedgerow/)).toBeVisible();
   await waitForPipelineIdleOnPage(page);
   await page.getByRole('button', { name: 'Start run' }).click();
   await expect(page.getByText(/Status:/)).toBeVisible();

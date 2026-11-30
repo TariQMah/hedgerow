@@ -1,4 +1,4 @@
-import type { PlantDataProvider, ProviderPlant } from '@open-garden/plant-provider';
+import type { PlantDataProvider, ProviderPlant } from '@hedgerow/plant-provider';
 
 /** Every record from a source, and how many it skipped as unreadable. */
 export async function fetchAllFromProvider(

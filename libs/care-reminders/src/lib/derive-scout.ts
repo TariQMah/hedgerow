@@ -3,7 +3,7 @@ import type {
   CropCoefficientsDto,
   ReminderItemDto,
   ScoutStage,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { diffIsoDateDays } from './dates';
 import { greatestCursor, openRepeatingDueOn } from './derive';
 

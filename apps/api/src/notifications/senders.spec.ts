@@ -91,14 +91,14 @@ describe('smtpEmailSender', () => {
         user: undefined,
         password: undefined,
         from: 'garden@example.com',
-      }).send('ann@example.com', 'Open Garden: 1 task today', 'Home\n- Water Basil');
+      }).send('ann@example.com', 'Hedgerow: 1 task today', 'Home\n- Water Basil');
     } finally {
       server.close();
     }
     expect(commands).toEqual(expect.arrayContaining(['EHLO', 'MAIL', 'RCPT', 'DATA']));
     expect(message).toContain('From: garden@example.com');
     expect(message).toContain('To: ann@example.com');
-    expect(message).toContain('Subject: Open Garden: 1 task today');
+    expect(message).toContain('Subject: Hedgerow: 1 task today');
     expect(message).toContain('- Water Basil');
   });
 });

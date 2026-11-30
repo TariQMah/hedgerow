@@ -1,10 +1,10 @@
-import { GardenService } from '@open-garden/gardens';
-import { climateLookupFor, type ClimateLookup } from '@open-garden/garden-place';
+import { GardenService } from '@hedgerow/gardens';
+import { climateLookupFor, type ClimateLookup } from '@hedgerow/garden-place';
 import {
   GardenMembershipRepository,
   GardenRepository,
   type AppDatabase,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 
 /** The one way the API builds the property service: its pages and Today share it. */
 export function openGardenService(

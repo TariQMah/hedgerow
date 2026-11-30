@@ -1,5 +1,5 @@
 import { and, eq } from 'drizzle-orm';
-import type { CareAction, CareKind } from '@open-garden/shared-types';
+import type { CareAction, CareKind } from '@hedgerow/shared-types';
 import type { AppDatabase } from './db';
 import {
   gardenBeds,

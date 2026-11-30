@@ -1,14 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { formatDay } from '@open-garden/web-ui';
-import { plantName } from '@open-garden/shared-types';
+import { formatDay } from '@hedgerow/web-ui';
+import { plantName } from '@hedgerow/shared-types';
 import { Component, HostListener, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import type {
-  PlantSummaryDto,
-  ReminderItemDto,
-  TransplantListDto,
-} from '@open-garden/shared-types';
+import type { PlantSummaryDto, ReminderItemDto, TransplantListDto } from '@hedgerow/shared-types';
 import { LayoutApiService } from './layout-api.service';
 import { PlantingsApiService } from './plantings-api.service';
 import { PlannerDraftService } from './planner-draft.service';

@@ -1,4 +1,4 @@
-import type { PlaceCandidateDto } from '@open-garden/shared-types';
+import type { PlaceCandidateDto } from '@hedgerow/shared-types';
 import type { ClimateFacts, ClimateLookup, MonthDay } from './ports';
 
 /**

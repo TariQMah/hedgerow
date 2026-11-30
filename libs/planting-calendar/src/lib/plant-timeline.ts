@@ -4,7 +4,7 @@ import type {
   MonthDayDto,
   SeasonalWindowDto,
   SowingTemperatureDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { computeWindows, seasonYear, windowsAvailable, type GardenFrost } from './windows';
 
 /** One row of a crop's year: a window and where it falls across the months. */

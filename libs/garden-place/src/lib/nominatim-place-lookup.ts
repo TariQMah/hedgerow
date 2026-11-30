@@ -1,4 +1,4 @@
-import type { PlaceCandidateDto, PlaceLookupDto } from '@open-garden/shared-types';
+import type { PlaceCandidateDto, PlaceLookupDto } from '@hedgerow/shared-types';
 import {
   PLACE_NOT_FOUND_MESSAGE,
   PLACE_UNAVAILABLE_MESSAGE,
@@ -7,7 +7,7 @@ import {
   type PlaceLookup,
 } from './ports';
 
-const USER_AGENT = 'OpenGarden/1.0 (garden place lookup)';
+const USER_AGENT = 'Hedgerow/1.0 (garden place lookup)';
 
 interface NominatimAddress {
   house_number?: string;

@@ -1,4 +1,4 @@
-import type { CatalogPestDto, PlantType } from '@open-garden/shared-types';
+import type { CatalogPestDto, PlantType } from '@hedgerow/shared-types';
 import type {
   CompanionBenefit,
   CompanionEvidence,
@@ -9,7 +9,7 @@ import type {
   RootstockSpacingDto,
   SoilPhDto,
   SowingTemperatureDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 
 export interface ProviderPlant {
   externalId: string;

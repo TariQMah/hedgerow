@@ -12,17 +12,17 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import type { AuthUser } from '@open-garden/auth';
-import { climateLookupFor } from '@open-garden/garden-place';
-import { domainError, type GardenService } from '@open-garden/gardens';
-import { type AppDatabase } from '@open-garden/plant-catalog-data';
-import { todayFor, type TodaySources } from '@open-garden/reminder-delivery';
-import type { TodayDto } from '@open-garden/shared-types';
+import type { AuthUser } from '@hedgerow/auth';
+import { climateLookupFor } from '@hedgerow/garden-place';
+import { domainError, type GardenService } from '@hedgerow/gardens';
+import { type AppDatabase } from '@hedgerow/plant-catalog-data';
+import { todayFor, type TodaySources } from '@hedgerow/reminder-delivery';
+import type { TodayDto } from '@hedgerow/shared-types';
 import {
   gardenCreateSchema,
   gardenListQuerySchema,
   gardenPatchSchema,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';
 import { GardenMembershipGuard } from './garden-membership.guard';

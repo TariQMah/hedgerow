@@ -1,14 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { evaluateLayout } from '@open-garden/garden-layout/evaluate';
-import type { GardenLayoutDto, LayoutFlagDto, LayoutPutDto } from '@open-garden/shared-types';
+import { evaluateLayout } from '@hedgerow/garden-layout/evaluate';
+import type { GardenLayoutDto, LayoutFlagDto, LayoutPutDto } from '@hedgerow/shared-types';
 import {
   hasLayoutChanges,
   layoutChanges,
   layoutPutBody,
   placementNotes,
   restoreLayout,
-} from '@open-garden/garden-layout';
+} from '@hedgerow/garden-layout';
 import { OnlineRequiredError } from './gardens-api.service';
 import { LayoutApiService } from './layout-api.service';
 import { OpenPlanner } from './open-planner';

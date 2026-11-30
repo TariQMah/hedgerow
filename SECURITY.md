@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Open Garden is pre-1.0. Security fixes go to the `main` branch and the latest
+Hedgerow is pre-1.0. Security fixes go to the `main` branch and the latest
 release only. Please upgrade before reporting an issue against an older
 version.
 
@@ -12,7 +12,7 @@ version.
 
 Report it privately through GitHub: open the repository's **Security** tab and
 choose **Report a vulnerability**
-(<https://github.com/thedude459/open-garden/security/advisories/new>).
+(<https://github.com/hedgerow-garden/hedgerow/security/advisories/new>).
 
 Include what you can of:
 

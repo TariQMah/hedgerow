@@ -4,10 +4,10 @@ import {
   NominatimPlaceLookup,
   PlaceLookupError,
   type PlaceLookup,
-} from '@open-garden/garden-place';
-import type { PlaceLookupDto } from '@open-garden/shared-types';
-import { placeLookupBodySchema } from '@open-garden/shared-types';
-import { domainError } from '@open-garden/gardens';
+} from '@hedgerow/garden-place';
+import type { PlaceLookupDto } from '@hedgerow/shared-types';
+import { placeLookupBodySchema } from '@hedgerow/shared-types';
+import { domainError } from '@hedgerow/gardens';
 import { SessionGuard } from '../auth/session.guard';
 
 @Controller('places')

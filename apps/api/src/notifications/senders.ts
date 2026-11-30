@@ -1,10 +1,6 @@
 import nodemailer from 'nodemailer';
 import * as webpush from 'web-push';
-import type {
-  EmailSender,
-  PushSender,
-  PushSubscriptionRecord,
-} from '@open-garden/reminder-delivery';
+import type { EmailSender, PushSender, PushSubscriptionRecord } from '@hedgerow/reminder-delivery';
 import type { NotificationConfig } from './notification-config';
 
 /**

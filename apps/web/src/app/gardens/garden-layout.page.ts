@@ -16,8 +16,8 @@ import {
   clampSizeToPlot,
   clampOriginToPlot,
   bedPlanSize,
-} from '@open-garden/garden-layout';
-import { rotateBed90 } from '@open-garden/garden-layout/rotate';
+} from '@hedgerow/garden-layout';
+import { rotateBed90 } from '@hedgerow/garden-layout/rotate';
 import type {
   BedGeometryDto,
   GardenLayoutDto,
@@ -29,8 +29,8 @@ import type {
   SoilTestDto,
   SoilTestOwner,
   TrayDto,
-} from '@open-garden/shared-types';
-import { mulchOrNone } from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
+import { mulchOrNone } from '@hedgerow/shared-types';
 import { GardenPlanCanvas } from './garden-plan-canvas';
 import {
   LayoutNewBedForm,

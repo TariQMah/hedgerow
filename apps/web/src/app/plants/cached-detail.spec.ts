@@ -1,4 +1,4 @@
-import type { PlantDetailDto } from '@open-garden/shared-types';
+import type { PlantDetailDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { withCompanionDefaults } from './cached-detail';
 

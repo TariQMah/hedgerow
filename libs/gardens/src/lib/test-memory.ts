@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
-import type { ClimateLookup } from '@open-garden/garden-place';
-import { WASHINGTON_PLACE } from '@open-garden/garden-place';
-import type { GardenCreateDto, GardenRole } from '@open-garden/shared-types';
-import type { GardenInsert, GardenUpdate } from '@open-garden/plant-catalog-data';
+import type { ClimateLookup } from '@hedgerow/garden-place';
+import { WASHINGTON_PLACE } from '@hedgerow/garden-place';
+import type { GardenCreateDto, GardenRole } from '@hedgerow/shared-types';
+import type { GardenInsert, GardenUpdate } from '@hedgerow/plant-catalog-data';
 import { GardenService } from './garden-service';
 import { MembershipService } from './membership-service';
 

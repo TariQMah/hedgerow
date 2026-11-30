@@ -1,4 +1,4 @@
-import type { LayoutAreaDto, LayoutBedDto, LayoutPlantingDto } from '@open-garden/shared-types';
+import type { LayoutAreaDto, LayoutBedDto, LayoutPlantingDto } from '@hedgerow/shared-types';
 import { plantingFootprintRadius } from './footprint';
 import { localToPlan, bedPlanSize } from './rotate';
 

@@ -1,17 +1,13 @@
 import { createHash } from 'node:crypto';
-import type {
-  PlantDataProvider,
-  ProviderCompanion,
-  ProviderPest,
-} from '@open-garden/plant-provider';
+import type { PlantDataProvider, ProviderCompanion, ProviderPest } from '@hedgerow/plant-provider';
 import type {
   PipelineMergeDecisionDto,
   PipelineRunSourceDto,
   PipelineRunStatus,
   PipelineRunSummaryDto,
   PipelineTriggeredBy,
-} from '@open-garden/shared-types';
-import type { PlantUpsertInput } from '@open-garden/plant-catalog-data';
+} from '@hedgerow/shared-types';
+import type { PlantUpsertInput } from '@hedgerow/plant-catalog-data';
 import { PIPELINE_ERRORS } from './domain-error';
 import { fetchAllFromProvider } from './fetch-all';
 import { mergeCatalogRecords, varietiesToDeprecate, type MergedPlant } from './merge';
@@ -114,7 +110,7 @@ export class CatalogPipelineService {
       const sourceRows: PipelineRunSourceDto[] = [];
       const batches: Array<{
         sourceId: string;
-        plants: import('@open-garden/plant-provider').ProviderPlant[];
+        plants: import('@hedgerow/plant-provider').ProviderPlant[];
         skipped: number;
       }> = [];
       const companions: ProviderCompanion[] = [];

@@ -1,10 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { plantName } from '@open-garden/shared-types';
-import { formatDay, formatMonthDay } from '@open-garden/web-ui';
+import { plantName } from '@hedgerow/shared-types';
+import { formatDay, formatMonthDay } from '@hedgerow/web-ui';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { overlapsThisWeek, suggestedPlannedOn } from '@open-garden/planting-calendar/this-week';
+import { overlapsThisWeek, suggestedPlannedOn } from '@hedgerow/planting-calendar/this-week';
 import type {
   CalendarDto,
   CalendarEntryDto,
@@ -13,8 +13,8 @@ import type {
   PlantType,
   PlantingDto,
   SeasonalWindowDto,
-} from '@open-garden/shared-types';
-import { allowsPlant, PLANT_TYPES, type AreaKind } from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
+import { allowsPlant, PLANT_TYPES, type AreaKind } from '@hedgerow/shared-types';
 import { FavoritesApiService } from '../favorites/favorites-api.service';
 import { PlantPicker } from '../plants/plant-picker';
 import { CalendarApiService } from './calendar-api.service';

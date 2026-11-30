@@ -1,4 +1,4 @@
-import type { CatalogCompanionDto } from '@open-garden/shared-types';
+import type { CatalogCompanionDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { rankCompanions, zoneDistance } from './rank-companions';
 

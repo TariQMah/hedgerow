@@ -4,7 +4,7 @@ import type {
   SoilTestCreateDto,
   SoilTestDto,
   SoilTestOwner,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import type { AppDatabase } from './db';
 import { gardenAreas, gardenBeds, gardenSoilTests } from './schema';
 

@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { calendarAddSchema } from '@open-garden/shared-types';
+import { calendarAddSchema } from '@hedgerow/shared-types';
 
 test('missing plantId uses the documented validation message', () => {
   const parsed = calendarAddSchema.safeParse({});

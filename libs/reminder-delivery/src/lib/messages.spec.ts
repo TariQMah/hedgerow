@@ -1,4 +1,4 @@
-import type { TodayDto, TodayTaskDto } from '@open-garden/shared-types';
+import type { TodayDto, TodayTaskDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { alertAdvice, alertHeadline, digestEmail, pushMessage } from './messages';
 
@@ -36,7 +36,7 @@ describe('digestEmail', () => {
       ],
       'https://garden.example/',
     )!;
-    expect(mail.subject).toBe('Open Garden: 2 tasks today');
+    expect(mail.subject).toBe('Hedgerow: 2 tasks today');
     expect(mail.text).toContain(
       'Home\n- Water Basil, North (due today)\n- Start Kale (start this week)',
     );
@@ -47,10 +47,10 @@ describe('digestEmail', () => {
 
   it('has a sowing-only subject, no link without a URL, and nothing for no tasks', () => {
     const mail = digestEmail([task('Start Kale', 'thisWeek')], '')!;
-    expect(mail.subject).toBe('Open Garden: crops to start this week');
+    expect(mail.subject).toBe('Hedgerow: crops to start this week');
     expect(mail.text).not.toContain('Open Today');
     expect(digestEmail([task('Water Basil', 'dueToday')], '')!.subject).toBe(
-      'Open Garden: 1 task today',
+      'Hedgerow: 1 task today',
     );
     expect(digestEmail([], '')).toBeNull();
   });
@@ -93,10 +93,10 @@ describe('weather alerts in messages', () => {
 
   it('emails the warning under its property, with it in the subject', () => {
     const mail = digestEmail([task('Water Basil', 'dueToday')], '', [frost], 'imperial')!;
-    expect(mail.subject).toBe('Open Garden: frost likely Wed, Nov 18');
+    expect(mail.subject).toBe('Hedgerow: frost likely Wed, Nov 18');
     expect(mail.text).toContain(
       'Home\n- Frost likely Wed, Nov 18 (low 28 °F): cover Tomato (North), Basil\n- Water Basil, North (due today)',
     );
-    expect(digestEmail([], '', [frost])!.subject).toBe('Open Garden: frost likely Wed, Nov 18');
+    expect(digestEmail([], '', [frost])!.subject).toBe('Hedgerow: frost likely Wed, Nov 18');
   });
 });

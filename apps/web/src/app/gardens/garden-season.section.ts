@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { formatDay } from '@open-garden/web-ui';
-import type { SeasonDto } from '@open-garden/shared-types';
+import { formatDay } from '@hedgerow/web-ui';
+import type { SeasonDto } from '@hedgerow/shared-types';
 import { NoticeService } from '../ui/notice.service';
 import { CalendarApiService } from './calendar-api.service';
 import { GardensApiService } from './gardens-api.service';

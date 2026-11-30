@@ -10,15 +10,15 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import { AuthService, FailureLimiter, type AuthUser } from '@open-garden/auth';
+import { AuthService, FailureLimiter, type AuthUser } from '@hedgerow/auth';
 import {
   authLoginSchema,
   authRegisterSchema,
   passwordResetRequestSchema,
   passwordResetSchema,
-} from '@open-garden/shared-types';
-import type { EmailSender } from '@open-garden/reminder-delivery';
-import { domainError } from '@open-garden/gardens';
+} from '@hedgerow/shared-types';
+import type { EmailSender } from '@hedgerow/reminder-delivery';
+import { domainError } from '@hedgerow/gardens';
 import { notificationConfig } from '../notifications/notification-config';
 import { smtpEmailSender } from '../notifications/senders';
 import { resetEmail, resetLink } from './password-reset';

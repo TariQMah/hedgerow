@@ -8,7 +8,7 @@ import {
   type PriorCropDto,
   type SoilPhDto,
   type SoilTestDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { phAdvice, testForBed } from './soil-advice';
 
 export type NoteBed = {

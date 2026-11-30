@@ -1,4 +1,4 @@
-import type { Units } from '@open-garden/shared-types';
+import type { Units } from '@hedgerow/shared-types';
 
 /**
  * How far below full the soil is when watering is due by the water balance

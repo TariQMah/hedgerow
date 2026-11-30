@@ -1,5 +1,5 @@
-import { buildVarietyKey } from '@open-garden/plant-catalog';
-import type { ProviderPlant } from '@open-garden/plant-provider';
+import { buildVarietyKey } from '@hedgerow/plant-catalog';
+import type { ProviderPlant } from '@hedgerow/plant-provider';
 import type {
   GrowingGuidanceDto,
   PlantType,
@@ -8,7 +8,7 @@ import type {
   RootstockSpacingDto,
   SoilPhDto,
   SowingTemperatureDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 
 const MERGE_FIELDS = [
   'commonName',

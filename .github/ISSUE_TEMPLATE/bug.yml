@@ -1,12 +1,12 @@
 name: Bug report
-description: Something in Open Garden does not work as expected.
+description: Something in Hedgerow does not work as expected.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
         Thanks for reporting. Security problems go through the
-        [private advisory form](https://github.com/thedude459/open-garden/security/advisories/new), not here.
+        [private advisory form](https://github.com/hedgerow-garden/hedgerow/security/advisories/new), not here.
   - type: textarea
     id: what
     attributes:

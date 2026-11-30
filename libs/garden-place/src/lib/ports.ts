@@ -1,4 +1,4 @@
-import type { PlaceCandidateDto, PlaceLookupDto } from '@open-garden/shared-types';
+import type { PlaceCandidateDto, PlaceLookupDto } from '@hedgerow/shared-types';
 
 export interface MonthDay {
   month: number;

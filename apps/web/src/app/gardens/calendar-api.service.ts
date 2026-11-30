@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import type { CalendarAddDto, CalendarDto } from '@open-garden/shared-types';
+import type { CalendarAddDto, CalendarDto } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import { GardenCalendarCacheService } from './garden-calendar-cache.service';
 import { OnlineRequiredError } from './gardens-api.service';

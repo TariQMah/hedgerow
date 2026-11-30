@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { groupPlantings } from './group-plantings';
-import type { NamedBedDto, PlantingDto } from '@open-garden/shared-types';
+import type { NamedBedDto, PlantingDto } from '@hedgerow/shared-types';
 
 function planting(partial: Partial<PlantingDto> & { id: string }): PlantingDto {
   return {

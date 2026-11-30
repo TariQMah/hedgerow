@@ -1,5 +1,5 @@
 import { LAYOUT_ERRORS } from './domain-error';
-import type { BedOrientation } from '@open-garden/shared-types';
+import type { BedOrientation } from '@hedgerow/shared-types';
 
 export function isOrientation(value: number): value is BedOrientation {
   return value === 0 || value === 90 || value === 180 || value === 270;

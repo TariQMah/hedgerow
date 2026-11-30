@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { LayoutBedDto } from '@open-garden/shared-types';
+import type { LayoutBedDto } from '@hedgerow/shared-types';
 import { drawableBeds } from './drawable-beds';
 
 describe('drawableBeds', () => {

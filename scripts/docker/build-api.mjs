@@ -1,5 +1,5 @@
 // Bundle the API and its boot scripts into plain JavaScript for the runtime image.
-// Workspace libs (@open-garden/*) and npm packages are bundled in, so the runtime
+// Workspace libs (@hedgerow/*) and npm packages are bundled in, so the runtime
 // image needs no node_modules, no TypeScript tooling, and no source tree.
 // Run from the repository root: node scripts/docker/build-api.mjs
 import { build } from 'esbuild';

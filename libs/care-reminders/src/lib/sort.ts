@@ -1,4 +1,4 @@
-import type { CareKind, ReminderItemDto, ReminderUrgency } from '@open-garden/shared-types';
+import type { CareKind, ReminderItemDto, ReminderUrgency } from '@hedgerow/shared-types';
 
 const URGENCY_ORDER: Record<ReminderUrgency, number> = {
   overdue: 0,

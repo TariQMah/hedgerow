@@ -1,5 +1,5 @@
-import { formatWeight } from '@open-garden/garden-layout';
-import type { Units } from '@open-garden/shared-types';
+import { formatWeight } from '@hedgerow/garden-layout';
+import type { Units } from '@hedgerow/shared-types';
 
 /** A harvest or a total as read: "2.4 lb", "6 picked", "2.4 lb and 6 picked", or "—". */
 export function harvestAmount(

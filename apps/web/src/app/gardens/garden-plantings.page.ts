@@ -1,19 +1,16 @@
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { assertDatePair } from '@open-garden/seasonal-plantings/dates';
-import {
-  groupPlantings,
-  type PlantingGroup,
-} from '@open-garden/seasonal-plantings/group-plantings';
+import { assertDatePair } from '@hedgerow/seasonal-plantings/dates';
+import { groupPlantings, type PlantingGroup } from '@hedgerow/seasonal-plantings/group-plantings';
 import {
   plantName,
   type PlantingCreateDto,
   type PlantingDto,
   type PlantingPatchDto,
   type PlantingRepeatResultDto,
-} from '@open-garden/shared-types';
-import { formatDay } from '@open-garden/web-ui';
+} from '@hedgerow/shared-types';
+import { formatDay } from '@hedgerow/web-ui';
 import { NoticeService } from '../ui/notice.service';
 import { PlantingAddSection, type PlantToAdd } from './planting-add.section';
 import { PlantingEditor } from './planting-editor';

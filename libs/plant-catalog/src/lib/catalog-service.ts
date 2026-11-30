@@ -1,11 +1,11 @@
-import type { PlantRepository } from '@open-garden/plant-catalog-data';
+import type { PlantRepository } from '@hedgerow/plant-catalog-data';
 import type {
   PageDto,
   PlantListQueryDto,
   PlantSummaryDto,
   PlantType,
-} from '@open-garden/shared-types';
-import { AREA_TYPES, PLANT_TYPES, rootstockSpacing } from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
+import { AREA_TYPES, PLANT_TYPES, rootstockSpacing } from '@hedgerow/shared-types';
 
 export class CatalogService {
   constructor(private readonly plants: PlantRepository) {}

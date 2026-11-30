@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
-import { createDb, runMigrations } from '@open-garden/plant-catalog-data';
-import { AuthService } from '@open-garden/auth';
+import { createDb, runMigrations } from '@hedgerow/plant-catalog-data';
+import { AuthService } from '@hedgerow/auth';
 import { openCatalogPipeline } from '../admin/catalog-pipeline.factory';
 
 if (existsSync('.env')) process.loadEnvFile();

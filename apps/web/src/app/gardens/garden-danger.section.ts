@@ -1,6 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import type { GardenDetailDto } from '@open-garden/shared-types';
+import type { GardenDetailDto } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import { NoticeService } from '../ui/notice.service';
 import { GardensApiService } from './gardens-api.service';

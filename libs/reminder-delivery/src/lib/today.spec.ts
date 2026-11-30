@@ -1,4 +1,4 @@
-import type { CalendarEntryDto, ReminderItemDto } from '@open-garden/shared-types';
+import type { CalendarEntryDto, ReminderItemDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { todayFor, type TodaySources } from './today';
 

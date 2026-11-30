@@ -1,12 +1,12 @@
-import { weatherAlerts } from '@open-garden/care-reminders';
-import { climateLookupFor, temperatureOutlookFor } from '@open-garden/garden-place';
+import { weatherAlerts } from '@hedgerow/care-reminders';
+import { climateLookupFor, temperatureOutlookFor } from '@hedgerow/garden-place';
 import {
   GardenRepository,
   PlantingRepository,
   type AppDatabase,
-} from '@open-garden/plant-catalog-data';
-import type { TodaySources } from '@open-garden/reminder-delivery';
-import { plantName, type FrostTolerance } from '@open-garden/shared-types';
+} from '@hedgerow/plant-catalog-data';
+import type { TodaySources } from '@hedgerow/reminder-delivery';
+import { plantName, type FrostTolerance } from '@hedgerow/shared-types';
 import { openCalendarService } from './calendar-service.factory';
 import { openGardenService } from './garden-service.factory';
 import { openCareReminderService } from './care-reminder-service.factory';

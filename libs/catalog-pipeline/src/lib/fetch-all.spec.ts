@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PlantDataProvider } from '@open-garden/plant-provider';
+import type { PlantDataProvider } from '@hedgerow/plant-provider';
 import { fetchAllFromProvider } from './fetch-all';
 import { MemoryProvider, samplePlant } from './test-memory';
 

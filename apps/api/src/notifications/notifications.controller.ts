@@ -1,13 +1,13 @@
 import { Body, Controller, Delete, Get, HttpCode, Inject, Put, UseGuards } from '@nestjs/common';
-import type { AuthUser } from '@open-garden/auth';
-import { domainError } from '@open-garden/gardens';
-import { NotificationRepository, type AppDatabase } from '@open-garden/plant-catalog-data';
+import type { AuthUser } from '@hedgerow/auth';
+import { domainError } from '@hedgerow/gardens';
+import { NotificationRepository, type AppDatabase } from '@hedgerow/plant-catalog-data';
 import {
   emailDigestSchema,
   pushSubscriptionSchema,
   pushUnsubscribeSchema,
   type NotificationSettingsDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';
 import { notificationConfig, type NotificationConfig } from './notification-config';

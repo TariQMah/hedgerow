@@ -1,4 +1,4 @@
-import type { LayoutFlagDto } from '@open-garden/shared-types';
+import type { LayoutFlagDto } from '@hedgerow/shared-types';
 import { centerDistance, pairRequiredSpacing, placementFits } from './spacing';
 
 export type EvaluateBed = {

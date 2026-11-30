@@ -1,11 +1,11 @@
-# Contributing to Open Garden
+# Contributing to Hedgerow
 
 Thanks for helping. This guide covers running the app from source, the tests,
-and how changes get in. To *run* Open Garden rather than work on it, see the
+and how changes get in. To *run* Hedgerow rather than work on it, see the
 [README](README.md) and [docs/deploy.md](docs/deploy.md).
 
 Plant data (sowing windows, spacing, families, companions) lives in its own
-CC0 repository, [open-garden-data](https://github.com/thedude459/open-garden-data).
+CC0 repository, [hedgerow-data](https://github.com/hedgerow-garden/hedgerow-data).
 Corrections and new crops go there, and need no TypeScript.
 
 ## Before you start
@@ -142,11 +142,11 @@ npm run migrate                 # apply migrations with drizzle-kit
 npm run api:sync-plants         # migrate, seed, and import the bundled plant catalog
 ```
 
-The plant catalog is the open-garden-data release in
+The plant catalog is the hedgerow-data release in
 `libs/plant-provider/catalog/`, pinned by SHA-256 in
 `libs/plant-provider/src/lib/dataset-release-provider.ts`. To move to a newer
 release, replace both files there (the JSON and its `.sigstore.json`), run
-`gh attestation verify <file> --owner thedude459`, update `BUNDLED_CATALOG`,
+`gh attestation verify <file> --owner hedgerow-garden`, update `BUNDLED_CATALOG`,
 and update the e2e specs if crops they use changed. The import also runs from
 the admin page (`/admin/pipeline`) or `POST /api/admin/pipeline/runs`. See
 [docs/catalog-pipeline-checks.md](docs/catalog-pipeline-checks.md) and
@@ -172,7 +172,7 @@ documentation, editor or formatter config, the lockfile, development
 dependencies, or workflow pins (`scripts/ci/e2e-needed.js`). A failed run
 uploads the Playwright report and traces.
 
-Outside pull requests, [Scorecard](.github/workflows/scorecard.yml) checks supply-chain practices on every push to `main` and weekly, [Image scan](.github/workflows/image-scan.yml) scans the published images and the images built from `main` every day, keeps one `security` issue up to date with what it finds and which allowed base image would fix it ([ADR 0041](docs/adr/0041-base-image-vulnerabilities.md)), and [Dataset compatibility](.github/workflows/dataset-compat.yml) imports the latest open-garden-data release every day, so a release this app cannot read is caught before anyone upgrades to it.
+Outside pull requests, [Scorecard](.github/workflows/scorecard.yml) checks supply-chain practices on every push to `main` and weekly, [Image scan](.github/workflows/image-scan.yml) scans the published images and the images built from `main` every day, keeps one `security` issue up to date with what it finds and which allowed base image would fix it ([ADR 0041](docs/adr/0041-base-image-vulnerabilities.md)), and [Dataset compatibility](.github/workflows/dataset-compat.yml) imports the latest hedgerow-data release every day, so a release this app cannot read is caught before anyone upgrades to it.
 
 Actions are pinned by commit SHA. Dependabot opens weekly updates for npm,
 GitHub Actions, and the Docker images; patch and minor updates merge on their
@@ -228,7 +228,7 @@ and Deprecated features (each says "None" when empty).
   checks it. Dependabot's updates are exempt; label a change households and
   operators would not notice (CI, tests, the roadmap) `skip-changelog`;
   adding or removing the label re-runs the check on its own.
-- **Security** names every publicly known vulnerability in Open Garden's own
+- **Security** names every publicly known vulnerability in Hedgerow's own
   code, with its CVE or GitHub security advisory id, that the release fixes.
   Dependency vulnerabilities are not listed (Dependabot and the weekly
   OSV-Scanner scan track them). The Release workflow refuses to publish if a
@@ -268,7 +268,7 @@ and Deprecated features (each says "None" when empty).
    - writes the notes from the entry and checks the security advisories
    - creates a draft GitHub Release with them
    - builds `api` and `web` for `linux/amd64` and `linux/arm64`, pushes them
-     to `ghcr.io/thedude459/open-garden-{api,web}` tagged `0.2.0`, `0.2`, `0`,
+     to `ghcr.io/hedgerow-garden/hedgerow-{api,web}` tagged `0.2.0`, `0.2`, `0`,
      and `latest`, with an SBOM and build provenance, records an attestation,
      and scans them with Trivy
    - attaches `compose.yaml` (from `deploy/compose.yaml`, version pinned),
@@ -284,7 +284,7 @@ them.
 
 ## Translations
 
-Open Garden is written in US English and shows English to everyone, whatever
+Hedgerow is written in US English and shows English to everyone, whatever
 the browser's language ([ADR 0029](docs/adr/0029-english-only-translations-by-contribution.md)).
 Other languages come from people who speak them. If you would like to add
 one, open an issue first so we can agree on the approach.
@@ -299,7 +299,7 @@ one, open an issue first so we can agree on the approach.
   one app per language. Text the API writes (Today task titles, reminder
   emails) then follows the request's language.
 - **Crop names** come from the dataset: add `names.<locale>` to a crop in
-  [open-garden-data](https://github.com/thedude459/open-garden-data).
+  [hedgerow-data](https://github.com/hedgerow-garden/hedgerow-data).
 - New user-facing text should be plain, short sentences, so it translates
   well.
 

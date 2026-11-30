@@ -2,8 +2,8 @@
 // member of the property in the URL. A non-member gets 404, not 403, so the
 // API never confirms that someone else's property exists.
 import { HttpException, type ExecutionContext } from '@nestjs/common';
-import type { AuthService, AuthUser } from '@open-garden/auth';
-import { GardenMembershipRepository, type AppDatabase } from '@open-garden/plant-catalog-data';
+import type { AuthService, AuthUser } from '@hedgerow/auth';
+import { GardenMembershipRepository, type AppDatabase } from '@hedgerow/plant-catalog-data';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AdminGuard } from '../admin/admin.guard';
 import { GARDEN_MEMBERSHIP, GardenMembershipGuard } from '../gardens/garden-membership.guard';

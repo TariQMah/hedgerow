@@ -3,14 +3,14 @@ import type {
   ProviderCompanion,
   ProviderPest,
   ProviderPlant,
-} from '@open-garden/plant-provider';
+} from '@hedgerow/plant-provider';
 import type {
   PipelineMergeDecisionDto,
   PipelineRunSourceDto,
   PipelineRunSummaryDto,
   PipelineTriggeredBy,
-} from '@open-garden/shared-types';
-import type { PlantUpsertInput } from '@open-garden/plant-catalog-data';
+} from '@hedgerow/shared-types';
+import type { PlantUpsertInput } from '@hedgerow/plant-catalog-data';
 import {
   CatalogPipelineService,
   type PipelineCatalogPort,

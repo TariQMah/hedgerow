@@ -1,4 +1,4 @@
-import type { PlantDetailDto } from '@open-garden/shared-types';
+import type { PlantDetailDto } from '@hedgerow/shared-types';
 
 /** Details cached before companion pairs, varieties, or pests were listed lack those fields. */
 export function withCompanionDefaults(detail: PlantDetailDto): PlantDetailDto {

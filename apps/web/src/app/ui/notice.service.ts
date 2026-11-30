@@ -1,10 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import {
-  createBusyLock,
-  createNoticeQueue,
-  type Notice,
-  type NoticeKind,
-} from '@open-garden/web-ui';
+import { createBusyLock, createNoticeQueue, type Notice, type NoticeKind } from '@hedgerow/web-ui';
 
 @Injectable({ providedIn: 'root' })
 export class NoticeService {

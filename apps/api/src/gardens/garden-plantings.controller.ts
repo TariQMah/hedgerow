@@ -13,16 +13,16 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import type { AuthUser } from '@open-garden/auth';
-import { domainError } from '@open-garden/seasonal-plantings';
-import type { AppDatabase } from '@open-garden/plant-catalog-data';
+import type { AuthUser } from '@hedgerow/auth';
+import { domainError } from '@hedgerow/seasonal-plantings';
+import type { AppDatabase } from '@hedgerow/plant-catalog-data';
 import {
   harvestLogSchema,
   plantingCreateSchema,
   plantingListQuerySchema,
   plantingPatchSchema,
   plantingRepeatSchema,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { season } from './season-query';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';

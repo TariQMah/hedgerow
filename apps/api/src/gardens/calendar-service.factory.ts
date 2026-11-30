@@ -1,4 +1,4 @@
-import { CalendarService } from '@open-garden/planting-calendar';
+import { CalendarService } from '@hedgerow/planting-calendar';
 import {
   CalendarEntryRepository,
   GardenMembershipRepository,
@@ -7,7 +7,7 @@ import {
   PlantRepository,
   YearRecordRepository,
   type AppDatabase,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 
 /**
  * The one way the API builds a calendar, so the Calendar page, Today, the

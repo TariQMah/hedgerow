@@ -38,7 +38,7 @@ Extra person: another context, same helper. UI `register` / `login` only for che
 
 ## Catalog isolation
 
-- Gardener checks use crops from the bundled open-garden-data release. A variety reads `Tomato (Cherry)` in the UI; search by the common name (`Tomato`), then pick the variety. In API checks, pick the crop's own row (`cultivar` null) or name the variety. Do not assert global `totalCount`.
+- Gardener checks use crops from the bundled hedgerow-data release. A variety reads `Tomato (Cherry)` in the UI; search by the common name (`Tomato`), then pick the variety. In API checks, pick the crop's own row (`cultivar` null) or name the variety. Do not assert global `totalCount`.
 - A plant without spacing (the `unavailable` flag) is not in the dataset; `layout-http` inserts one with SQL.
 - Playwright: one Chromium project; **no** `pipeline` project and **no** `dependencies: ['chromium']`.
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ReminderItemDto } from '@open-garden/shared-types';
+import type { ReminderItemDto } from '@hedgerow/shared-types';
 import { sortReminders } from './sort';
 
 function item(

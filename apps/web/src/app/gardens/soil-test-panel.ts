@@ -1,8 +1,8 @@
 import { Component, computed, input, linkedSignal, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { soilTestNotes } from '@open-garden/garden-layout';
-import type { NutrientLevel, SoilTestCreateDto, SoilTestDto } from '@open-garden/shared-types';
-import { formatDay } from '@open-garden/web-ui';
+import { soilTestNotes } from '@hedgerow/garden-layout';
+import type { NutrientLevel, SoilTestCreateDto, SoilTestDto } from '@hedgerow/shared-types';
+import { formatDay } from '@hedgerow/web-ui';
 
 function localToday(): string {
   const now = new Date();

@@ -6,7 +6,7 @@ import type {
   NamedBedDto,
   PropertyAreaDto,
   TrayDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import {
   AREA_KINDS,
   type Transaction,
@@ -15,14 +15,14 @@ import {
   mulchOrNone,
   placementRefusal,
   stationFor,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import type {
   BedRepository,
   GardenMembershipRepository,
   PlantingAreaRepository,
   PlantingRepository,
   TrayRepository,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 import { domainError, PLANTING_ERRORS } from './domain-error';
 import { normalizeBedName } from './beds';
 

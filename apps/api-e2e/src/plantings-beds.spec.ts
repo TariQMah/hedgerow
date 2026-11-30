@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { bedCreateSchema, bedPatchSchema } from '@open-garden/shared-types';
+import { bedCreateSchema, bedPatchSchema } from '@hedgerow/shared-types';
 
 test('bed create requires a name and size', () => {
   expect(bedCreateSchema.safeParse({}).success).toBe(false);

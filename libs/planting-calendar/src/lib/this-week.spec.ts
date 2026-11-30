@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { suggestedPlannedOn, overlapsThisWeek } from './this-week';
-import type { SeasonalWindowDto } from '@open-garden/shared-types';
+import type { SeasonalWindowDto } from '@hedgerow/shared-types';
 
 const indoor: SeasonalWindowDto = {
   earliest: { month: 2, day: 19 },

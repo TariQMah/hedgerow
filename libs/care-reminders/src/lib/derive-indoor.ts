@@ -1,4 +1,4 @@
-import type { ReminderItemDto } from '@open-garden/shared-types';
+import type { ReminderItemDto } from '@hedgerow/shared-types';
 import { deriveReminders, type DeriveEventInput, type DerivePlantingInput } from './derive';
 
 export interface IndoorDerivePlantingInput extends DerivePlantingInput {

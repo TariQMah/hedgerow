@@ -11,8 +11,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import type { AreaKind, PlantSummaryDto, PlantType } from '@open-garden/shared-types';
-import { PLANT_TYPES } from '@open-garden/shared-types';
+import type { AreaKind, PlantSummaryDto, PlantType } from '@hedgerow/shared-types';
+import { PLANT_TYPES } from '@hedgerow/shared-types';
 import { PlantsApiService } from './plants-api.service';
 
 @Component({

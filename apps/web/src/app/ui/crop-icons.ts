@@ -1,6 +1,6 @@
 /**
  * Crops with an icon in `assets/crops`, named by dataset crop id. The icons
- * are copied from the open-garden-data release the catalog is pinned to
+ * are copied from the hedgerow-data release the catalog is pinned to
  * (`open-garden-icons-<version>.zip`; CC0, many from OpenFarm's
  * open-crop-icons), which has one per crop: copy them across with the catalog.
  */

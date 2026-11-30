@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { createDb, PipelineRunRepository } from '@open-garden/plant-catalog-data';
+import { createDb, PipelineRunRepository } from '@hedgerow/plant-catalog-data';
 import { liveEnabled, LiveClient, waitUntil } from './live-http';
 
 const databaseUrl = process.env['DATABASE_URL'];

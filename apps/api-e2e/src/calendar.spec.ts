@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { calendarAddSchema, calendarListQuerySchema } from '@open-garden/shared-types';
+import { calendarAddSchema, calendarListQuerySchema } from '@hedgerow/shared-types';
 
 test('calendar add requires a UUID plantId', () => {
   expect(calendarAddSchema.safeParse({}).success).toBe(false);

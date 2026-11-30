@@ -1,4 +1,4 @@
-import type { LayoutPlantingDto } from '@open-garden/shared-types';
+import type { LayoutPlantingDto } from '@hedgerow/shared-types';
 
 export interface OverviewLabel {
   bedId: string;

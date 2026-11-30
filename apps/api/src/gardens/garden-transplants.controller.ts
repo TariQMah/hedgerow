@@ -1,8 +1,8 @@
 import { Controller, Get, Inject, Param, Query, UseGuards } from '@nestjs/common';
-import type { AuthUser } from '@open-garden/auth';
-import { deriveIndoorReminders } from '@open-garden/care-reminders';
-import { CareEventRepository, type AppDatabase } from '@open-garden/plant-catalog-data';
-import { asOfQuerySchema } from '@open-garden/shared-types';
+import type { AuthUser } from '@hedgerow/auth';
+import { deriveIndoorReminders } from '@hedgerow/care-reminders';
+import { CareEventRepository, type AppDatabase } from '@hedgerow/plant-catalog-data';
+import { asOfQuerySchema } from '@hedgerow/shared-types';
 import { CurrentUser, SessionGuard } from '../auth/session.guard';
 import { DATABASE } from '../database/database.tokens';
 import { GardenMembershipGuard } from './garden-membership.guard';

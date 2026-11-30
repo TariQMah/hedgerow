@@ -110,7 +110,7 @@ describe('NominatimPlaceLookup', () => {
     const found = await lookup.lookup('1 Road');
     expect(seen).toContain('nominatim.openstreetmap.org/search');
     expect(seen).toContain('limit=10');
-    expect(userAgent).toBe('OpenGarden/1.0 (garden place lookup)');
+    expect(userAgent).toBe('Hedgerow/1.0 (garden place lookup)');
     expect(found.truncated).toBe(false);
     expect(found.candidates).toEqual([
       {

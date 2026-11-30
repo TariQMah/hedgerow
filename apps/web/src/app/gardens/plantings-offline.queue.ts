@@ -7,7 +7,7 @@ import type {
   PlantingDto,
   PlantingListDto,
   PlantingPatchDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import { deviceStore } from '../device-data';
 
 export type QueueOp = 'create' | 'update' | 'delete';

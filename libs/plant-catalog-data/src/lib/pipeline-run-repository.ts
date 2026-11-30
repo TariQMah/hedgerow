@@ -7,7 +7,7 @@ import type {
   PipelineRunStatus,
   PipelineRunSummaryDto,
   PipelineTriggeredBy,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import type { PlantUpsertInput } from './plant-repository';
 import {
   CatalogCompanionRepository,

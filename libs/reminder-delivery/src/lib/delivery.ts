@@ -1,4 +1,4 @@
-import type { TodayDto, Units } from '@open-garden/shared-types';
+import type { TodayDto, Units } from '@hedgerow/shared-types';
 import { digestEmail, pushMessage } from './messages';
 
 export interface PushSubscriptionRecord {

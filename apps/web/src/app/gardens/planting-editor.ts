@@ -16,11 +16,11 @@ import {
   lengthUnit,
   treeSpacingInput,
   weightUnit,
-} from '@open-garden/garden-layout';
-import { formatDay } from '@open-garden/web-ui';
+} from '@hedgerow/garden-layout';
+import { formatDay } from '@hedgerow/web-ui';
 import { localIso } from '../today/today-groups';
 import { harvestAmount } from './harvest-amount';
-import { plantName, type PlantingPatchDto, type Units } from '@open-garden/shared-types';
+import { plantName, type PlantingPatchDto, type Units } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import type { ClientBed, ClientPlanting } from './plantings-offline.queue';
 

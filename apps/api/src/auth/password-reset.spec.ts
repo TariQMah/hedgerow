@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Response } from 'express';
-import { AuthService } from '@open-garden/auth';
+import { AuthService } from '@hedgerow/auth';
 import { AuthController } from './auth.controller';
 import { resetEmail, resetLink } from './password-reset';
 
@@ -36,7 +36,7 @@ describe('password reset by email', () => {
     await expect(c.requestReset({ email: 'A@example.com' }, res)).resolves.toBeUndefined();
     expect(send).toHaveBeenCalledWith(
       'a@example.com',
-      'Reset your Open Garden password',
+      'Reset your Hedgerow password',
       expect.stringContaining(`https://garden.example.com/reset-password?token=${TOKEN}`),
     );
     await expect(c.requestReset({ email: 'nobody@example.com' }, res)).resolves.toBeUndefined();

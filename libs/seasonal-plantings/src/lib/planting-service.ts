@@ -13,7 +13,7 @@ import type {
   PlantStatus,
   PlantType,
   StartMethod,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import {
   MAX_SUCCESSION_SOWINGS,
   type Transaction,
@@ -22,7 +22,7 @@ import {
   placementRefusal,
   plantOutPatch,
   gardenAccess,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import type {
   BedRepository,
   GardenMembershipRepository,
@@ -30,7 +30,7 @@ import type {
   PlantingRepository,
   PlantRepository,
   TrayRepository,
-} from '@open-garden/plant-catalog-data';
+} from '@hedgerow/plant-catalog-data';
 import { domainError, PLANTING_ERRORS } from './domain-error';
 import { addDays, assertDatePair, diffDays, plannedOrPlanted, utcToday } from './dates';
 import { isAreaKind, toAreaDto, toBedDto, toStation, toTrayDto } from './bed-service';

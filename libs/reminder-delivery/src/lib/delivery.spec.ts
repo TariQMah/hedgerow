@@ -1,4 +1,4 @@
-import type { TodayDto } from '@open-garden/shared-types';
+import type { TodayDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { ReminderDelivery, type Channel, type DeliveryStore, type Recipient } from './delivery';
 
@@ -55,7 +55,7 @@ describe('ReminderDelivery', () => {
     expect(await delivery.run('2026-06-01')).toEqual({ push: 1, email: 1 });
     expect(pushed).toEqual(['phone', 'laptop']);
     expect(removed).toEqual(['laptop']);
-    expect(mailed).toEqual(['ann@example.com: Open Garden: 1 task today']);
+    expect(mailed).toEqual(['ann@example.com: Hedgerow: 1 task today']);
     // A second run the same day sends nothing; the next day sends again.
     expect(await delivery.run('2026-06-01')).toEqual({ push: 0, email: 0 });
     expect(await delivery.run('2026-06-02')).toEqual({ push: 1, email: 1 });

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import type { PlantingPatchDto } from '@open-garden/shared-types';
+import type { PlantingPatchDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { PlantingEditor } from './planting-editor';
 import { localIso } from '../today/today-groups';

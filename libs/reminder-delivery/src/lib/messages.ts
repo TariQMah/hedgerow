@@ -1,5 +1,5 @@
-import { formatTemperature } from '@open-garden/garden-layout';
-import type { TodayDto, TodayTaskDto, Units, WeatherAlertDto } from '@open-garden/shared-types';
+import { formatTemperature } from '@hedgerow/garden-layout';
+import type { TodayDto, TodayTaskDto, Units, WeatherAlertDto } from '@hedgerow/shared-types';
 
 type Alert = NonNullable<TodayDto['alerts']>[number];
 
@@ -63,7 +63,7 @@ export function pushMessage(
       title,
       body,
       icon: '/assets/icon-512.png',
-      tag: 'open-garden-today',
+      tag: 'hedgerow-today',
       data: {
         onActionClick: { default: { operation: 'navigateLastFocusedOrOpen', url: '/today' } },
       },
@@ -101,10 +101,10 @@ export function digestEmail(
   const care = careTasks(tasks).length;
   const alert = alerts[0];
   const subject = alert
-    ? `Open Garden: ${alert.kind === 'frost' ? 'frost likely' : 'heat'} ${weekday(alert.date)}`
+    ? `Hedgerow: ${alert.kind === 'frost' ? 'frost likely' : 'heat'} ${weekday(alert.date)}`
     : care > 0
-      ? `Open Garden: ${care} ${care === 1 ? 'task' : 'tasks'} today`
-      : 'Open Garden: crops to start this week';
+      ? `Hedgerow: ${care} ${care === 1 ? 'task' : 'tasks'} today`
+      : 'Hedgerow: crops to start this week';
   const link = appUrl ? `Open Today: ${appUrl.replace(/\/$/, '')}/today\n\n` : '';
   const text =
     lines.join('\n') +

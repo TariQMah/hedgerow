@@ -1,4 +1,4 @@
-import type { TodayTaskDto } from '@open-garden/shared-types';
+import type { TodayTaskDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { groupTodayTasks, localIso, nextTaskByGarden } from './today-groups';
 

@@ -2,7 +2,7 @@
 // orientation, and every point — not just the examples in the other specs.
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
-import type { BedOrientation } from '@open-garden/shared-types';
+import type { BedOrientation } from '@hedgerow/shared-types';
 import { bedPlanSize, localToPlan, rotateBed90, type RotatableBed } from './rotate';
 import { planToLocal, roundTripLocal } from './plan-coords';
 

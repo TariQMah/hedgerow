@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { alertAdvice, alertHeadline } from '@open-garden/reminder-delivery/messages';
-import type { TodayDto, TodayTaskDto } from '@open-garden/shared-types';
+import { alertAdvice, alertHeadline } from '@hedgerow/reminder-delivery/messages';
+import type { TodayDto, TodayTaskDto } from '@hedgerow/shared-types';
 import { AuthApiService } from '../auth/auth-api.service';
 import { GardensApiService } from '../gardens/gardens-api.service';
 import { RemindersApiService } from '../gardens/reminders-api.service';

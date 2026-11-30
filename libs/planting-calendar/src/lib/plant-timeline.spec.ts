@@ -1,4 +1,4 @@
-import type { GrowingGuidanceDto } from '@open-garden/shared-types';
+import type { GrowingGuidanceDto } from '@hedgerow/shared-types';
 import { describe, expect, it } from 'vitest';
 import { plantTimeline } from './plant-timeline';
 

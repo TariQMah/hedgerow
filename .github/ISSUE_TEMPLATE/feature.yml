@@ -1,11 +1,11 @@
 name: Feature request
-description: Suggest something Open Garden should do.
+description: Suggest something Hedgerow should do.
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        Check the [roadmap](https://github.com/thedude459/open-garden/blob/main/docs/roadmap.md)
+        Check the [roadmap](https://github.com/hedgerow-garden/hedgerow/blob/main/docs/roadmap.md)
         first — it may already be planned.
   - type: textarea
     id: problem

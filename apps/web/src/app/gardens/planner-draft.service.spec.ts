@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { GardenLayoutDto, LayoutPlantingDto } from '@open-garden/shared-types';
+import type { GardenLayoutDto, LayoutPlantingDto } from '@hedgerow/shared-types';
 import {
   freshLayoutApplies,
   mergeWaitingTransplants,

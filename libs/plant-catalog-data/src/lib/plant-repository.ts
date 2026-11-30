@@ -20,7 +20,7 @@ import type {
   RootstockSpacingDto,
   SoilPhDto,
   SowingTemperatureDto,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 import type { AppDatabase } from './db';
 import { plants } from './schema';
 

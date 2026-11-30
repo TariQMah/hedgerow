@@ -1,12 +1,12 @@
-import { rootstockSpacing } from '@open-garden/shared-types';
-import type { FavoriteRepository, PlantRepository } from '@open-garden/plant-catalog-data';
+import { rootstockSpacing } from '@hedgerow/shared-types';
+import type { FavoriteRepository, PlantRepository } from '@hedgerow/plant-catalog-data';
 import type {
   FavoriteDto,
   FavoriteListItemDto,
   PageDto,
   PlantStatus,
   PlantType,
-} from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
 
 export class FavoritesService {
   constructor(

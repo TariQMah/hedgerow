@@ -5,8 +5,8 @@ import type {
   MonthDayDto,
   SeasonalWindowDto,
   SowingTemperatureDto,
-} from '@open-garden/shared-types';
-import { frostRare } from '@open-garden/shared-types';
+} from '@hedgerow/shared-types';
+import { frostRare } from '@hedgerow/shared-types';
 import { addDays, addWeeks, mdKey, type DatedMonthDay } from './month-day';
 
 export interface GardenFrost {

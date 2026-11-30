@@ -1,5 +1,5 @@
 import { arrayOverlaps, inArray } from 'drizzle-orm';
-import type { CatalogPestDto, PestKind, ScoutStage } from '@open-garden/shared-types';
+import type { CatalogPestDto, PestKind, ScoutStage } from '@hedgerow/shared-types';
 import type { AppDatabase } from './db';
 import { catalogPests } from './schema';
 

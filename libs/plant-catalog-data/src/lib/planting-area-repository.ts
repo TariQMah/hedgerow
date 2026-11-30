@@ -1,5 +1,5 @@
 import { and, asc, eq } from 'drizzle-orm';
-import type { AreaKind } from '@open-garden/shared-types';
+import type { AreaKind } from '@hedgerow/shared-types';
 import type { AppDatabase } from './db';
 import { gardenAreas } from './schema';
 

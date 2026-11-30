@@ -205,6 +205,8 @@ jobs:
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Required in an organization's repositories (gitleaks.io).
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
 
   images:
     # Builds the images people run, lints the Dockerfiles, and fails on fixable
@@ -265,7 +267,7 @@ jobs:
           build-args: OS_PACKAGES_DATE=${{ steps.today.outputs.date }}
           load: true
           push: false
-          tags: open-garden-${{ matrix.image }}:ci
+          tags: hedgerow-${{ matrix.image }}:ci
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
       - name: Scan image
@@ -273,7 +275,7 @@ jobs:
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: image
-          image-ref: open-garden-${{ matrix.image }}:ci
+          image-ref: hedgerow-${{ matrix.image }}:ci
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           scanners: vuln
@@ -283,7 +285,7 @@ jobs:
           format: table
       - name: Smoke-test the web image (compression, caching, visitor address)
         if: steps.gate.outputs.run == 'run' && matrix.image == 'web'
-        run: bash scripts/ci/web-image-smoke.sh open-garden-web:ci
+        run: bash scripts/ci/web-image-smoke.sh hedgerow-web:ci
 
   e2e:
     name: e2e
