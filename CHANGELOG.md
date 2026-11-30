@@ -49,6 +49,13 @@ Headings, in this order (leave one empty when nothing belongs there):
 
 ### Summary
 
+Open Garden is now **Hedgerow**, a garden planner guided by extension
+research, with a new mark and a new home at
+[hedgerow-garden/hedgerow](https://github.com/hedgerow-garden/hedgerow). Your
+data and settings carry over unchanged, but the images have moved: before you
+upgrade, back up, then use this release's `compose.yaml` or point the two
+`image:` lines in yours at `ghcr.io/hedgerow-garden/hedgerow-api` and
+`hedgerow-web`.
 
 ### New features
 
