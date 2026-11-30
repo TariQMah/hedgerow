@@ -30,6 +30,36 @@ Headings, in this order (leave one empty when nothing belongs there):
 
 ### Improvements
 
+
+### Bug fixes
+
+
+### Documentation
+
+
+### Security
+
+
+### Known issues
+
+
+### Deprecated features
+
+## v0.3.2 (2026-11-30)
+
+### Summary
+
+Open Garden gets a new mark, a seedling in a harvest basket, and prepares to
+move to its new home as Hedgerow: this release also accepts plant catalogs
+released from `hedgerow-garden/hedgerow-data`, so upgrade to it before the
+data repository moves (ADR 0048). Release candidates no longer move the
+`latest` image tag.
+
+### New features
+
+
+### Improvements
+
 - Plant catalogs released from the data repository's new home, `hedgerow-garden/hedgerow-data`, verify as well as those from `thedude459/open-garden-data`, so `PLANT_CATALOG_FILE` keeps working when the project moves to the hedgerow-garden organization (ADR 0048).
 - A new mark: a seedling in a harvest basket, drawn in the same style as the crop icons. The app icons and favicon use it too.
 
