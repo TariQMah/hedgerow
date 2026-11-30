@@ -36,6 +36,7 @@ Headings, in this order (leave one empty when nothing belongs there):
 
 ### Documentation
 
+- Verifying an image names a 0.4.0 image, and says to verify images from before the move (`ghcr.io/thedude459/open-garden-*`) with `--owner thedude459` (docs/deploy.md).
 
 ### Security
 
