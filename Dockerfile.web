@@ -15,8 +15,9 @@ RUN npx nx build web --configuration=production
 # while 1.31.7 had none). nginx recommends mainline for most deployments.
 FROM nginxinc/nginx-unprivileged:mainline-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 # Apply Alpine security fixes released after the pinned base image was built.
-# CI passes today's date, so this layer is rebuilt daily instead of being
-# reused from the build cache with stale packages.
+# CI passes the build's time, so this layer is rebuilt on every build instead
+# of being reused from the cache with stale packages: a date kept a layer built
+# before a fix for the rest of that day (#355). Only file copies follow it.
 ARG OS_PACKAGES_DATE=unset
 USER 0
 RUN echo "OS packages as of ${OS_PACKAGES_DATE}" && apk upgrade --no-cache
