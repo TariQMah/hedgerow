@@ -168,7 +168,7 @@ is a required check on `main`.
 | `sca` | `npm audit` (high+) and Trivy filesystem scan, compared with the base so only new findings fail |
 | `secrets` | Gitleaks |
 | `workflows` | actionlint and zizmor on the GitHub Actions workflows |
-| `CodeQL` | CodeQL default setup, set for the organization: JavaScript/TypeScript and the workflows. The main ruleset blocks a merge on a high or critical security alert, or an error |
+| `Analyze (javascript-typescript)`, `Analyze (actions)` | CodeQL on the code and on the workflows (`codeql.yml`, a workflow rather than the organization's default setup, which never ran for pull requests from forks). The main ruleset blocks a merge on a high or critical security alert, or an error |
 | `images (api)`, `images (web)` | hadolint, image build, and Trivy image scan (fixable HIGH/CRITICAL fail, except time-limited entries in `.trivyignore`, ADR 0041); skipped for documentation-only changes |
 | `e2e` | Live HTTP, then Playwright (4 workers, no retries) against a seeded API (run from the same bundle the Docker image ships) and web app; reports unit + live coverage |
 
