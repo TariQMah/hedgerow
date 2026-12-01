@@ -33,6 +33,7 @@ Headings, in this order (leave one empty when nothing belongs there):
 
 ### Bug fixes
 
+- Planting calendar status and warning badges have space before them, so they no longer run into the crop type (#297).
 
 ### Documentation
 
