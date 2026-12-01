@@ -25,6 +25,11 @@ import { errorMessage } from '../ui/error-message';
 @Component({
   standalone: true,
   imports: [FormsModule, PlantPicker, RouterLink, SeasonPicker],
+  styles: `
+    .badge {
+      margin-inline-start: 0.25rem;
+    }
+  `,
   template: `
     <h2>Planting calendar</h2>
     @if (calendar()?.currentSeasonYear; as current) {
