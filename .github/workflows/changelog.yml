@@ -33,7 +33,7 @@ jobs:
           node scripts/ci/release-notes.js check
       - name: The pull request adds its line to CHANGELOG.md
         # Dependabot's updates are tracked by Dependabot itself, and a change
-        # with nothing for households or operators (CI, tests, roadmap) takes
+        # with nothing for households or operators (CI, tests, contributor docs) takes
         # the skip-changelog label.
         if: >-
           github.event_name == 'pull_request' &&
