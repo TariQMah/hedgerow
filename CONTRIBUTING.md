@@ -168,7 +168,7 @@ is a required check on `main`.
 | `sca` | `npm audit` (high+) and Trivy filesystem scan, compared with the base so only new findings fail |
 | `secrets` | Gitleaks |
 | `workflows` | actionlint and zizmor on the GitHub Actions workflows |
-| `CodeQL` | CodeQL default setup, set for the organization: JavaScript/TypeScript and the workflows. The main ruleset blocks a merge on a high or critical security alert, or an error |
+| `Analyze (javascript-typescript)`, `Analyze (actions)` | CodeQL on the code and on the workflows (`codeql.yml`, a workflow rather than the organization's default setup, which never ran for pull requests from forks). The main ruleset blocks a merge on a high or critical security alert, or an error |
 | `images (api)`, `images (web)` | hadolint, image build, and Trivy image scan (fixable HIGH/CRITICAL fail, except time-limited entries in `.trivyignore`, ADR 0041); skipped for documentation-only changes |
 | `e2e` | Live HTTP, then Playwright (4 workers, no retries) against a seeded API (run from the same bundle the Docker image ships) and web app; reports unit + live coverage |
 
@@ -228,11 +228,23 @@ with the version (`v0.2.0`), and the notes start with the Summary, then New
 features, Improvements, Bug fixes, Documentation, Security, Known issues,
 and Deprecated features (each says "None" when empty).
 
-- Every pull request adds a line under **Unreleased**, in the section it
-  belongs to, in plain words for households first. The `changelog` CI job
-  checks it. Dependabot's updates are exempt; label a change households and
-  operators would not notice (CI, tests, contributor docs) `skip-changelog`;
-  adding or removing the label re-runs the check on its own.
+- A pull request that households or operators could notice adds a line
+  under **Unreleased**, in the section it belongs to, in plain words for
+  households first. The `changelog` CI job works out from the changed files
+  whether one is needed (`scripts/ci/changelog-needed.js`), so you never need
+  a label:
+  - **No line needed** when every change is to CI and workflows
+    (`.github/`, `scripts/ci/`), tests (`*.spec.ts`, `apps/*-e2e/`),
+    contributor docs (CONTRIBUTING, AGENTS, ADRs, the design system), editor
+    and lint config, or only the `scripts` and `devDependencies` of
+    `package.json`.
+  - **A line needed** for anything else: app code, production dependencies,
+    the Dockerfiles and Compose files, migrations, and the README and
+    `docs/deploy.md`, which operators read.
+  - If the check asks for a line you think households and operators would
+    not notice, say so in the pull request; a maintainer adds the
+    `skip-changelog` label, which overrides it and re-runs the check.
+    Dependabot's updates are exempt.
 - **Security** names every publicly known vulnerability in Hedgerow's own
   code, with its CVE or GitHub security advisory id, that the release fixes.
   Dependency vulnerabilities are not listed (Dependabot and the weekly
