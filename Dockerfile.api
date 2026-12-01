@@ -18,8 +18,8 @@ ENV NODE_ENV=production \
     PORT=3000
 WORKDIR /app
 # Apply Debian security fixes released after the pinned base image was built,
-# as Dockerfile.web does with apk (ADR 0041). CI passes today's date, so this
-# layer is rebuilt daily instead of being reused from the build cache.
+# as Dockerfile.web does with apk (ADR 0041). CI passes the build's time, so
+# this layer is rebuilt on every build instead of being reused from the cache.
 ARG OS_PACKAGES_DATE=unset
 RUN echo "OS packages as of ${OS_PACKAGES_DATE}" \
     && apt-get update \
