@@ -1,6 +1,7 @@
 name: Bug report
 description: Something in Hedgerow does not work as expected.
-labels: [bug]
+type: Bug
+labels: [bug, needs triage]
 body:
   - type: markdown
     attributes:

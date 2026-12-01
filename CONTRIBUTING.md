@@ -15,8 +15,13 @@ Corrections and new crops go there, and need no TypeScript.
   Coding agents read it too.
 - Lasting design decisions are recorded as ADRs in [docs/adr](docs/adr).
   Add one when a change is architectural.
-- [docs/roadmap.md](docs/roadmap.md) lists planned work. For anything large,
-  open an issue first so we can agree on the approach.
+- The [Hedgerow roadmap](https://github.com/orgs/hedgerow-garden/projects/1) shows planned work across this
+  repository and hedgerow-data, as issues with a horizon: Now, Next, or
+  Later. Issues labelled
+  [`good first issue`](https://github.com/hedgerow-garden/hedgerow/labels/good%20first%20issue)
+  and [`help wanted`](https://github.com/hedgerow-garden/hedgerow/labels/help%20wanted)
+  are good places to start. For anything large, comment on its issue (or open
+  one) first so we can agree on the approach.
 - Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 
 ## Development setup
@@ -117,7 +122,7 @@ Expectations for new code (from [AGENTS.md](AGENTS.md)):
 - Prefer role-based Playwright locators, and never fixed sleeps.
 
 **Bugs and flaky tests found along the way.** A bug you find while working on
-something else gets a GitHub issue (label `bug`), even when you fix it in the
+something else gets a GitHub issue (type Bug, labels `bug` and `needs triage`), even when you fix it in the
 same pull request, so the list of known problems lives in one place; a fix in
 the pull request closes the issue with `Fixes #n`. A test that passes and
 fails on the same code also gets the `flaky-test` label: say how often it
@@ -127,9 +132,8 @@ retry a flaky test to get green; fix the cause.
 **Workarounds in tests.** When you work around a problem to make a test run
 (a different action than a person would take, a local-only config, a step done
 by hand), open an issue for the real problem with the labels `bug` and
-`test-workaround`, and add it to **Test workarounds** in `docs/roadmap.md`.
-Remove the line when the issue is fixed. A workaround never goes into the
-repository without its issue.
+`test-workaround`; the label is the list of open workarounds. A workaround
+never goes into the repository without its issue.
 
 ## Useful commands
 
@@ -185,8 +189,8 @@ Releases use [semantic versioning](https://semver.org/) (`v0.2.0`). While the
 project is pre-1.0, releases are normal (not pre-release) GitHub Releases: the
 0.x number is what says "early".
 
-**When:** a minor release (`0.3.0`) once a roadmap step's pull requests are
-merged, and a patch release (`0.3.1`) for a fix that should not wait. A minor
+**When:** a minor release (`0.3.0`) once the pull requests for a piece of
+roadmap work are merged, and a patch release (`0.3.1`) for a fix that should not wait. A minor
 release may include breaking changes; say so in its Summary. Use a release
 candidate (`0.4.0-rc.1`, marked pre-release) only to try a release first; it
 does not move the `latest` image tag or the README install link.
@@ -227,7 +231,7 @@ and Deprecated features (each says "None" when empty).
 - Every pull request adds a line under **Unreleased**, in the section it
   belongs to, in plain words for households first. The `changelog` CI job
   checks it. Dependabot's updates are exempt; label a change households and
-  operators would not notice (CI, tests, the roadmap) `skip-changelog`;
+  operators would not notice (CI, tests, contributor docs) `skip-changelog`;
   adding or removing the label re-runs the check on its own.
 - **Security** names every publicly known vulnerability in Hedgerow's own
   code, with its CVE or GitHub security advisory id, that the release fixes.

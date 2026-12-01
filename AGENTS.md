@@ -202,7 +202,9 @@ Use one word per concept, in the UI and in code comments:
 
 - Plan a change in the pull request description: problem, approach, and how
   it is tested. Record lasting decisions as an ADR in `docs/adr/`.
-- The product roadmap lives in `docs/roadmap.md`.
+- The roadmap is the [Hedgerow roadmap](https://github.com/orgs/hedgerow-garden/projects/1) project: issues in this
+  repository and hedgerow-data, each with a horizon (Now, Next, Later). Work
+  on what is in Now first (ADR 0049).
 - Every change households or operators would notice adds a line to
   `CHANGELOG.md` under **Unreleased**, in its section; releases are cut from
   it (`CONTRIBUTING.md`, "Releasing").
@@ -210,13 +212,16 @@ Use one word per concept, in the UI and in code comments:
   Playwright against a seeded stack. See `README.md` for setup.
 - While working, watch for performance gains, missing features, and pipeline
   or CI improvements outside the task at hand. Do not build them in the same
-  change (principle IV). Add each as one line under **Ideas** in
-  `docs/roadmap.md` (what, why, rough size), and list them in the pull
-  request description under "Noticed". Bugs still go in GitHub issues, as
-  `CONTRIBUTING.md` says.
+  change (principle IV). Open an issue for each right away, in the
+  repository whose code would change (hedgerow-data for data): type Feature
+  or Task, the `needs triage` label and its `area:` labels, saying what,
+  why, rough size (S under a day, M a few days, L longer), and the pull
+  request it was noticed in. List them in the pull request description under
+  "Noticed", linking each issue. Bugs go in issues too, as `CONTRIBUTING.md`
+  says.
 - Any workaround used to get a test to run, locally or in CI, gets an issue
-  (labels `bug` and `test-workaround`) and a line under **Test workarounds**
-  in `docs/roadmap.md`, as `CONTRIBUTING.md` says.
+  (type Bug, labels `bug`, `test-workaround`, and `needs triage`), as
+  `CONTRIBUTING.md` says.
 
 ## Governance
 

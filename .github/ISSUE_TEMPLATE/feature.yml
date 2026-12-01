@@ -1,11 +1,12 @@
 name: Feature request
 description: Suggest something Hedgerow should do.
-labels: [enhancement]
+type: Feature
+labels: [needs triage]
 body:
   - type: markdown
     attributes:
       value: |
-        Check the [roadmap](https://github.com/hedgerow-garden/hedgerow/blob/main/docs/roadmap.md)
+        Check the [roadmap](https://github.com/orgs/hedgerow-garden/projects/1)
         first — it may already be planned.
   - type: textarea
     id: problem

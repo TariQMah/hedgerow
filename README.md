@@ -102,13 +102,24 @@ Database changes are applied automatically when the API starts. Your data lives
 in the `open-garden_pgdata` Docker volume; `docker compose down -v` **deletes
 it**, so leave off `-v` unless that is what you want.
 
+## Goals
+
+1. **Runs anywhere.** One supported install path, Docker Compose; where it runs
+   is the operator's choice.
+2. **Works worldwide.** The US is the first case, but climate, frost dates,
+   zones, units, and hemispheres must not assume it.
+3. **Open data.** The plant catalog is free to use, redistribute, and improve,
+   with a source for every value.
+4. **Great day-to-day use.** Opening the app answers "what should I do in the
+   garden this week?"
+
 ## More
 
 - [docs/deploy.md](docs/deploy.md) — configuration reference, network access,
   HTTPS, backups, upgrades, troubleshooting
 - [CONTRIBUTING.md](CONTRIBUTING.md) — development setup, tests, and project layout
 - [SECURITY.md](SECURITY.md) — reporting a vulnerability
-- [docs/roadmap.md](docs/roadmap.md) — where the project is going
+- [Hedgerow roadmap](https://github.com/orgs/hedgerow-garden/projects/1) — what is planned, across the app and its plant data
 
 ## License
 
