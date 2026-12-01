@@ -212,14 +212,14 @@ Use one word per concept, in the UI and in code comments:
   Playwright against a seeded stack. See `README.md` for setup.
 - While working, watch for performance gains, missing features, and pipeline
   or CI improvements outside the task at hand. Do not build them in the same
-  change (principle IV). Open an issue for each right away, in the
-  repository whose code would change (hedgerow-data for data): type Feature
-  or Task, the `needs triage` label and its `area:` labels, saying what,
-  why, rough size (S under a day, M a few days, L longer), and the pull
-  request it was noticed in, and add it to the project (`gh project item-add 1
-  --owner hedgerow-garden --url <issue>`). List them in the pull request description under
-  "Noticed", linking each issue. Bugs go in issues too, as `CONTRIBUTING.md`
-  says.
+  change (principle IV). Open an issue for each right away, in the repository
+  whose code would change (hedgerow-data for data): type Feature or Task, the
+  `needs triage` label and its `area:` labels, saying what, why, rough size (S
+  under a day, M a few days, L longer), and the pull request it was noticed
+  in, and add it to the project (`gh project item-add 1 --owner
+  hedgerow-garden --url <issue>`). List them in the pull request description
+  under "Noticed", linking each issue. Bugs go in issues too, as
+  `CONTRIBUTING.md` says.
 - Any workaround used to get a test to run, locally or in CI, gets an issue
   (type Bug, labels `bug`, `test-workaround`, and `needs triage`), as
   `CONTRIBUTING.md` says.
